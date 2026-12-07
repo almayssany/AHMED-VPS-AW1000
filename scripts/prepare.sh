@@ -53,6 +53,19 @@ for d in "$ROOT"/patches/*/; do
 	log "  patch  $pkg -> $dst"
 done
 
+# ---------- 3a'. source patches for whole feeds (feed-patches/<feed>/*.patch, -p1) ----------
+# qmodem: on the AW1000 a USB-mode modem (slot 4-1) was always handed to the
+# non-existent PCIe slot 0000:01:00.0 and never registered.
+for d in "$ROOT"/feed-patches/*/; do
+	[ -d "$d" ] || continue
+	feed=$(basename "$d")
+	for p in "$d"*.patch; do
+		patch -d "feeds/$feed" -p1 -N --no-backup-if-mismatch < "$p" ||
+			{ log "  !!  $(basename "$p") does not apply to feeds/$feed"; exit 1; }
+		log "  patch  feeds/$feed <- $(basename "$p")"
+	done
+done
+
 # ---------- 3b. Arabic translations for the external LuCI apps ----------
 # (must be in place before the feed index is rebuilt so that luci.mk
 #  generates the luci-i18n-*-ar packages, selected by LUCI_LANG_ar)

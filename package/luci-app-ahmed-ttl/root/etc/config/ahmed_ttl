@@ -4,7 +4,7 @@ config global 'global'
 config rule
 	option name 'Modem 5G'
 	option enabled '1'
-	option interface 'wwan'
+	option interface 'wwan0'
 	option device 'wwan0'
 	option direction 'out'
 	option ttl '64'

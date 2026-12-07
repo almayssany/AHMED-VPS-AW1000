@@ -73,7 +73,7 @@
 ## 2) TTL لكل واجهة
 * قاعدة مستقلة لكل واجهة: اختر **واجهة منطقية** (wan / tether / modem…) — يُكتشف جهازها الفعلي تلقائياً كلما اتصلت — أو **جهازاً مباشراً** (wwan0, usb0…).
 * قيمة TTL (قيم جاهزة: 64، 65، 128، 255…) + نفس القيمة لـ IPv6 Hop-Limit، والاتجاه: صادر / وارد / الاثنين.
-* **مفعّل افتراضياً:** قاعدة «Modem 5G» على واجهة المودم `wwan` (الجهاز `wwan0`) بقيمة **TTL = 64** صادر، مع IPv6 Hop-Limit = 64.
+* **مفعّل افتراضياً:** قاعدة «Modem 5G» على واجهة QModem `wwan0` (الجهاز `wwan0`) بقيمة **TTL = 64** صادر، مع IPv6 Hop-Limit = 64.
 * يعمل عبر جدول nftables مستقل (`inet ahmed_ttl`) لا يتأثر بإعادة تحميل الجدار الناري، مع حالة حيّة في أعلى الصفحة.
 
 سطر الأوامر: `ahmed-ttl status` — الإعدادات: `/etc/config/ahmed_ttl`.
@@ -147,6 +147,7 @@
 build.sh                       بناء محلي
 scripts/prepare.sh             تجهيز الشجرة: الـ feeds، Go 1.27، الحزم، الإعدادات
 patches/xray-core/             تعديل Xray للسماح بـ VLESS / Trojan بدون TLS
+feed-patches/qmodem/           إصلاح QModem: اكتشاف مودم AW1000 في وضع USB (المنفذ 4-1)
 config/aw1000.config           إعدادات البناء (الجهاز، الحزم، تحسينات السرعة)
 files/                         إعدادات أول تشغيل (الاسم، الواي فاي، sysctl…)
 i18n/ar/                       الترجمة العربية لـ PassWall2 و QModem و 3ginfo-lite و modemband

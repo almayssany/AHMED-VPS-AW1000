@@ -1,0 +1,17 @@
+diff --git a/application/modem_scan/src/modem_scand.c b/application/modem_scan/src/modem_scand.c
+index 32e49fa..bc5cb7f 100644
+--- a/application/modem_scan/src/modem_scand.c
++++ b/application/modem_scan/src/modem_scand.c
+@@ -1438,6 +1438,12 @@ static int associated_pcie_slot(const char *usb, char *owner, size_t len)
+         if (strcmp(type,"pcie")) continue;
+         snprintf(key,sizeof(key),"qmodem.%s.slot",section); uci_get(key,slot,sizeof(slot));
+         if (!slot[0]) continue;
++        /* AHMED-VPS: only hand a USB slot to its PCIe owner when that PCIe
++         * device really exists (AW1000: modem in USB mode on 4-1, while the
++         * board preset also lists pcie0 0000:01:00.0 with associated_usb 4-1). */
++        { char pci_path[384];
++          snprintf(pci_path,sizeof(pci_path),QMODEM_SYSFS_ROOT "/bus/pci/devices/%s",slot);
++          if (!is_dir(pci_path)) continue; }
+         if (found && strcmp(owner,slot)) return -1;
+         snprintf(owner,len,"%s",slot); found=1;
+     }
