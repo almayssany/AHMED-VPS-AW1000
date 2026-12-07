@@ -34,7 +34,7 @@ function store(k, v) { try { if (v === undefined) return localStorage.getItem(k)
 
 function fmtUptime(s) {
 	const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
-	return (d ? d + 'd ' : '') + (h ? h + 'h ' : '') + m + 'm';
+	return (d ? _('%dd').format(d) + ' ' : '') + (h ? _('%dh').format(h) + ' ' : '') + _('%dm').format(m);
 }
 
 return baseclass.extend({

@@ -1,14 +1,18 @@
 {
 	"admin/network/ahmed-ttl": {
-		"title": "TTL لكل واجهة",
+		"title": "TTL per interface",
 		"order": 95,
 		"action": {
 			"type": "view",
 			"path": "ahmed/ttl"
 		},
 		"depends": {
-			"acl": [ "luci-app-ahmed-ttl" ],
-			"uci": { "ahmed_ttl": true }
+			"acl": [
+				"luci-app-ahmed-ttl"
+			],
+			"uci": {
+				"ahmed_ttl": true
+			}
 		}
 	}
 }

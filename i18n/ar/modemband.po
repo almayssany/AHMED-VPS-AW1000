@@ -1,0 +1,230 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+msgid "Preferred LTE bands"
+msgstr "ترددات LTE المفضلة"
+
+msgid "Preferred 5G SA bands"
+msgstr "ترددات 5G SA المفضلة"
+
+msgid "Preferred 5G NSA bands"
+msgstr "ترددات 5G NSA المفضلة"
+
+msgid "Currently set LTE bands"
+msgstr "ترددات LTE المضبوطة حالياً"
+
+msgid "Currently set 5G SA bands"
+msgstr "ترددات 5G SA المضبوطة حالياً"
+
+msgid "Currently set 5G NSA bands"
+msgstr "ترددات 5G NSA المضبوطة حالياً"
+
+msgid "Preferred LTE/5G Bands"
+msgstr "ترددات LTE/5G المفضلة"
+
+msgid "Supported LTE bands"
+msgstr "ترددات LTE المدعومة"
+
+msgid "Supported 5G SA bands"
+msgstr "ترددات 5G SA المدعومة"
+
+msgid "Supported 5G NSA bands"
+msgstr "ترددات 5G NSA المدعومة"
+
+msgid "5G bands cannot be read. Check if your modem supports this technology and if it is in the list of supported modems."
+msgstr "لا يمكن قراءة ترددات 5G. تحقق من أن المودم يدعم هذه التقنية وأنه ضمن قائمة المودمات المدعومة."
+
+msgid "LTE bands cannot be read. Check if your modem supports this technology and if it is in the list of supported modems."
+msgstr "لا يمكن قراءة ترددات LTE. تحقق من أن المودم يدعم هذه التقنية وأنه ضمن قائمة المودمات المدعومة."
+
+msgid "Configuration modem frequency bands. More information about the modemband application on the %seko.one.pl forum%s."
+msgstr "إعداد ترددات المودم. مزيد من المعلومات حول تطبيق modemband في %sمنتدى eko.one.pl%s."
+
+msgid "More information about the modemband application on the"
+msgstr "مزيد من المعلومات حول تطبيق modemband في"
+
+msgid "eko.one.pl forum"
+msgstr "منتدى eko.one.pl"
+
+msgid "Unsupported Modem"
+msgstr "مودم غير مدعوم"
+
+msgid "No supported modem was found. Check if your modem supports this technology and if it is in the list of supported modems."
+msgstr "لم يتم العثور على مودم مدعوم. تحقق من أن المودم يدعم هذه التقنية وأنه ضمن قائمة المودمات المدعومة."
+
+msgid "Configuration Error"
+msgstr "خطأ في الإعدادات"
+
+msgid "LTE Bands Configuration"
+msgstr "إعداد ترددات LTE"
+
+msgid "5G SA Bands Configuration"
+msgstr "إعداد ترددات 5G SA"
+
+msgid "5G NSA Bands Configuration"
+msgstr "إعداد ترددات 5G NSA"
+
+msgid "Preferred bands settings"
+msgstr "إعدادات الترددات المفضلة"
+
+msgid "Modification of the bands"
+msgstr "تعديل الترددات"
+
+msgid "Modem information"
+msgstr "معلومات المودم"
+
+msgid "The new bands settings have been sent to the modem. If the changes are not visible, a restart of the connection, modem or router may be required."
+msgstr "تم إرسال إعدادات الترددات الجديدة إلى المودم. إذا لم تظهر التغييرات فقد تحتاج لإعادة تشغيل الاتصال أو المودم أو الراوتر."
+
+msgid "Apply changes"
+msgstr "تطبيق التغييرات"
+
+msgid "Restore"
+msgstr "استعادة"
+
+msgid "Please select a band(s)"
+msgstr "يرجى اختيار تردد أو أكثر"
+
+msgid "Bands configuration"
+msgstr "إعداد الترددات"
+
+msgid "Restore default bands"
+msgstr "استعادة الترددات الافتراضية"
+
+msgid "Waiting for device..."
+msgstr "بانتظار الجهاز..."
+
+msgid "Rebooting…"
+msgstr "جارٍ إعادة التشغيل…"
+
+msgid "Perform reboot"
+msgstr "تنفيذ إعادة التشغيل"
+
+msgid "Restart"
+msgstr "إعادة تشغيل"
+
+msgid "Reboot"
+msgstr "إعادة التشغيل"
+
+msgid "Refresh"
+msgstr "تحديث"
+
+msgid "Do you really want to restart the device?"
+msgstr "هل تريد فعلاً إعادة تشغيل الجهاز؟"
+
+msgid "Additional options"
+msgstr "خيارات إضافية"
+
+msgid "Select the preferred band(s) for the modem."
+msgstr "اختر الترددات المفضلة للمودم."
+
+msgid "Do you really want to set up all possible bands for the modem?"
+msgstr "هل تريد فعلاً ضبط كل الترددات الممكنة للمودم؟"
+
+msgid "Preferred bands"
+msgstr "الترددات المفضلة"
+
+msgid "Configuration"
+msgstr "الإعدادات"
+
+msgid "Configuration modemband"
+msgstr "إعدادات modemband"
+
+msgid "Configuration panel for modemband and gui application."
+msgstr "لوحة إعدادات modemband والواجهة الرسومية."
+
+msgid "Interface"
+msgstr "الواجهة"
+
+msgid "Network interface for Internet access."
+msgstr "واجهة الشبكة المستخدمة للوصول إلى الإنترنت."
+
+msgid "WAN restart after making changes to bands."
+msgstr "إعادة تشغيل WAN بعد تعديل الترددات."
+
+msgid "Modem restart"
+msgstr "إعادة تشغيل المودم"
+
+msgid "Modem restart after making changes to bands."
+msgstr "إعادة تشغيل المودم بعد تعديل الترددات."
+
+msgid "Restart with AT command"
+msgstr "إعادة التشغيل بأمر AT"
+
+msgid "AT command to restart the modem."
+msgstr "أمر AT لإعادة تشغيل المودم."
+
+msgid "Port for communication with the modem"
+msgstr "منفذ الاتصال بالمودم"
+
+msgid "Please select a port"
+msgstr "يرجى اختيار منفذ"
+
+msgid "Select one of the available ttyUSBX ports."
+msgstr "اختر أحد منافذ ttyUSBX المتاحة."
+
+msgid "Hint: Option dedicated to the ZTE MF286D router."
+msgstr "تلميح: خيار مخصص لراوتر ZTE MF286D."
+
+msgid "Disable"
+msgstr "تعطيل"
+
+msgid "Enable"
+msgstr "تفعيل"
+
+msgid "Modem settings template"
+msgstr "قالب إعدادات المودم"
+
+msgid "Modem template configuration"
+msgstr "إعداد قالب المودم"
+
+msgid "Settings panel for the modemband application that allows you to customize the package for your modem."
+msgstr "لوحة إعدادات تطبيق modemband تتيح تخصيص الحزمة لمودمك."
+
+msgid "Edit script"
+msgstr "تعديل السكربت"
+
+msgid "Supported bands depend on the region in which the modem operates. By modifying the DEFAULT_LTE_BANDS variable, you can easily adapt the package to your modem."
+msgstr "الترددات المدعومة تعتمد على منطقة عمل المودم. بتعديل المتغير DEFAULT_LTE_BANDS يمكنك تكييف الحزمة مع مودمك بسهولة."
+
+msgid "Waiting to read data from the modem..."
+msgstr "بانتظار قراءة البيانات من المودم..."
+
+msgid "Edit"
+msgstr "تعديل"
+
+msgid "Template loaded"
+msgstr "تم تحميل القالب"
+
+msgid "Refresh the view"
+msgstr "تحديث العرض"
+
+msgid "Reload"
+msgstr "إعادة تحميل"
+
+msgid "Select the modem settings file"
+msgstr "اختر ملف إعدادات المودم"
+
+msgid "Select the template assigned to the Vendor and ProdID of the modem."
+msgstr "اختر القالب المخصص لـ Vendor و ProdID الخاصين بالمودم."
+
+msgid "Band selection switch"
+msgstr "مفتاح اختيار الترددات"
+
+msgid "Deselect all"
+msgstr "إلغاء تحديد الكل"
+
+msgid "Select all"
+msgstr "تحديد الكل"
+
+msgid "Bands are disabled..."
+msgstr "الترددات معطّلة..."
+
+msgid "Check if you have selected the bands correctly."
+msgstr "تحقق من أنك اخترت الترددات بشكل صحيح."
+
+msgid "No bands data available."
+msgstr "لا توجد بيانات ترددات."

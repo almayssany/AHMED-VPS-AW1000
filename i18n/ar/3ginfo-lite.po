@@ -1,0 +1,227 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+msgid "Information about 3G/4G/5G connection"
+msgstr "معلومات اتصال 3G/4G/5G"
+
+msgid "More information about the 3ginfo on the %seko.one.pl forum%s."
+msgstr "مزيد من المعلومات حول 3ginfo في %sمنتدى eko.one.pl%s."
+
+msgid "eko.one.pl forum"
+msgstr "منتدى eko.one.pl"
+
+msgid "Details"
+msgstr "التفاصيل"
+
+msgid "USB debug information"
+msgstr "معلومات تصحيح USB"
+
+msgid "Configuration"
+msgstr "الإعدادات"
+
+msgid "General Information"
+msgstr "معلومات عامة"
+
+msgid "Modem Information"
+msgstr "معلومات المودم"
+
+msgid "Cell / Signal Information"
+msgstr "معلومات الخلية / الإشارة"
+
+msgid "Technology"
+msgstr "التقنية"
+
+msgid "Operator"
+msgstr "المشغّل"
+
+msgid "Signal strength"
+msgstr "قوة الإشارة"
+
+msgid "Connection statistics"
+msgstr "إحصائيات الاتصال"
+
+msgid "Modem type"
+msgstr "نوع المودم"
+
+msgid "Additional information"
+msgstr "معلومات إضافية"
+
+msgid "Revision / Firmware"
+msgstr "المراجعة / البرنامج الثابت"
+
+msgid "IP adress / Communication Port"
+msgstr "عنوان IP / منفذ الاتصال"
+
+msgid "Chip Temperature"
+msgstr "حرارة الشريحة"
+
+msgid "Configuration 3ginfo-lite"
+msgstr "إعدادات 3ginfo-lite"
+
+msgid "Configuration panel for the 3ginfo-lite application."
+msgstr "لوحة إعدادات تطبيق 3ginfo-lite."
+
+msgid "Network"
+msgstr "الشبكة"
+
+msgid "IP adress / Port for communication with the modem"
+msgstr "عنوان IP / منفذ الاتصال بالمودم"
+
+msgid "Protocol"
+msgstr "البروتوكول"
+
+msgid "Select the appropriate settings. <br /> <br />Traditional modem. <br /> Select one of the available ttyUSBX ports.<br /> <br />HiLink modem. <br /> Enter the IP address 192.168.X.X under which the modem is available."
+msgstr "اختر الإعدادات المناسبة. <br /> <br />مودم تقليدي. <br /> اختر أحد منافذ ttyUSBX المتاحة.<br /> <br />مودم HiLink. <br /> أدخل عنوان IP بصيغة 192.168.X.X الذي يمكن الوصول للمودم عبره."
+
+msgid "Very good"
+msgstr "جيدة جداً"
+
+msgid "Good"
+msgstr "جيدة"
+
+msgid "Weak"
+msgstr "ضعيفة"
+
+msgid "Very weak"
+msgstr "ضعيفة جداً"
+
+msgid "Excellent"
+msgstr "ممتازة"
+
+msgid "Mid cell"
+msgstr "منتصف الخلية"
+
+msgid "Cell edge"
+msgstr "طرف الخلية"
+
+msgid "SIM status"
+msgstr "حالة الشريحة"
+
+msgid "Not registered"
+msgstr "غير مسجّل"
+
+msgid "Registered"
+msgstr "مسجّل"
+
+msgid "Registered (roaming)"
+msgstr "مسجّل (تجوال)"
+
+msgid "Registered, only SMS"
+msgstr "مسجّل، رسائل فقط"
+
+msgid "Registered (roaming), only SMS"
+msgstr "مسجّل (تجوال)، رسائل فقط"
+
+msgid "Searching.."
+msgstr "جارٍ البحث.."
+
+msgid "Registering denied"
+msgstr "رُفض التسجيل"
+
+msgid "Waiting to read data from the modem..."
+msgstr "بانتظار قراءة البيانات من المودم..."
+
+msgid "Waiting for connection data..."
+msgstr "بانتظار بيانات الاتصال..."
+
+msgid "BTS Search"
+msgstr "البحث عن البرج"
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "Search BTS using Cell ID"
+msgstr "البحث عن البرج بواسطة Cell ID"
+
+msgid "Hint: To set up a BTS search engine, all you have to do is select the dedicated website for your location."
+msgstr "تلميح: لإعداد محرك البحث عن الأبراج، اختر الموقع المخصص لمنطقتك."
+
+msgid "BTS search settings"
+msgstr "إعدادات البحث عن الأبراج"
+
+msgid "Website to search for BTS"
+msgstr "موقع البحث عن الأبراج"
+
+msgid "Select a website for searching."
+msgstr "اختر موقعاً للبحث."
+
+msgid "SIM Slot"
+msgstr "منفذ الشريحة"
+
+msgid "Problem with registering to the network, check the SIM card."
+msgstr "مشكلة في التسجيل بالشبكة، تحقق من الشريحة."
+
+msgid "SIM PIN required"
+msgstr "مطلوب رمز PIN للشريحة"
+
+msgid "SIM PUK required"
+msgstr "مطلوب رمز PUK للشريحة"
+
+msgid "SIM failure"
+msgstr "عطل في الشريحة"
+
+msgid "SIM busy"
+msgstr "الشريحة مشغولة"
+
+msgid "SIM wrong"
+msgstr "شريحة خاطئة"
+
+msgid "SIM PIN2 required"
+msgstr "مطلوب رمز PIN2 للشريحة"
+
+msgid "SIM PUK2 required"
+msgstr "مطلوب رمز PUK2 للشريحة"
+
+msgid "There is a problem reading data from the modem. <br /><br /><b>Please check:</b> <ul><li>1. Modem availability in the system.</li><li>2. The correct installation of the SIM card in the modem.</li><li> 3. Port for communication with the modem.</li><li><ul>"
+msgstr "توجد مشكلة في قراءة البيانات من المودم. <br /><br /><b>يرجى التحقق من:</b> <ul><li>1. توفر المودم في النظام.</li><li>2. تركيب الشريحة في المودم بشكل صحيح.</li><li> 3. منفذ الاتصال بالمودم.</li><li><ul>"
+
+msgid "There is a problem reading connection data. <br /><br /><b>Please check:</b> <ul><li>1. Connection of the modem to the internet, the correctness of the entered APN. Some modems need to force the APN on the modem using at commands to connect to internet.</li><li> 2. Check that the correct interface assigned to the modem is selected. The default name of the interface in the package is wan.</li><li><ul>"
+msgstr "توجد مشكلة في قراءة بيانات الاتصال. <br /><br /><b>يرجى التحقق من:</b> <ul><li>1. اتصال المودم بالإنترنت وصحة APN المدخل. بعض المودمات تحتاج فرض APN عبر أوامر AT للاتصال بالإنترنت.</li><li> 2. اختيار الواجهة الصحيحة المخصصة للمودم. الاسم الافتراضي للواجهة في الحزمة هو wan.</li><li><ul>"
+
+msgid "Defined modems"
+msgstr "المودمات المعرّفة"
+
+msgid "Interface for selecting user defined modems."
+msgstr "واجهة لاختيار المودمات التي عرّفها المستخدم."
+
+msgid "Modem selection menu"
+msgstr "قائمة اختيار المودم"
+
+msgid "SIM card menu"
+msgstr "قائمة الشريحة"
+
+msgid "Information read from the SIM card and device."
+msgstr "معلومات مقروءة من الشريحة والجهاز."
+
+msgid "Hint"
+msgstr "تلميح"
+
+msgid "CLICK ME TO SEE NEW MENU"
+msgstr "اضغط هنا لرؤية القائمة الجديدة"
+
+msgid "Diagnostics"
+msgstr "التشخيص"
+
+msgid "Execution of various commands to check the availability of the modem and eliminate errors in the data collected by the scripts."
+msgstr "تنفيذ أوامر متنوعة للتحقق من توفر المودم ومعالجة الأخطاء في البيانات التي تجمعها السكربتات."
+
+msgid "Show devices"
+msgstr "عرض الأجهزة"
+
+msgid "Check availability of ttyX ports."
+msgstr "التحقق من توفر منافذ ttyX."
+
+msgid "Check data read by the 3ginfo scripts."
+msgstr "التحقق من البيانات التي تقرأها سكربتات 3ginfo."
+
+msgid "Debug"
+msgstr "تصحيح"
+
+msgid "Clear"
+msgstr "مسح"
+
+msgid "Download"
+msgstr "تنزيل"

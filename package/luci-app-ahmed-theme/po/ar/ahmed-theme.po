@@ -1,0 +1,203 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+msgid "%d seconds"
+msgstr "%d ثانية"
+
+msgid "Advanced"
+msgstr "متقدم"
+
+msgid "Animated aurora"
+msgstr "شفق متحرك"
+
+msgid "Animations & effects"
+msgstr "الحركات والتأثيرات"
+
+msgid "Appended at the end of the theme. Example: .ah-sidebar { border-width: 2px }"
+msgstr "يُضاف في نهاية الثيم. مثال: .ah-sidebar { border-width: 2px }"
+
+msgid "Automatic (by language)"
+msgstr "تلقائي حسب اللغة"
+
+msgid "Automatic (follow device)"
+msgstr "تلقائي (حسب الجهاز)"
+
+msgid "Background & glass"
+msgstr "الخلفية والزجاج"
+
+msgid "Background image URL"
+msgstr "رابط صورة الخلفية"
+
+msgid "Background style"
+msgstr "نمط الخلفية"
+
+msgid "Blur strength"
+msgstr "قوة التمويه"
+
+msgid "Brand name"
+msgstr "اسم العلامة"
+
+msgid "CPU, memory, uptime and 5G signal."
+msgstr "المعالج، الذاكرة، مدة التشغيل، وإشارة 5G."
+
+msgid "Change any setting and see the result instantly. Press"
+msgstr "غيّر أي إعداد وشاهد النتيجة فوراً. اضغط"
+
+msgid "Classic (serif)"
+msgstr "كلاسيكي (نسخ)"
+
+msgid "Colour presets"
+msgstr "ألوان جاهزة"
+
+msgid "Colours & mode"
+msgstr "الألوان والوضع"
+
+msgid "Comfortable"
+msgstr "مريح"
+
+msgid "Compact"
+msgstr "مضغوط"
+
+msgid "Corner radius"
+msgstr "استدارة الزوايا"
+
+msgid "Custom CSS"
+msgstr "CSS مخصص"
+
+msgid "Dark"
+msgstr "داكن"
+
+msgid "Density"
+msgstr "كثافة العرض"
+
+msgid "Design your interface: colours, dark mode, glass, background, fonts, menu position, brand name and custom CSS. Every change is previewed instantly before saving."
+msgstr "صمّم واجهتك كما تريد: الألوان، الوضع الليلي، الزجاج، الخلفية، الخطوط، مكان القائمة، الاسم والشعار وكود CSS خاص. كل تعديل يظهر مباشرةً قبل الحفظ."
+
+msgid "Display mode"
+msgstr "وضع العرض"
+
+msgid "Dot grid"
+msgstr "شبكة نقاط"
+
+msgid "Emerald"
+msgstr "زمرد"
+
+msgid "Example: /luci-static/ahmed/bg.jpg or an https link"
+msgstr "مثال: /luci-static/ahmed/bg.jpg أو رابط https"
+
+msgid "Fire Red"
+msgstr "أحمر ناري"
+
+msgid "Font family"
+msgstr "نوع الخط"
+
+msgid "Font size"
+msgstr "حجم الخط"
+
+msgid "Glass effect"
+msgstr "تأثير الزجاج (Glass)"
+
+msgid "Gold"
+msgstr "ذهبي"
+
+msgid "Image"
+msgstr "صورة"
+
+msgid "Invalid colour, example: #7c3aed"
+msgstr "لون غير صالح، مثال: #7c3aed"
+
+msgid "Left"
+msgstr "يسار"
+
+msgid "Left to right"
+msgstr "من اليسار لليمين"
+
+msgid "Light"
+msgstr "فاتح"
+
+msgid "Live stats in the top bar"
+msgstr "إحصائيات حيّة في الشريط العلوي"
+
+msgid "Menu position"
+msgstr "مكان القائمة"
+
+msgid "Menu width"
+msgstr "عرض القائمة"
+
+msgid "Monospace"
+msgstr "برمجي"
+
+msgid "Name & brand"
+msgstr "الاسم والشعار"
+
+msgid "Ocean"
+msgstr "المحيط"
+
+msgid "Page direction"
+msgstr "اتجاه الصفحة"
+
+msgid "Primary colour"
+msgstr "اللون الأساسي"
+
+msgid "Refresh stats every"
+msgstr "تحديث الإحصائيات كل"
+
+msgid "Reset theme"
+msgstr "إعادة ضبط الثيم"
+
+msgid "Restore defaults"
+msgstr "استعادة الافتراضي"
+
+msgid "Right"
+msgstr "يمين"
+
+msgid "Right to left (Arabic)"
+msgstr "من اليمين لليسار (عربي)"
+
+msgid "Rose"
+msgstr "وردي"
+
+msgid "Rounded"
+msgstr "دائري"
+
+msgid "Secondary colour (gradient)"
+msgstr "اللون الثانوي (التدرج)"
+
+msgid "Shape & layout"
+msgstr "الشكل والتخطيط"
+
+msgid "Slate"
+msgstr "رمادي أنيق"
+
+msgid "Soft gradient"
+msgstr "تدرج هادئ"
+
+msgid "Solid colour"
+msgstr "لون ثابت"
+
+msgid "Subtitle"
+msgstr "العنوان الفرعي"
+
+msgid "Sunset"
+msgstr "غروب"
+
+msgid "System (default)"
+msgstr "النظام (افتراضي)"
+
+msgid "Theme Studio"
+msgstr "استوديو الثيم"
+
+msgid "Turn off for maximum speed on slow devices."
+msgstr "أطفئها لأقصى سرعة على الأجهزة الضعيفة."
+
+msgid "Violet Night"
+msgstr "ليلة بنفسجية"
+
+msgid "on any page for quick search."
+msgstr "في أي صفحة للبحث السريع."
+
+msgid "🎨 Live preview"
+msgstr "🎨 معاينة حيّة"

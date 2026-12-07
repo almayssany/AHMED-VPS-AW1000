@@ -18,8 +18,8 @@ const COLORS = {
 	cyan: '#22e0e0', magenta: '#e03be0', white: '#ffffff'
 };
 const COLOR_NAMES = [
-	['red', 'أحمر'], ['green', 'أخضر'], ['blue', 'أزرق'], ['yellow', 'أصفر'],
-	['cyan', 'سماوي'], ['magenta', 'بنفسجي'], ['white', 'أبيض'], ['off', 'مطفأ']
+	['red', _('Red')], ['green', _('Green')], ['blue', _('Blue')], ['yellow', _('Yellow')],
+	['cyan', _('Cyan')], ['magenta', _('Magenta')], ['white', _('White')], ['off', _('Off')]
 ];
 
 const SVG = {
@@ -33,16 +33,16 @@ const SVG = {
 };
 
 const PANEL = [
-	{ id: 'power',    label: 'الطاقة',  leds: ['green:power'] },
+	{ id: 'power',    label: _('Power'),  leds: ['green:power'] },
 	{ id: 'g5',       label: '5G',      rgb: '5g' },
-	{ id: 'signal',   label: 'الإشارة', rgb: 'signal' },
-	{ id: 'internet', label: 'الإنترنت', leds: ['green:internet'] },
-	{ id: 'wifi',     label: 'واي فاي', leds: ['green:wifi'] },
-	{ id: 'phone',    label: 'الهاتف',  leds: ['green:phone'] },
-	{ id: 'wanport',  label: 'منفذ WAN', leds: ['90000.mdio-1:1c:green:wan'] }
+	{ id: 'signal',   label: _('Signal'), rgb: 'signal' },
+	{ id: 'internet', label: _('Internet'), leds: ['green:internet'] },
+	{ id: 'wifi',     label: _('Wi-Fi'), leds: ['green:wifi'] },
+	{ id: 'phone',    label: _('Phone'),  leds: ['green:phone'] },
+	{ id: 'wanport',  label: _('WAN port'), leds: ['90000.mdio-1:1c:green:wan'] }
 ];
 
-const RAT_NAMES = { '5g': '5G', '4g': '4G LTE', '3g': '3G', '2g': '2G', 'none': 'لا خدمة' };
+const RAT_NAMES = { '5g': '5G', '4g': '4G LTE', '3g': '3G', '2g': '2G', 'none': _('No service') };
 
 function getStatus() {
 	return L.resolveDefault(fs.exec_direct('/usr/sbin/aw1000-ledd', ['status'], 'json'), null);
@@ -101,12 +101,12 @@ function renderPanel(st) {
 			E('div', { 'class': 'aw-lamps' }, lamps)
 		]),
 		E('div', { 'class': 'aw-pills' }, [
-			pill('الشبكة', RAT_NAMES[m.rat] || '—', m.rat == '5g' ? 'blue' : (m.rat && m.rat != 'none' ? 'green' : 'red')),
-			pill('الإشارة', sig + '%', sig >= 60 ? 'green' : sig >= 35 ? 'yellow' : 'red'),
+			pill(_('Network'), RAT_NAMES[m.rat] || '—', m.rat == '5g' ? 'blue' : (m.rat && m.rat != 'none' ? 'green' : 'red')),
+			pill(_('Signal'), sig + '%', sig >= 60 ? 'green' : sig >= 35 ? 'yellow' : 'red'),
 			pill('RSRP', m.rsrp ? m.rsrp + ' dBm' : '—'),
-			pill('الإنترنت', net == 'ok' ? 'متصل' : net == 'fail' ? 'لا يوجد' : net == 'none' ? 'لا مسار' : '—', net == 'ok' ? 'green' : 'red'),
-			pill('منفذ AT', m.port || '—'),
-			pill('المحرك', st && st.running ? (st.dark ? 'وضع مظلم' : 'يعمل') : 'متوقف', st && st.running ? 'green' : 'red')
+			pill(_('Internet'), net == 'ok' ? _('Connected') : net == 'fail' ? _('Offline') : net == 'none' ? _('No route') : '—', net == 'ok' ? 'green' : 'red'),
+			pill(_('AT port'), m.port || '—'),
+			pill(_('Engine'), st && st.running ? (st.dark ? _('Dark mode') : _('Running')) : _('Stopped'), st && st.running ? 'green' : 'red')
 		]),
 		E('div', { 'class': 'aw-meter' }, [ E('div', { 'style': 'width:' + sig + '%' }) ])
 	]);
@@ -150,116 +150,116 @@ return view.extend({
 	},
 
 	render([, status]) {
-		const m = new form.Map('aw1000led', 'استوديو أضواء AW1000',
-			'تحكم كامل بكل ضوء في الراوتر: ألوان RGB لضوئي 5G والإشارة، عرض قوة الإشارة ونوع الشبكة، حالة الإنترنت الحقيقية، الواي فاي، الهاتف المتصل، الوضع الليلي ووضع التخفي.');
+		const m = new form.Map('aw1000led', _('AW1000 LED Studio'),
+			_('Full control of every LED on the router: RGB colours for the 5G and signal LEDs, signal strength and network type, real internet status, Wi-Fi, connected phone, night mode and stealth mode.'));
 
 		/* ---------- general ---------- */
-		let s = m.section(form.NamedSection, 'global', 'global', 'الإعدادات العامة');
-		s.tab('main', 'عام');
-		s.tab('night', 'الوضع الليلي');
-		s.tab('modem', 'المودم');
+		let s = m.section(form.NamedSection, 'global', 'global', _('General settings'));
+		s.tab('main', _('General'));
+		s.tab('night', _('Night mode'));
+		s.tab('modem', _('Modem'));
 
-		let o = s.taboption('main', form.Flag, 'enabled', 'تفعيل محرك الأضواء');
+		let o = s.taboption('main', form.Flag, 'enabled', _('Enable LED engine'));
 		o.rmempty = false;
-		o = s.taboption('main', form.Flag, 'stealth', 'وضع التخفي', 'إطفاء جميع الأضواء نهائياً.');
+		o = s.taboption('main', form.Flag, 'stealth', _('Stealth mode'), _('Turn every LED off.'));
 		o.rmempty = false;
 
-		o = s.taboption('night', form.Flag, 'night', 'تفعيل الوضع الليلي', 'إطفاء الأضواء تلقائياً خلال ساعات محددة.');
+		o = s.taboption('night', form.Flag, 'night', _('Enable night mode'), _('Turn the LEDs off automatically during the selected hours.'));
 		o.rmempty = false;
 		const hours = (opt) => { for (let h = 0; h < 24; h++) opt.value(String(h), ('0' + h).slice(-2) + ':00'); return opt; };
-		o = hours(s.taboption('night', form.ListValue, 'night_start', 'من الساعة'));
+		o = hours(s.taboption('night', form.ListValue, 'night_start', _('From')));
 		o.depends('night', '1'); o.default = '23';
-		o = hours(s.taboption('night', form.ListValue, 'night_end', 'إلى الساعة'));
+		o = hours(s.taboption('night', form.ListValue, 'night_end', _('To')));
 		o.depends('night', '1'); o.default = '7';
-		o = s.taboption('night', form.Flag, 'night_keep_power', 'إبقاء ضوء الطاقة مضاءً');
+		o = s.taboption('night', form.Flag, 'night_keep_power', _('Keep the power LED on'));
 		o.depends('night', '1'); o.default = '1';
 
-		o = s.taboption('modem', form.Value, 'at_port', 'منفذ AT', '"auto" = يتم سؤال QModem تلقائياً.');
-		o.value('auto', 'تلقائي');
+		o = s.taboption('modem', form.Value, 'at_port', _('AT port'), _('"auto" = ask QModem automatically.'));
+		o.value('auto', _('Automatic'));
 		['/dev/ttyUSB1', '/dev/ttyUSB2', '/dev/ttyUSB3', '/dev/ttyACM0'].forEach(p => o.value(p));
 		o.default = 'auto';
-		o = s.taboption('modem', form.Value, 'interval', 'فاصل قراءة المودم (ثانية)');
+		o = s.taboption('modem', form.Value, 'interval', _('Modem poll interval (seconds)'));
 		o.datatype = 'range(3,300)'; o.default = '10';
-		o = s.taboption('modem', form.Value, 'ping_host', 'عنوان فحص الإنترنت');
+		o = s.taboption('modem', form.Value, 'ping_host', _('Internet check host'));
 		o.datatype = 'host'; o.default = '1.1.1.1';
-		o = s.taboption('modem', form.Value, 'ping_host2', 'عنوان فحص احتياطي');
+		o = s.taboption('modem', form.Value, 'ping_host2', _('Fallback check host'));
 		o.datatype = 'host'; o.default = '8.8.8.8';
 
 		/* ---------- RGB LEDs ---------- */
-		s = m.section(form.TypedSection, 'rgb', 'أضواء RGB (5G والإشارة)');
+		s = m.section(form.TypedSection, 'rgb', _('RGB LEDs (5G and signal)'));
 		s.anonymous = false;
 		s.addremove = false;
-		s.sectiontitle = (sid) => '◉ ' + (uci.get('aw1000led', sid, 'label') || sid);
+		s.sectiontitle = (sid) => '◉ ' + _(uci.get('aw1000led', sid, 'label') || sid);
 
-		o = s.option(form.ListValue, 'mode', 'الوضع');
-		o.value('network', 'نوع الشبكة (5G / 4G / 3G)');
-		o.value('signal', 'قوة الإشارة');
-		o.value('internet', 'حالة الإنترنت');
-		o.value('static', 'لون ثابت');
-		o.value('blink', 'لون وامض');
-		o.value('cpu', 'حِمل المعالج');
-		o.value('rainbow', 'قوس قزح');
-		o.value('off', 'مطفأ');
+		o = s.option(form.ListValue, 'mode', _('Mode'));
+		o.value('network', _('Network type (5G / 4G / 3G)'));
+		o.value('signal', _('Signal strength'));
+		o.value('internet', _('Internet status'));
+		o.value('static', _('Solid colour'));
+		o.value('blink', _('Blinking colour'));
+		o.value('cpu', _('CPU load'));
+		o.value('rainbow', _('Rainbow'));
+		o.value('off', _('Off'));
 
-		o = colorList(s.option(form.ListValue, 'color', 'اللون'));
+		o = colorList(s.option(form.ListValue, 'color', _('Colour')));
 		o.depends('mode', 'static'); o.depends('mode', 'blink');
 
-		o = s.option(form.Value, 'delay_on', 'مدة الإضاءة (ms)');
+		o = s.option(form.Value, 'delay_on', _('On time (ms)'));
 		o.datatype = 'range(50,10000)'; o.default = '500'; o.depends('mode', 'blink');
-		o = s.option(form.Value, 'delay_off', 'مدة الإطفاء (ms)');
+		o = s.option(form.Value, 'delay_off', _('Off time (ms)'));
 		o.datatype = 'range(50,10000)'; o.default = '500'; o.depends('mode', 'blink');
 
-		o = colorList(s.option(form.ListValue, 'color_5g', 'لون 5G')); o.default = 'blue'; o.depends('mode', 'network');
-		o = colorList(s.option(form.ListValue, 'color_4g', 'لون 4G')); o.default = 'green'; o.depends('mode', 'network');
-		o = colorList(s.option(form.ListValue, 'color_3g', 'لون 3G')); o.default = 'yellow'; o.depends('mode', 'network');
+		o = colorList(s.option(form.ListValue, 'color_5g', _('5G colour'))); o.default = 'blue'; o.depends('mode', 'network');
+		o = colorList(s.option(form.ListValue, 'color_4g', _('4G colour'))); o.default = 'green'; o.depends('mode', 'network');
+		o = colorList(s.option(form.ListValue, 'color_3g', _('3G colour'))); o.default = 'yellow'; o.depends('mode', 'network');
 
-		o = s.option(form.Value, 'sig_good', 'حد الإشارة الممتازة (%)');
+		o = s.option(form.Value, 'sig_good', _('Excellent signal threshold (%)'));
 		o.datatype = 'range(1,100)'; o.default = '60'; o.depends('mode', 'signal');
-		o = s.option(form.Value, 'sig_fair', 'حد الإشارة المتوسطة (%)');
+		o = s.option(form.Value, 'sig_fair', _('Fair signal threshold (%)'));
 		o.datatype = 'range(1,100)'; o.default = '35'; o.depends('mode', 'signal');
-		o = colorList(s.option(form.ListValue, 'color_good', 'لون الإشارة الممتازة')); o.default = 'green'; o.depends('mode', 'signal');
-		o = colorList(s.option(form.ListValue, 'color_fair', 'لون الإشارة المتوسطة')); o.default = 'yellow'; o.depends('mode', 'signal');
-		o = colorList(s.option(form.ListValue, 'color_poor', 'لون الإشارة الضعيفة')); o.default = 'red'; o.depends('mode', 'signal');
+		o = colorList(s.option(form.ListValue, 'color_good', _('Excellent signal colour'))); o.default = 'green'; o.depends('mode', 'signal');
+		o = colorList(s.option(form.ListValue, 'color_fair', _('Fair signal colour'))); o.default = 'yellow'; o.depends('mode', 'signal');
+		o = colorList(s.option(form.ListValue, 'color_poor', _('Poor signal colour'))); o.default = 'red'; o.depends('mode', 'signal');
 
-		o = colorList(s.option(form.ListValue, 'color_none', 'لون "لا خدمة" (وامض)'));
+		o = colorList(s.option(form.ListValue, 'color_none', _('"No service" colour (blinking)')));
 		o.default = 'red'; o.depends('mode', 'signal'); o.depends('mode', 'network');
 
 		/* ---------- single-colour LEDs ---------- */
-		s = m.section(form.TypedSection, 'led', 'الأضواء الأحادية');
+		s = m.section(form.TypedSection, 'led', _('Single-colour LEDs'));
 		s.anonymous = false;
 		s.addremove = false;
-		s.sectiontitle = (sid) => '● ' + (uci.get('aw1000led', sid, 'label') || sid);
+		s.sectiontitle = (sid) => '● ' + _(uci.get('aw1000led', sid, 'label') || sid);
 
-		o = s.option(form.ListValue, 'mode', 'الوضع');
-		o.value('default', 'افتراضي النظام');
-		o.value('on', 'مضاء دائماً');
-		o.value('off', 'مطفأ');
-		o.value('internet', 'حالة الإنترنت الفعلية');
-		o.value('wifi', 'نشاط الواي فاي');
-		o.value('tether', 'هاتف متصل عبر USB');
-		o.value('modem', 'تسجيل المودم بالشبكة');
-		o.value('netdev', 'نشاط واجهة شبكة');
-		o.value('timer', 'وميض');
-		o.value('heartbeat', 'نبض القلب');
-		o.value('activity', 'نشاط المعالج');
+		o = s.option(form.ListValue, 'mode', _('Mode'));
+		o.value('default', _('System default'));
+		o.value('on', _('Always on'));
+		o.value('off', _('Off'));
+		o.value('internet', _('Real internet status'));
+		o.value('wifi', _('Wi-Fi activity'));
+		o.value('tether', _('Phone connected over USB'));
+		o.value('modem', _('Modem registered'));
+		o.value('netdev', _('Network interface activity'));
+		o.value('timer', _('Blink'));
+		o.value('heartbeat', _('Heartbeat'));
+		o.value('activity', _('CPU activity'));
 
-		o = s.option(widgets.DeviceSelect, 'netdev_dev', 'الواجهة');
+		o = s.option(widgets.DeviceSelect, 'netdev_dev', _('Interface'));
 		o.noaliases = true; o.depends('mode', 'netdev');
-		o = s.option(form.MultiValue, 'netdev_mode', 'يتفاعل مع');
-		o.value('link', 'الاتصال'); o.value('tx', 'الإرسال'); o.value('rx', 'الاستقبال');
+		o = s.option(form.MultiValue, 'netdev_mode', _('Reacts to'));
+		o.value('link', _('Link')); o.value('tx', _('Transmit')); o.value('rx', _('Receive'));
 		o.default = 'link tx rx'; o.depends('mode', 'netdev');
 
-		o = s.option(form.Value, 'delay_on', 'مدة الإضاءة (ms)');
+		o = s.option(form.Value, 'delay_on', _('On time (ms)'));
 		o.datatype = 'range(50,10000)'; o.default = '500'; o.depends('mode', 'timer');
-		o = s.option(form.Value, 'delay_off', 'مدة الإطفاء (ms)');
+		o = s.option(form.Value, 'delay_off', _('Off time (ms)'));
 		o.datatype = 'range(50,10000)'; o.default = '500'; o.depends('mode', 'timer');
 
-		o = s.option(form.Button, '_test', 'اختبار');
-		o.inputtitle = 'وميض 3 مرات';
+		o = s.option(form.Button, '_test', _('Test'));
+		o.inputtitle = _('Blink 3 times');
 		o.inputstyle = 'action';
 		o.onclick = function(ev, sid) {
 			const sysfs = uci.get('aw1000led', sid, 'sysfs');
-			ui.addNotification(null, E('p', 'جارٍ اختبار الضوء ' + sysfs + ' …'), 'info');
+			ui.addNotification(null, E('p', _('Testing LED %s …').format(sysfs)), 'info');
 			return fs.exec('/usr/sbin/aw1000-ledd', ['test', sysfs]);
 		};
 

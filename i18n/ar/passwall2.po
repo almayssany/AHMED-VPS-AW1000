@@ -1,0 +1,2633 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+msgid "Auto"
+msgstr "تلقائي"
+
+msgid "RUNNING"
+msgstr "يعمل"
+
+msgid "NOT RUNNING"
+msgstr "متوقف"
+
+msgid "Working..."
+msgstr "جارٍ العمل..."
+
+msgid "Problem detected!"
+msgstr "تم اكتشاف مشكلة!"
+
+msgid "Touch Check"
+msgstr "اختبار الاتصال"
+
+msgid "Global"
+msgstr "عام"
+
+msgid "Kernel Unsupported"
+msgstr "النواة غير مدعومة"
+
+msgid "Basic Settings"
+msgstr "الإعدادات الأساسية"
+
+msgid "Node List"
+msgstr "قائمة العُقد"
+
+msgid "Other Settings"
+msgstr "إعدادات أخرى"
+
+msgid "Load Balancing"
+msgstr "موازنة الحمل"
+
+msgid "Enter interface"
+msgstr "أدخل الواجهة"
+
+msgid "Rule Manage"
+msgstr "إدارة القواعد"
+
+msgid "Rule List"
+msgstr "قائمة القواعد"
+
+msgid "Access control"
+msgstr "التحكم بالوصول"
+
+msgid "Runtime Logs"
+msgstr "سجلات التشغيل"
+
+msgid "Node Config"
+msgstr "إعداد العقدة"
+
+msgid "Running Status"
+msgstr "حالة التشغيل"
+
+msgid "Baidu Connection"
+msgstr "اتصال Baidu"
+
+msgid "Google Connection"
+msgstr "اتصال Google"
+
+msgid "GitHub Connection"
+msgstr "اتصال GitHub"
+
+msgid "Instagram Connection"
+msgstr "اتصال Instagram"
+
+msgid "Node Check"
+msgstr "فحص العقدة"
+
+msgid "Check..."
+msgstr "جارٍ الفحص..."
+
+msgid "Clear"
+msgstr "مسح"
+
+msgid "Main switch"
+msgstr "المفتاح الرئيسي"
+
+msgid "Node"
+msgstr "العقدة"
+
+msgid "Edit Current Node"
+msgstr "تعديل العقدة الحالية"
+
+msgid "Localhost Proxy"
+msgstr "وكيل الجهاز المحلي"
+
+msgid "When selected, localhost can transparent proxy."
+msgstr "عند التفعيل يمكن للراوتر نفسه استخدام الوكيل الشفاف."
+
+msgid "Client Proxy"
+msgstr "وكيل العملاء"
+
+msgid "When selected, devices in LAN can transparent proxy. Otherwise, it will not be proxy. But you can still use access control to allow the designated device to proxy."
+msgstr "عند التفعيل تمر أجهزة الشبكة المحلية عبر الوكيل الشفاف، وإلا فلن تمر عبره. ويمكنك مع ذلك استخدام التحكم بالوصول للسماح لأجهزة محددة."
+
+msgid "Missing components, transparent proxy is unavailable."
+msgstr "مكونات مفقودة، الوكيل الشفاف غير متاح."
+
+msgid "Socks Config"
+msgstr "إعدادات Socks"
+
+msgid "Socks Node"
+msgstr "عقدة Socks"
+
+msgid "Current Node"
+msgstr "العقدة الحالية"
+
+msgid "Port Status"
+msgstr "حالة المنفذ"
+
+msgid "Listen Port"
+msgstr "منفذ الاستماع"
+
+msgid "0 is not use"
+msgstr "0 يعني عدم الاستخدام"
+
+msgid "Current node: %s"
+msgstr "العقدة الحالية: %s"
+
+msgid "IP:Port mode acceptable, multi value split with english comma."
+msgstr "الصيغة IP:Port مقبولة، افصل القيم المتعددة بفاصلة إنجليزية."
+
+msgid "Direct DNS Protocol"
+msgstr "بروتوكول DNS المباشر"
+
+msgid "Direct DNS"
+msgstr "DNS المباشر"
+
+msgid "Direct DNS DoH"
+msgstr "DNS المباشر عبر DoH"
+
+msgid "Direct DNS EDNS Client Subnet"
+msgstr "EDNS Client Subnet لـ DNS المباشر"
+
+msgid "Remote DNS Protocol"
+msgstr "بروتوكول DNS البعيد"
+
+msgid "Remote DNS"
+msgstr "DNS البعيد"
+
+msgid "Remote DNS DoH"
+msgstr "DNS البعيد عبر DoH"
+
+msgid "Remote DNS EDNS Client Subnet"
+msgstr "EDNS Client Subnet لـ DNS البعيد"
+
+msgid "Notify the DNS server when the DNS query is notified, the location of the client (cannot be a private IP address)."
+msgstr "إبلاغ خادم DNS بموقع العميل عند الاستعلام (لا يمكن أن يكون عنوان IP خاصاً)."
+
+msgid "This feature requires the DNS server to support the Edns Client Subnet (RFC7871)."
+msgstr "تتطلب هذه الميزة أن يدعم خادم DNS خاصية Edns Client Subnet (RFC7871)."
+
+msgid "Remote DNS Outbound"
+msgstr "مخرج DNS البعيد"
+
+msgid "Remote"
+msgstr "بعيد"
+
+msgid "Direct"
+msgstr "مباشر"
+
+msgid "Direct Query Strategy"
+msgstr "استراتيجية الاستعلام المباشر"
+
+msgid "Remote Query Strategy"
+msgstr "استراتيجية الاستعلام البعيد"
+
+msgid "Use FakeDNS work in the domain that proxy."
+msgstr "استخدام FakeDNS للنطاقات التي تمر عبر الوكيل."
+
+msgid "Suitable scenarios for let the node servers get the target domain names."
+msgstr "مناسب للحالات التي تريد فيها أن يحلّ خادم العقدة أسماء النطاقات المستهدفة."
+
+msgid "Such as: DNS unlocking of streaming media, reducing DNS query latency, etc."
+msgstr "مثل: فك حظر DNS لخدمات البث، وتقليل زمن استعلام DNS، إلخ."
+
+msgid "Domain Override"
+msgstr "تجاوز النطاق"
+
+msgid "Direct DNS result write to IPSet"
+msgstr "كتابة نتائج DNS المباشر إلى IPSet"
+
+msgid "Perform the matching direct domain name rules into IP to IPSet/NFTSet, and then connect directly (not entering the core)."
+msgstr "تحويل نطاقات قواعد الاتصال المباشر المطابقة إلى عناوين IP في IPSet/NFTSet ثم الاتصال مباشرة (دون المرور بالنواة)."
+
+msgid "Maybe conflict with some special circumstances."
+msgstr "قد يتعارض مع بعض الحالات الخاصة."
+
+msgid "DNS Redirect"
+msgstr "إعادة توجيه DNS"
+
+msgid "Force special DNS server to need proxy devices."
+msgstr "إجبار الأجهزة التي تحتاج الوكيل على استخدام خادم DNS محدد."
+
+msgid "Clear IPSET"
+msgstr "مسح IPSET"
+
+msgid "Clear NFTSET"
+msgstr "مسح NFTSET"
+
+msgid "Try this feature if the rule modification does not take effect."
+msgstr "جرّب هذه الميزة إذا لم يسرِ تعديل القواعد."
+
+msgid "About DNS issues:"
+msgstr "حول مشاكل DNS:"
+
+msgid "Some browsers may have built-in DNS, be sure to close. Example: Chrome. Settings - Security and Privacy - Security - Use secure DNS disabled."
+msgstr "بعض المتصفحات تحتوي على DNS مدمج، تأكد من إيقافه. مثال: Chrome ← الإعدادات ← الخصوصية والأمان ← الأمان ← إيقاف «استخدام DNS آمن»."
+
+msgid "Sometimes after restart, you can not internet. At this time, close all browsers (important), Windows Client, please `ipconfig /flushdns`. Please close the WiFi on the phone, cut the flight mode and then cut back."
+msgstr "أحياناً بعد إعادة التشغيل لا يعمل الإنترنت. في هذه الحالة أغلق جميع المتصفحات (مهم)، وفي ويندوز نفّذ `ipconfig /flushdns`. وفي الهاتف أطفئ الواي فاي، فعّل وضع الطيران ثم ألغه."
+
+msgid "The client DNS and the default gateway must point to this router."
+msgstr "يجب أن يشير DNS العميل والبوابة الافتراضية إلى هذا الراوتر."
+
+msgid "If you have a wrong DNS process, the consequences are at your own risk!"
+msgstr "إذا كان إعداد DNS لديك خاطئاً فالعواقب على مسؤوليتك!"
+
+msgid "Hide menu method, input example in the address bar:"
+msgstr "طريقة إخفاء القائمة، مثال يُكتب في شريط العنوان:"
+
+msgid "After the hidden to the display, input example in the address bar:"
+msgstr "لإظهارها بعد الإخفاء، مثال يُكتب في شريط العنوان:"
+
+msgid "Are you sure to hide?"
+msgstr "هل أنت متأكد من الإخفاء؟"
+
+msgid "DNS related issues:"
+msgstr "مشاكل متعلقة بـ DNS:"
+
+msgid "Certain browsers such as Chrome have built-in DNS service, which may affect DNS resolution settings. You can go to 'Settings -> Privacy and security -> Use secure DNS' menu to turn it off."
+msgstr "بعض المتصفحات مثل Chrome لديها خدمة DNS مدمجة قد تؤثر على إعدادات تحليل DNS. يمكنك إيقافها من 'الإعدادات -> الخصوصية والأمان -> استخدام DNS آمن'."
+
+msgid "If you are unable to access the internet after reboot, please try clearing the cache of your terminal devices (make sure to close all open browser application windows first, this step is especially important):"
+msgstr "إذا لم تستطع الوصول إلى الإنترنت بعد إعادة التشغيل، جرّب مسح ذاكرة التخزين المؤقت في أجهزتك (أغلق أولاً جميع نوافذ المتصفح المفتوحة، هذه الخطوة مهمة جداً):"
+
+msgid "For Windows systems, open Command Prompt and run the command 'ipconfig /flushdns'."
+msgstr "في ويندوز افتح موجه الأوامر ونفّذ الأمر 'ipconfig /flushdns'."
+
+msgid "For Mac systems, open Terminal and run the command 'sudo killall -HUP mDNSResponder'."
+msgstr "في ماك افتح الطرفية ونفّذ الأمر 'sudo killall -HUP mDNSResponder'."
+
+msgid "For mobile devices, you can clear it by reconnecting to the network, such as toggling Airplane Mode and reconnecting to WiFi."
+msgstr "في الهواتف يمكنك مسحها بإعادة الاتصال بالشبكة، مثل تفعيل وضع الطيران ثم إلغائه وإعادة الاتصال بالواي فاي."
+
+msgid "Please make sure your device's network settings point both the DNS server and default gateway to this router, to ensure DNS queries are properly routed."
+msgstr "تأكد أن إعدادات الشبكة في جهازك تجعل خادم DNS والبوابة الافتراضية يشيران إلى هذا الراوتر، لضمان توجيه استعلامات DNS بشكل صحيح."
+
+msgid "Browser access:"
+msgstr "الوصول من المتصفح:"
+
+msgid "Hide in main menu:"
+msgstr "إخفاء من القائمة الرئيسية:"
+
+msgid "Show in main menu:"
+msgstr "إظهار في القائمة الرئيسية:"
+
+msgid "DNS Export Of Multi WAN"
+msgstr "مخرج DNS في تعدد WAN"
+
+msgid "Node Export Of Multi WAN"
+msgstr "مخرج العقدة في تعدد WAN"
+
+msgid "Only support Multi Wan."
+msgstr "مدعوم فقط مع تعدد WAN."
+
+msgid "Not Specify"
+msgstr "غير محدد"
+
+msgid "custom"
+msgstr "مخصص"
+
+msgid "If not available, try clearing the cache."
+msgstr "إذا لم يكن متاحاً، جرّب مسح ذاكرة التخزين المؤقت."
+
+msgid "Operation"
+msgstr "العملية"
+
+msgid "Add Node"
+msgstr "إضافة عقدة"
+
+msgid "Add the node via the link"
+msgstr "إضافة عقدة عبر الرابط"
+
+msgid "Enter share links, one per line. Subscription links are not supported!"
+msgstr "أدخل روابط المشاركة، رابط في كل سطر. روابط الاشتراك غير مدعومة!"
+
+msgid "Please enter the correct link."
+msgstr "يرجى إدخال رابط صحيح."
+
+msgid "Clear all nodes"
+msgstr "حذف جميع العُقد"
+
+msgid "Are you sure to clear all nodes?"
+msgstr "هل أنت متأكد من حذف جميع العُقد؟"
+
+msgid "Success"
+msgstr "نجاح"
+
+msgid "Error"
+msgstr "خطأ"
+
+msgid "Delete select nodes"
+msgstr "حذف العُقد المحددة"
+
+msgid "To Top"
+msgstr "إلى الأعلى"
+
+msgid "Select"
+msgstr "تحديد"
+
+msgid "Selected:"
+msgstr "المحدد:"
+
+msgid "DeSelect"
+msgstr "إلغاء التحديد"
+
+msgid "Select all"
+msgstr "تحديد الكل"
+
+msgid "DeSelect all"
+msgstr "إلغاء تحديد الكل"
+
+msgid "Are you sure to delete select nodes?"
+msgstr "هل أنت متأكد من حذف العُقد المحددة؟"
+
+msgid "You no select nodes !"
+msgstr "لم تحدد أي عقدة!"
+
+msgid "Are you sure set this node?"
+msgstr "هل أنت متأكد من تعيين هذه العقدة؟"
+
+msgid "the server?"
+msgstr "الخادم؟"
+
+msgid "You choose node is:"
+msgstr "العقدة التي اخترتها:"
+
+msgid "Timeout"
+msgstr "انتهت المهلة"
+
+msgid "Node Remarks"
+msgstr "ملاحظة العقدة"
+
+msgid "Add Mode"
+msgstr "طريقة الإضافة"
+
+msgid "Save Order"
+msgstr "حفظ الترتيب"
+
+msgid "Saved current page order successfully."
+msgstr "تم حفظ ترتيب الصفحة الحالية بنجاح."
+
+msgid "Drag to reorder"
+msgstr "اسحب لإعادة الترتيب"
+
+msgid "Type"
+msgstr "النوع"
+
+msgid "_balancing"
+msgstr "_balancing"
+
+msgid "_shunt"
+msgstr "_shunt"
+
+msgid "Balancing"
+msgstr "موازنة الحمل"
+
+msgid "Node Addition Method"
+msgstr "طريقة إضافة العُقد"
+
+msgid "Backup Node Addition Method"
+msgstr "طريقة إضافة العقدة الاحتياطية"
+
+msgid "Manual"
+msgstr "يدوي"
+
+msgid "Batch"
+msgstr "دفعة"
+
+msgid "Select Group"
+msgstr "اختر المجموعة"
+
+msgid "Node Matching Rules"
+msgstr "قواعد مطابقة العُقد"
+
+msgid "Example: <code>^A && B && !C && D$</code><br>This means the node remark must start with A (^), include B, exclude C (!), and end with D ($).<br>Conditions are joined by <code>&&</code> (AND), and their order does not affect the result.<br>Multiple groups can be separated by <code>||</code> (OR), matching succeeds if any group matches.<br>Example: <code>A && B || C && D</code> means (A AND B) OR (C AND D)."
+msgstr "مثال: <code>^A && B && !C && D$</code><br>يعني أن ملاحظة العقدة يجب أن تبدأ بـ A (^)، وتحتوي B، ولا تحتوي C (!)، وتنتهي بـ D ($).<br>تُربط الشروط بـ <code>&&</code> (و)، وترتيبها لا يؤثر على النتيجة.<br>يمكن الفصل بين عدة مجموعات بـ <code>||</code> (أو)، وتنجح المطابقة إذا طابقت أي مجموعة.<br>مثال: <code>A && B || C && D</code> يعني (A و B) أو (C و D)."
+
+msgid "Balancing Strategy"
+msgstr "استراتيجية الموازنة"
+
+msgid "Fallback Node"
+msgstr "العقدة الاحتياطية"
+
+msgid "Use Custom Probe URL"
+msgstr "استخدام رابط فحص مخصص"
+
+msgid "By default the built-in probe URL will be used, enable this option to use a custom probe URL."
+msgstr "يُستخدم رابط الفحص المدمج افتراضياً، فعّل هذا الخيار لاستخدام رابط فحص مخصص."
+
+msgid "Probe URL"
+msgstr "رابط الفحص"
+
+msgid "The URL used to detect the connection status."
+msgstr "الرابط المستخدم لاكتشاف حالة الاتصال."
+
+msgid "Probe Interval"
+msgstr "فترة الفحص"
+
+msgid "The interval between initiating probes."
+msgstr "الفترة بين كل فحص والذي يليه."
+
+msgid "The time format is numbers + units, such as '10s', '2h45m', and the supported time units are <code>s</code>, <code>m</code>, <code>h</code>, which correspond to seconds, minutes, and hours, respectively."
+msgstr "صيغة الوقت رقم + وحدة، مثل '10s' أو '2h45m'، والوحدات المدعومة <code>s</code> و <code>m</code> و <code>h</code> وتعني الثواني والدقائق والساعات."
+
+msgid "When the unit is not filled in, it defaults to seconds."
+msgstr "إذا لم تُكتب الوحدة فالافتراضي هو الثواني."
+
+msgid "Preferred Node Count"
+msgstr "عدد العُقد المفضلة"
+
+msgid "The load balancer selects the optimal number of nodes, and traffic is randomly distributed among them."
+msgstr "يختار موازن الحمل أفضل عدد من العُقد، وتوزَّع الحركة عشوائياً بينها."
+
+msgid "Failure Tolerance (%)"
+msgstr "نسبة تحمّل الفشل (%)"
+
+msgid "The maximum acceptable speed test failure rate. For example, 1 means allowing a 1% failure rate."
+msgstr "أقصى نسبة فشل مقبولة لاختبار السرعة. مثلاً 1 تعني السماح بنسبة فشل 1%."
+
+msgid "Shunt"
+msgstr "التوجيه"
+
+msgid "Preproxy"
+msgstr "وكيل مسبق"
+
+msgid "Preproxy Node"
+msgstr "عقدة الوكيل المسبق"
+
+msgid "Set the node to be used as a pre-proxy."
+msgstr "تعيين العقدة المستخدمة كوكيل مسبق."
+
+msgid "Each rule has a separate switch that controls whether this rule uses the pre-proxy or not."
+msgstr "لكل قاعدة مفتاح مستقل يحدد ما إذا كانت تستخدم الوكيل المسبق أم لا."
+
+msgid "Close (Not use)"
+msgstr "إغلاق (عدم الاستخدام)"
+
+msgid "Use default node"
+msgstr "استخدام العقدة الافتراضية"
+
+msgid "Direct Connection"
+msgstr "اتصال مباشر"
+
+msgid "Blackhole (Block)"
+msgstr "ثقب أسود (حظر)"
+
+msgid "There are no available nodes, please add or subscribe nodes first."
+msgstr "لا توجد عُقد متاحة، يرجى إضافة عُقد أو الاشتراك أولاً."
+
+msgid "No shunt rules? Click me to go to add."
+msgstr "لا توجد قواعد توجيه؟ اضغط هنا للإضافة."
+
+msgid "When using, localhost will connect this node first and then use this node to connect the default node."
+msgstr "عند الاستخدام، يتصل الجهاز المحلي بهذه العقدة أولاً ثم يستخدمها للاتصال بالعقدة الافتراضية."
+
+msgid "Domain Strategy"
+msgstr "استراتيجية النطاق"
+
+msgid "Domain matcher"
+msgstr "مطابق النطاقات"
+
+msgid "'AsIs': Only use domain for routing. Default value."
+msgstr "'AsIs': استخدام النطاق فقط للتوجيه. القيمة الافتراضية."
+
+msgid "'IPIfNonMatch': When no rule matches current domain, resolves it into IP addresses (A or AAAA records) and try all rules again."
+msgstr "'IPIfNonMatch': عند عدم تطابق أي قاعدة مع النطاق الحالي، يُحلَّل إلى عناوين IP (سجلات A أو AAAA) وتُجرَّب كل القواعد مرة أخرى."
+
+msgid "'IPOnDemand': As long as there is a IP-based rule, resolves the domain into IP immediately."
+msgstr "'IPOnDemand': بمجرد وجود قاعدة تعتمد على IP، يُحلَّل النطاق إلى IP فوراً."
+
+msgid "Load balancing node list"
+msgstr "قائمة عُقد موازنة الحمل"
+
+msgid "Load balancing node list, <a target='_blank' href='https://xtls.github.io/config/routing.html#balancerobject'>document</a>"
+msgstr "قائمة عُقد موازنة الحمل، <a target='_blank' href='https://xtls.github.io/config/routing.html#balancerobject'>التوثيق</a>"
+
+msgid "From Share URL"
+msgstr "من رابط المشاركة"
+
+msgid "Build Share URL"
+msgstr "إنشاء رابط مشاركة"
+
+msgid "Generate QRCode"
+msgstr "إنشاء رمز QR"
+
+msgid "Share URL is too long to generate a QR code."
+msgstr "رابط المشاركة طويل جداً لإنشاء رمز QR."
+
+msgid "Export Config File"
+msgstr "تصدير ملف الإعداد"
+
+msgid "Import Finished"
+msgstr "اكتمل الاستيراد"
+
+msgid "Not a supported scheme:"
+msgstr "مخطط غير مدعوم:"
+
+msgid "Invalid Share URL Format"
+msgstr "صيغة رابط المشاركة غير صالحة"
+
+msgid "Paste Share URL Here"
+msgstr "الصق رابط المشاركة هنا"
+
+msgid "Share URL to clipboard unable."
+msgstr "تعذر نسخ رابط المشاركة إلى الحافظة."
+
+msgid "Share URL to clipboard successfully."
+msgstr "تم نسخ رابط المشاركة إلى الحافظة بنجاح."
+
+msgid "Faltal on get option, please help in debug:"
+msgstr "خطأ فادح في قراءة الخيار، يرجى المساعدة في التصحيح:"
+
+msgid "Faltal on set option, please help in debug:"
+msgstr "خطأ فادح في تعيين الخيار، يرجى المساعدة في التصحيح:"
+
+msgid "Address"
+msgstr "العنوان"
+
+msgid "Address (Support Domain Name)"
+msgstr "العنوان (يدعم اسم النطاق)"
+
+msgid "Trojan Verify Cert"
+msgstr "التحقق من شهادة Trojan"
+
+msgid "Trojan Cert Path"
+msgstr "مسار شهادة Trojan"
+
+msgid "Finger Print"
+msgstr "بصمة المتصفح"
+
+msgid "Avoid using randomized, unless you have to."
+msgstr "تجنّب الاختيار العشوائي إلا عند الضرورة."
+
+msgid "Original"
+msgstr "الأصلي"
+
+msgid "Transport Plugin"
+msgstr "إضافة النقل"
+
+msgid "Obfs Type"
+msgstr "نوع التمويه"
+
+msgid "Obfs Password"
+msgstr "كلمة مرور التمويه"
+
+msgid "Auth Type"
+msgstr "نوع المصادقة"
+
+msgid "Auth Password"
+msgstr "كلمة مرور المصادقة"
+
+msgid "Client BBR Flow Control"
+msgstr "التحكم بالتدفق BBR للعميل"
+
+msgid "Commands the client to use the BBR flow control algorithm"
+msgstr "يأمر العميل باستخدام خوارزمية التحكم بالتدفق BBR"
+
+msgid "PinSHA256"
+msgstr "PinSHA256"
+
+msgid "Certificate fingerprint"
+msgstr "بصمة الشهادة"
+
+msgid "Max upload Mbps"
+msgstr "أقصى رفع Mbps"
+
+msgid "Max download Mbps"
+msgstr "أقصى تنزيل Mbps"
+
+msgid "QUIC stream receive window"
+msgstr "نافذة استقبال تدفق QUIC"
+
+msgid "QUIC connection receive window"
+msgstr "نافذة استقبال اتصال QUIC"
+
+msgid "QUIC concurrent bidirectional streams"
+msgstr "تدفقات QUIC المتزامنة ثنائية الاتجاه"
+
+msgid "Keep Alive"
+msgstr "إبقاء الاتصال"
+
+msgid "QUIC KeepAlive interval"
+msgstr "فترة KeepAlive لـ QUIC"
+
+msgid "Disable MTU detection"
+msgstr "تعطيل اكتشاف MTU"
+
+msgid "ignoreClientBandwidth"
+msgstr "تجاهل عرض نطاق العميل"
+
+msgid "Lazy Start"
+msgstr "بدء كسول"
+
+msgid "Encrypt Method"
+msgstr "طريقة التشفير"
+
+msgid "Encrypt Key"
+msgstr "مفتاح التشفير"
+
+msgid "Latency"
+msgstr "زمن الاستجابة"
+
+msgid "Automatic detection delay"
+msgstr "اكتشاف التأخير تلقائياً"
+
+msgid "Show server address and port"
+msgstr "إظهار عنوان الخادم والمنفذ"
+
+msgid "URL Test Address"
+msgstr "عنوان اختبار الرابط"
+
+msgid "URL Test"
+msgstr "اختبار الرابط"
+
+msgid "Test"
+msgstr "اختبار"
+
+msgid "Node num"
+msgstr "عدد العُقد"
+
+msgid "Self add"
+msgstr "مضافة يدوياً"
+
+msgid "Apply"
+msgstr "تطبيق"
+
+msgid "Use"
+msgstr "استخدام"
+
+msgid "Copy"
+msgstr "نسخ"
+
+msgid "Delay Settings"
+msgstr "إعدادات التأخير"
+
+msgid "Open and close Daemon"
+msgstr "تشغيل وإيقاف المراقب"
+
+msgid "Delay Start"
+msgstr "تأخير البدء"
+
+msgid "Units:seconds"
+msgstr "الوحدة: ثوانٍ"
+
+msgid "Units:minutes"
+msgstr "الوحدة: دقائق"
+
+msgid "stop automatically mode"
+msgstr "وضع الإيقاف التلقائي"
+
+msgid "stop Time"
+msgstr "وقت الإيقاف"
+
+msgid "stop Interval(Hour)"
+msgstr "فترة الإيقاف (ساعة)"
+
+msgid "start automatically mode"
+msgstr "وضع التشغيل التلقائي"
+
+msgid "start Time"
+msgstr "وقت التشغيل"
+
+msgid "start Interval(Hour)"
+msgstr "فترة التشغيل (ساعة)"
+
+msgid "restart automatically mode"
+msgstr "وضع إعادة التشغيل التلقائي"
+
+msgid "restart Time"
+msgstr "وقت إعادة التشغيل"
+
+msgid "restart Interval(Hour)"
+msgstr "فترة إعادة التشغيل (ساعة)"
+
+msgid "Forwarding Settings"
+msgstr "إعدادات التوجيه"
+
+msgid "TCP No Redir Ports"
+msgstr "منافذ TCP غير المعاد توجيهها"
+
+msgid "UDP No Redir Ports"
+msgstr "منافذ UDP غير المعاد توجيهها"
+
+msgid "Fill in the ports you don't want to be forwarded by the agent, with the highest priority."
+msgstr "أدخل المنافذ التي لا تريد توجيهها عبر الوكيل، ولها الأولوية القصوى."
+
+msgid "If you don't want to let the device in the list to go proxy, please choose all."
+msgstr "إذا لم ترد أن تمر أجهزة القائمة عبر الوكيل، اختر الكل."
+
+msgid "The port settings support single ports and ranges.<br>Separate multiple ports with commas (,).<br>Example: 21,80,443,1000:2000."
+msgstr "إعدادات المنافذ تدعم المنفذ المفرد والنطاقات.<br>افصل بين المنافذ بفاصلة (,).<br>مثال: 21,80,443,1000:2000."
+
+msgid "TCP Proxy Drop Ports"
+msgstr "منافذ TCP المحظورة في الوكيل"
+
+msgid "UDP Proxy Drop Ports"
+msgstr "منافذ UDP المحظورة في الوكيل"
+
+msgid "TCP Redir Ports"
+msgstr "منافذ إعادة توجيه TCP"
+
+msgid "UDP Redir Ports"
+msgstr "منافذ إعادة توجيه UDP"
+
+msgid "No patterns are used"
+msgstr "لا تُستخدم أنماط"
+
+msgid "All"
+msgstr "الكل"
+
+msgid "Common Use"
+msgstr "الاستخدام الشائع"
+
+msgid "Only Web"
+msgstr "الويب فقط"
+
+msgid "or more"
+msgstr "أو أكثر"
+
+msgid "or less"
+msgstr "أو أقل"
+
+msgid "Default"
+msgstr "افتراضي"
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "Hijacking ICMP (PING)"
+msgstr "اعتراض ICMP (PING)"
+
+msgid "Hijacking ICMPv6 (IPv6 PING)"
+msgstr "اعتراض ICMPv6 (IPv6 PING)"
+
+msgid "Direct IP List"
+msgstr "قائمة IP المباشرة"
+
+msgid "These had been joined ip addresses will connect directly (not entering the core)."
+msgstr "عناوين IP المضافة هنا ستتصل مباشرة (دون المرور بالنواة)."
+
+msgid "Sniffing"
+msgstr "التقاط النطاق (Sniffing)"
+
+msgid "TCP Proxy Way"
+msgstr "طريقة وكيل TCP"
+
+msgid "Auto Switch"
+msgstr "التبديل التلقائي"
+
+msgid "When there is no server, an automatic reconnect scheme is used"
+msgstr "عند عدم توفر الخادم، يُستخدم مخطط إعادة الاتصال التلقائي"
+
+msgid "How often to test"
+msgstr "عدد مرات الفحص"
+
+msgid "Timeout seconds"
+msgstr "ثواني المهلة"
+
+msgid "Timeout retry num"
+msgstr "عدد إعادة المحاولة عند المهلة"
+
+msgid "Automatic switching cannot be used when this option is checked"
+msgstr "لا يمكن استخدام التبديل التلقائي عند تفعيل هذا الخيار"
+
+msgid "Main node"
+msgstr "العقدة الرئيسية"
+
+msgid "List of backup nodes"
+msgstr "قائمة العُقد الاحتياطية"
+
+msgid "Restore Switch"
+msgstr "العودة التلقائية"
+
+msgid "When detects main node is available, switch back to the main node."
+msgstr "عند اكتشاف أن العقدة الرئيسية متاحة، يتم الرجوع إليها."
+
+msgid "Add nodes to the standby node list by keywords"
+msgstr "إضافة عُقد إلى القائمة الاحتياطية حسب الكلمات المفتاحية"
+
+msgid "Delete nodes in the standby node list by keywords"
+msgstr "حذف عُقد من القائمة الاحتياطية حسب الكلمات المفتاحية"
+
+msgid "Please enter the node keyword, pay attention to distinguish between spaces, uppercase and lowercase."
+msgstr "أدخل الكلمة المفتاحية للعقدة، وانتبه للمسافات والأحرف الكبيرة والصغيرة."
+
+msgid "Enable Load Balancing"
+msgstr "تفعيل موازنة الحمل"
+
+msgid "Console Login Auth"
+msgstr "مصادقة دخول لوحة التحكم"
+
+msgid "Console Username"
+msgstr "اسم مستخدم لوحة التحكم"
+
+msgid "Console Password"
+msgstr "كلمة مرور لوحة التحكم"
+
+msgid "Console Port"
+msgstr "منفذ لوحة التحكم"
+
+msgid "In the browser input routing IP plus port access, such as:192.168.1.1:1188"
+msgstr "ادخل من المتصفح بعنوان الراوتر مع المنفذ، مثل: 192.168.1.1:1188"
+
+msgid "Haproxy Port"
+msgstr "منفذ Haproxy"
+
+msgid "Health Check Type"
+msgstr "نوع فحص السلامة"
+
+msgid "Inner implement"
+msgstr "تنفيذ داخلي"
+
+msgid "Health Check Inter"
+msgstr "فترة فحص السلامة"
+
+msgid "When the URL test is used, the load balancing node will be converted into a Socks node. when node list set customizing, must be a Socks node, otherwise the health check will be invalid."
+msgstr "عند استخدام اختبار الرابط، تتحول عقدة موازنة الحمل إلى عقدة Socks. وعند تخصيص قائمة العُقد يجب أن تكون عقدة Socks، وإلا سيكون فحص السلامة غير صالح."
+
+msgid "Add a node, Export Of Multi WAN Only support Multi Wan. Load specific gravity range 1-256. Multiple primary servers can be load balanced, standby will only be enabled when the primary server is offline! Multiple groups can be set, Haproxy port same one for each group."
+msgstr "أضف عقدة. مخرج تعدد WAN مدعوم فقط مع تعدد WAN. نطاق الوزن 1-256. يمكن موازنة الحمل بين عدة خوادم رئيسية، والاحتياطي يُفعَّل فقط عند توقف الرئيسي! يمكن إعداد عدة مجموعات، ومنفذ Haproxy واحد لكل مجموعة."
+
+msgid "Note that the node configuration parameters for load balancing must be consistent when use TCP health check type, otherwise it cannot be used normally!"
+msgstr "لاحظ أن إعدادات عُقد موازنة الحمل يجب أن تكون متطابقة عند استخدام فحص السلامة من نوع TCP، وإلا لن تعمل بشكل صحيح!"
+
+msgid "Node Address"
+msgstr "عنوان العقدة"
+
+msgid "Node address cannot be empty."
+msgstr "لا يمكن أن يكون عنوان العقدة فارغاً."
+
+msgid "Node Port"
+msgstr "منفذ العقدة"
+
+msgid "Node Weight"
+msgstr "وزن العقدة"
+
+msgid "Export Of Multi WAN"
+msgstr "مخرج تعدد WAN"
+
+msgid "Main"
+msgstr "رئيسي"
+
+msgid "Mode"
+msgstr "الوضع"
+
+msgid "Primary"
+msgstr "أساسي"
+
+msgid "Standby"
+msgstr "احتياطي"
+
+msgid "Check update"
+msgstr "التحقق من التحديث"
+
+msgid "Force update"
+msgstr "تحديث إجباري"
+
+msgid "The latest version: %s, currently does not support automatic update, if you need to update, please compile or download the ipk and then manually install."
+msgstr "أحدث إصدار: %s، التحديث التلقائي غير مدعوم حالياً، إذا أردت التحديث يرجى البناء أو تنزيل ملف ipk وتثبيته يدوياً."
+
+msgid "Enable custom URL"
+msgstr "تفعيل رابط مخصص"
+
+msgid "Rule status"
+msgstr "حالة القواعد"
+
+msgid "Manually update"
+msgstr "تحديث يدوي"
+
+msgid "Rollback"
+msgstr "استرجاع"
+
+msgid "Rollbacking..."
+msgstr "جارٍ الاسترجاع..."
+
+msgid "Update Time"
+msgstr "وقت التحديث"
+
+msgid "Update Interval(hour)"
+msgstr "فترة التحديث (ساعة)"
+
+msgid "Auto Update Mode"
+msgstr "وضع التحديث التلقائي"
+
+msgid "Loop Mode"
+msgstr "وضع التكرار"
+
+msgid "Every day"
+msgstr "كل يوم"
+
+msgid "Every Monday"
+msgstr "كل اثنين"
+
+msgid "Every Tuesday"
+msgstr "كل ثلاثاء"
+
+msgid "Every Wednesday"
+msgstr "كل أربعاء"
+
+msgid "Every Thursday"
+msgstr "كل خميس"
+
+msgid "Every Friday"
+msgstr "كل جمعة"
+
+msgid "Every Saturday"
+msgstr "كل سبت"
+
+msgid "Every Sunday"
+msgstr "كل أحد"
+
+msgid "hour"
+msgstr "ساعة"
+
+msgid "Hour"
+msgstr "ساعة"
+
+msgid "GeoIP Update URL"
+msgstr "رابط تحديث GeoIP"
+
+msgid "Geosite Update URL"
+msgstr "رابط تحديث Geosite"
+
+msgid "Location of Geo rule files"
+msgstr "موقع ملفات قواعد Geo"
+
+msgid "This variable specifies a directory where geoip.dat and geosite.dat files are."
+msgstr "يحدد هذا المتغير المجلد الذي يحتوي ملفي geoip.dat و geosite.dat."
+
+msgid "Enable GeoIP Data Parsing"
+msgstr "تفعيل تحليل بيانات GeoIP"
+
+msgid "Analyzes and preloads GeoIP data to enhance the shunt performance."
+msgstr "يحلّل بيانات GeoIP ويحمّلها مسبقاً لتحسين أداء التوجيه."
+
+msgid "Note: Increases resource usage."
+msgstr "ملاحظة: يزيد استهلاك الموارد."
+
+msgid "Shunt Rule"
+msgstr "قاعدة التوجيه"
+
+msgid "Shunt Rule Group"
+msgstr "مجموعة قواعد التوجيه"
+
+msgid "Please note attention to the priority, the higher the order, the higher the priority."
+msgstr "انتبه للأولوية، كلما كان الترتيب أعلى كانت الأولوية أعلى."
+
+msgid "This ID already exists."
+msgstr "هذا المعرّف موجود مسبقاً."
+
+msgid "Update..."
+msgstr "تحديث..."
+
+msgid "It is the latest version"
+msgstr "هذا هو أحدث إصدار"
+
+msgid "Update successful"
+msgstr "تم التحديث بنجاح"
+
+msgid "Click to update"
+msgstr "اضغط للتحديث"
+
+msgid "Updating..."
+msgstr "جارٍ التحديث..."
+
+msgid "Retry"
+msgstr "إعادة المحاولة"
+
+msgid "Unexpected error"
+msgstr "خطأ غير متوقع"
+
+msgid "Updating, are you sure to close?"
+msgstr "جارٍ التحديث، هل أنت متأكد من الإغلاق؟"
+
+msgid "Downloading..."
+msgstr "جارٍ التنزيل..."
+
+msgid "Unpacking..."
+msgstr "جارٍ فك الضغط..."
+
+msgid "Moving..."
+msgstr "جارٍ النقل..."
+
+msgid "App Update"
+msgstr "تحديث التطبيقات"
+
+msgid "GitHub Proxy"
+msgstr "وكيل GitHub"
+
+msgid "Use GitHub instead of proxy nodes for component updates."
+msgstr "استخدام GitHub بدلاً من عُقد الوكيل لتحديث المكونات."
+
+msgid "Close(Not use)"
+msgstr "إغلاق (عدم الاستخدام)"
+
+msgid "if you want to run from memory, change the path, /tmp beginning then save the application and update it manually."
+msgstr "إذا أردت التشغيل من الذاكرة، غيّر المسار ليبدأ بـ /tmp ثم احفظ التطبيق وحدّثه يدوياً."
+
+msgid "Make sure there is enough space to install %s"
+msgstr "تأكد من وجود مساحة كافية لتثبيت %s"
+
+msgid "App Path"
+msgstr "مسار التطبيق"
+
+msgid "%s App Path"
+msgstr "مسار تطبيق %s"
+
+msgid "%s Client App Path"
+msgstr "مسار تطبيق عميل %s"
+
+msgid "Node Subscribe"
+msgstr "اشتراك العُقد"
+
+msgid "Subscribe Remark"
+msgstr "ملاحظة الاشتراك"
+
+msgid "Subscribe Info"
+msgstr "معلومات الاشتراك"
+
+msgid "Subscribe URL"
+msgstr "رابط الاشتراك"
+
+msgid "Subscribe URL Access Method"
+msgstr "طريقة الوصول لرابط الاشتراك"
+
+msgid "When adding a new subscription, please save and apply before manually subscribing. If you only change the subscription URL, you can subscribe manually, and the system will save it automatically."
+msgstr "عند إضافة اشتراك جديد، احفظ وطبّق قبل الاشتراك اليدوي. إذا غيّرت رابط الاشتراك فقط، يمكنك الاشتراك يدوياً وسيحفظه النظام تلقائياً."
+
+msgid "Please save and apply before manually subscribing."
+msgstr "يرجى الحفظ والتطبيق قبل الاشتراك اليدوي."
+
+msgid "Subscribe URL cannot be empty."
+msgstr "لا يمكن أن يكون رابط الاشتراك فارغاً."
+
+msgid "Subscribe via proxy"
+msgstr "الاشتراك عبر الوكيل"
+
+msgid "Update Once on Boot"
+msgstr "تحديث مرة عند الإقلاع"
+
+msgid "Updates the subscription the first time runs automatically after each system boot."
+msgstr "يحدّث الاشتراك تلقائياً أول مرة بعد كل إقلاع للنظام."
+
+msgid "Enable auto update subscribe"
+msgstr "تفعيل التحديث التلقائي للاشتراك"
+
+msgid "Manual subscription"
+msgstr "اشتراك يدوي"
+
+msgid "Delete All Subscribe Node"
+msgstr "حذف كل عُقد الاشتراكات"
+
+msgid "Delete the subscribed node"
+msgstr "حذف العُقد المشترك بها"
+
+msgid "Are you sure you want to delete all subscribed nodes?"
+msgstr "هل أنت متأكد من حذف جميع العُقد المشترك بها؟"
+
+msgid "Manual subscription All"
+msgstr "اشتراك يدوي للكل"
+
+msgid "This remark already exists, please change a new remark."
+msgstr "هذه الملاحظة موجودة مسبقاً، يرجى اختيار ملاحظة جديدة."
+
+msgid "Remark cannot be empty."
+msgstr "لا يمكن أن تكون الملاحظة فارغة."
+
+msgid "URL cannot be empty."
+msgstr "لا يمكن أن يكون الرابط فارغاً."
+
+msgid "Filter keyword Mode"
+msgstr "وضع تصفية الكلمات المفتاحية"
+
+msgid "Discard List"
+msgstr "قائمة الاستبعاد"
+
+msgid "Keep List"
+msgstr "قائمة الإبقاء"
+
+msgid "Discard List,But Keep List First"
+msgstr "قائمة الاستبعاد، مع أولوية قائمة الإبقاء"
+
+msgid "Keep List,But Discard List First"
+msgstr "قائمة الإبقاء، مع أولوية قائمة الاستبعاد"
+
+msgid "Use global config"
+msgstr "استخدام الإعداد العام"
+
+msgid "User-Agent"
+msgstr "User-Agent"
+
+msgid "Add"
+msgstr "إضافة"
+
+msgid "ACLs"
+msgstr "قوائم التحكم (ACL)"
+
+msgid "ACLs is a tools which used to designate specific IP proxy mode."
+msgstr "قوائم التحكم أداة لتحديد وضع الوكيل لعناوين IP معينة."
+
+msgid "Example:"
+msgstr "مثال:"
+
+msgid "IP range"
+msgstr "نطاق IP"
+
+msgid "Source Interface"
+msgstr "واجهة المصدر"
+
+msgid "Bridge"
+msgstr "جسر"
+
+msgid "Wireless Adapter"
+msgstr "محوّل لاسلكي"
+
+msgid "Ethernet Adapter"
+msgstr "محوّل إيثرنت"
+
+msgid "Tunnel Interface"
+msgstr "واجهة نفق"
+
+msgid "Invalid interface name"
+msgstr "اسم واجهة غير صالح"
+
+msgid "Use Interface With ACLs"
+msgstr "استخدام الواجهة مع قوائم التحكم"
+
+msgid "Remarks"
+msgstr "ملاحظات"
+
+msgid "Direct List"
+msgstr "القائمة المباشرة"
+
+msgid "Proxy List"
+msgstr "قائمة الوكيل"
+
+msgid "Block List"
+msgstr "قائمة الحظر"
+
+msgid "Lan IP List"
+msgstr "قائمة IP الشبكة المحلية"
+
+msgid "Route Hosts"
+msgstr "توجيه Hosts"
+
+msgid "Join the direct hosts list of domain names will not proxy."
+msgstr "النطاقات المضافة لقائمة الاتصال المباشر لن تمر عبر الوكيل."
+
+msgid "These had been joined ip addresses will not proxy. Please input the ip address or ip address segment,every line can input only one ip address. For example: 192.168.0.0/24 or 223.5.5.5."
+msgstr "عناوين IP المضافة هنا لن تمر عبر الوكيل. أدخل عنوان IP أو نطاق عناوين، عنوان واحد في كل سطر. مثال: 192.168.0.0/24 أو 223.5.5.5."
+
+msgid "These had been joined websites will use proxy. Please input the domain names of websites, every line can input only one website domain. For example: google.com."
+msgstr "المواقع المضافة هنا ستستخدم الوكيل. أدخل أسماء نطاقات المواقع، نطاق واحد في كل سطر. مثال: google.com."
+
+msgid "These had been joined ip addresses will use proxy. Please input the ip address or ip address segment, every line can input only one ip address. For example: 35.24.0.0/24 or 8.8.4.4."
+msgstr "عناوين IP المضافة هنا ستستخدم الوكيل. أدخل عنوان IP أو نطاق عناوين، عنوان واحد في كل سطر. مثال: 35.24.0.0/24 أو 8.8.4.4."
+
+msgid "These had been joined websites will be block. Please input the domain names of websites, every line can input only one website domain. For example: twitter.com."
+msgstr "المواقع المضافة هنا سيتم حظرها. أدخل أسماء نطاقات المواقع، نطاق واحد في كل سطر. مثال: twitter.com."
+
+msgid "The list is the IPv4 LAN IP list, which represents the direct connection IP of the LAN. If you need the LAN IP in the proxy list, please clear it from the list. Do not modify this list by default."
+msgstr "هذه قائمة عناوين IPv4 للشبكة المحلية، وتمثل عناوين الاتصال المباشر في الشبكة المحلية. إذا احتجت عنوان الشبكة المحلية في قائمة الوكيل، احذفه من هذه القائمة. لا تعدّل هذه القائمة افتراضياً."
+
+msgid "The list is the IPv6 LAN IP list, which represents the direct connection IP of the LAN. If you need the LAN IP in the proxy list, please clear it from the list. Do not modify this list by default."
+msgstr "هذه قائمة عناوين IPv6 للشبكة المحلية، وتمثل عناوين الاتصال المباشر في الشبكة المحلية. إذا احتجت عنوان الشبكة المحلية في قائمة الوكيل، احذفه من هذه القائمة. لا تعدّل هذه القائمة افتراضياً."
+
+msgid "Configure routing etc/hosts file, if you don't know what you are doing, please don't change the content."
+msgstr "إعداد ملف التوجيه etc/hosts، إن لم تكن تعرف ما تفعله فلا تغيّر المحتوى."
+
+msgid "These had been joined ip addresses will be block. Please input the ip address or ip address segment, every line can input only one ip address."
+msgstr "عناوين IP المضافة هنا سيتم حظرها. أدخل عنوان IP أو نطاق عناوين، عنوان واحد في كل سطر."
+
+msgid "Inbound Tag"
+msgstr "وسم الوارد"
+
+msgid "Transparent proxy"
+msgstr "وكيل شفاف"
+
+msgid "Not valid domain name, please re-enter!"
+msgstr "اسم نطاق غير صالح، يرجى إعادة الإدخال!"
+
+msgid "Not valid IP format, please re-enter!"
+msgstr "صيغة IP غير صالحة، يرجى إعادة الإدخال!"
+
+msgid "Not valid IPv4 format, please re-enter!"
+msgstr "صيغة IPv4 غير صالحة، يرجى إعادة الإدخال!"
+
+msgid "Not valid IPv6 format, please re-enter!"
+msgstr "صيغة IPv6 غير صالحة، يرجى إعادة الإدخال!"
+
+msgid "Not true format, please re-enter!"
+msgstr "صيغة غير صحيحة، يرجى إعادة الإدخال!"
+
+msgid "Plaintext: If this string matches any part of the targeting domain, this rule takes effect. Example: rule 'sina.com' matches targeting domain 'sina.com', 'sina.com.cn' and 'www.sina.com', but not 'sina.cn'."
+msgstr "نص عادي: إذا طابق النص أي جزء من النطاق المستهدف تسري القاعدة. مثال: القاعدة 'sina.com' تطابق 'sina.com' و 'sina.com.cn' و 'www.sina.com'، ولا تطابق 'sina.cn'."
+
+msgid "Regular expression: Beginning with 'regexp:', the rest is a regular expression. When the regexp matches targeting domain, this rule takes effect. Example: rule 'regexp:\\.goo.*\\.com$' matches 'www.google.com' and 'fonts.googleapis.com', but not 'google.com'."
+msgstr "تعبير نمطي: يبدأ بـ 'regexp:' والباقي تعبير نمطي. عند مطابقته للنطاق المستهدف تسري القاعدة. مثال: القاعدة 'regexp:\\.goo.*\\.com$' تطابق 'www.google.com' و 'fonts.googleapis.com'، ولا تطابق 'google.com'."
+
+msgid "Subdomain (recommended): Beginning with 'domain:' and the rest is a domain. When the targeting domain is exactly the value, or is a subdomain of the value, this rule takes effect. Example: rule 'domain:v2ray.com' matches 'www.v2ray.com', 'v2ray.com', but not 'xv2ray.com'."
+msgstr "نطاق فرعي (موصى به): يبدأ بـ 'domain:' والباقي نطاق. إذا كان النطاق المستهدف هو القيمة نفسها أو نطاقاً فرعياً منها تسري القاعدة. مثال: القاعدة 'domain:v2ray.com' تطابق 'www.v2ray.com' و 'v2ray.com'، ولا تطابق 'xv2ray.com'."
+
+msgid "Full domain: Beginning with 'full:' and the rest is a domain. When the targeting domain is exactly the value, the rule takes effect. Example: rule 'full:v2ray.com' matches 'v2ray.com', but not 'www.v2ray.com'."
+msgstr "نطاق كامل: يبدأ بـ 'full:' والباقي نطاق. إذا كان النطاق المستهدف هو القيمة نفسها تماماً تسري القاعدة. مثال: القاعدة 'full:v2ray.com' تطابق 'v2ray.com'، ولا تطابق 'www.v2ray.com'."
+
+msgid "Sing-Box rule-set: Beginning with 'rule-set:remote:' or 'rule-set:local:'"
+msgstr "مجموعة قواعد Sing-Box: تبدأ بـ 'rule-set:remote:' أو 'rule-set:local:'"
+
+msgid "Such as:"
+msgstr "مثل:"
+
+msgid "Pre-defined domain list: Beginning with 'geosite:' and the rest is a name, such as geosite:google or geosite:cn."
+msgstr "قائمة نطاقات معرّفة مسبقاً: تبدأ بـ 'geosite:' والباقي اسم، مثل geosite:google أو geosite:cn."
+
+msgid "Annotation: Beginning with #"
+msgstr "تعليق: يبدأ بـ #"
+
+msgid "Invert match result."
+msgstr "عكس نتيجة المطابقة."
+
+msgid "Only support Sing-Box."
+msgstr "مدعوم فقط في Sing-Box."
+
+msgid "IP: such as '127.0.0.1'."
+msgstr "IP: مثل '127.0.0.1'."
+
+msgid "CIDR: such as '127.0.0.0/8'."
+msgstr "CIDR: مثل '127.0.0.0/8'."
+
+msgid "GeoIP: such as 'geoip:cn'. It begins with geoip: (lower case) and followed by two letter of country code."
+msgstr "GeoIP: مثل 'geoip:cn'. يبدأ بـ geoip: (أحرف صغيرة) يليه رمز الدولة من حرفين."
+
+msgid "Clear logs"
+msgstr "مسح السجلات"
+
+msgid "Password"
+msgstr "كلمة المرور"
+
+msgid "UDP over TCP"
+msgstr "UDP عبر TCP"
+
+msgid "Connection Timeout"
+msgstr "مهلة الاتصال"
+
+msgid "Local Port"
+msgstr "المنفذ المحلي"
+
+msgid "Fast Open"
+msgstr "الفتح السريع"
+
+msgid "plugin"
+msgstr "الإضافة"
+
+msgid "Supports custom SIP003 plugins, Make sure the plugin is installed."
+msgstr "يدعم إضافات SIP003 المخصصة، تأكد من تثبيت الإضافة."
+
+msgid "opts"
+msgstr "خيارات"
+
+msgid "Protocol"
+msgstr "البروتوكول"
+
+msgid "Protocol_param"
+msgstr "معامل البروتوكول"
+
+msgid "Obfs"
+msgstr "التمويه"
+
+msgid "Obfs_param"
+msgstr "معامل التمويه"
+
+msgid "Plugin Name"
+msgstr "اسم الإضافة"
+
+msgid "Plugin Arguments"
+msgstr "معاملات الإضافة"
+
+msgid "User Level"
+msgstr "مستوى المستخدم"
+
+msgid "Transport"
+msgstr "النقل"
+
+msgid "Public Key"
+msgstr "المفتاح العام"
+
+msgid "Private Key"
+msgstr "المفتاح الخاص"
+
+msgid "Pre shared key"
+msgstr "المفتاح المشترك مسبقاً"
+
+msgid "Allowed IPs"
+msgstr "عناوين IP المسموحة"
+
+msgid "Generate key"
+msgstr "إنشاء مفتاح"
+
+msgid "Local Address"
+msgstr "العنوان المحلي"
+
+msgid "System interface"
+msgstr "واجهة النظام"
+
+msgid "System interface name"
+msgstr "اسم واجهة النظام"
+
+msgid "Decimal numbers separated by \",\" or Base64-encoded strings."
+msgstr "أرقام عشرية مفصولة بـ \",\" أو نصوص مرمّزة بـ Base64."
+
+msgid "Camouflage Domain"
+msgstr "نطاق التمويه"
+
+msgid "Camouflage Type"
+msgstr "نوع التمويه"
+
+msgid "Transport Layer Encryption"
+msgstr "تشفير طبقة النقل"
+
+msgid "Whether or not transport layer encryption is enabled, \"none\" for unencrypted, \"tls\" for using TLS, \"xtls\" for using XTLS."
+msgstr "تفعيل تشفير طبقة النقل أو عدمه، \"none\" بدون تشفير، \"tls\" لاستخدام TLS، \"xtls\" لاستخدام XTLS."
+
+msgid "Original Trojan only supported 'tls', please choose 'tls'."
+msgstr "Trojan الأصلي يدعم 'tls' فقط، يرجى اختيار 'tls'."
+
+msgid "Transfer mode"
+msgstr "وضع النقل"
+
+msgid "Do not send server name in ClientHello."
+msgstr "عدم إرسال اسم الخادم في ClientHello."
+
+msgid "Domain"
+msgstr "النطاق"
+
+msgid "allowInsecure"
+msgstr "allowInsecure"
+
+msgid "Whether unsafe connections are allowed. When checked, Certificate validation will be skipped."
+msgstr "السماح بالاتصالات غير الآمنة. عند التفعيل يتم تخطي التحقق من الشهادة."
+
+msgid "Used when the node link does not include this parameter."
+msgstr "يُستخدم عندما لا يتضمن رابط العقدة هذا المعامل."
+
+msgid "%s Node Use Type"
+msgstr "نوع العقدة المستخدمة لـ %s"
+
+msgid "Other"
+msgstr "أخرى"
+
+msgid "UDP relay mode"
+msgstr "وضع ترحيل UDP"
+
+msgid "Concurrent Tunnels"
+msgstr "الأنفاق المتزامنة"
+
+msgid "Congestion control algorithm"
+msgstr "خوارزمية التحكم بالازدحام"
+
+msgid "Heartbeat interval(second)"
+msgstr "فترة نبضة القلب (ثانية)"
+
+msgid "Disable SNI"
+msgstr "تعطيل SNI"
+
+msgid "Enable 0-RTT QUIC handshake"
+msgstr "تفعيل مصافحة QUIC بـ 0-RTT"
+
+msgid "<br />none: default, no masquerade, data sent is packets with no characteristics.<br />srtp: disguised as an SRTP packet, it will be recognized as video call data (such as FaceTime).<br />utp: packets disguised as uTP will be recognized as bittorrent downloaded data.<br />wechat-video: packets disguised as WeChat video calls.<br />dtls: disguised as DTLS 1.2 packet.<br />wireguard: disguised as a WireGuard packet. (not really WireGuard protocol)<br />dns: Disguising traffic as DNS requests."
+msgstr "<br />none: الافتراضي، بدون تمويه، البيانات المرسلة حزم بلا خصائص.<br />srtp: تمويه كحزم SRTP، ستُعرف كبيانات مكالمة فيديو (مثل FaceTime).<br />utp: تمويه كحزم uTP، ستُعرف كبيانات تنزيل تورنت.<br />wechat-video: تمويه كحزم مكالمات فيديو WeChat.<br />dtls: تمويه كحزم DTLS 1.2.<br />wireguard: تمويه كحزم WireGuard. (ليس بروتوكول WireGuard فعلياً)<br />dns: تمويه الحركة كطلبات DNS."
+
+msgid "Use it together with the DNS disguised type. You can fill in any domain."
+msgstr "استخدمه مع نوع تمويه DNS. يمكنك إدخال أي نطاق."
+
+msgid "Prefer firewall tools"
+msgstr "أداة الجدار الناري المفضلة"
+
+msgid "IPv6 TProxy"
+msgstr "IPv6 TProxy"
+
+msgid "Experimental feature. Make sure that your node supports IPv6."
+msgstr "ميزة تجريبية. تأكد أن عقدتك تدعم IPv6."
+
+msgid "Destination protocol"
+msgstr "بروتوكول الوجهة"
+
+msgid "Destination address"
+msgstr "عنوان الوجهة"
+
+msgid "Destination port"
+msgstr "منفذ الوجهة"
+
+msgid "Whether to receive PROXY protocol, when this node want to be fallback or forwarded by proxy, it must be enable, otherwise it cannot be used."
+msgstr "استقبال بروتوكول PROXY، إذا أردت أن تكون هذه العقدة fallback أو يتم توجيهها عبر وكيل فيجب تفعيله، وإلا فلن تعمل."
+
+msgid "outbound node"
+msgstr "عقدة المخرج"
+
+msgid "Custom Socks"
+msgstr "Socks مخصص"
+
+msgid "Custom HTTP"
+msgstr "HTTP مخصص"
+
+msgid "Custom Interface"
+msgstr "واجهة مخصصة"
+
+msgid "Interface"
+msgstr "الواجهة"
+
+msgid "Bind Local"
+msgstr "الربط محلياً"
+
+msgid "When selected, it can only be accessed localhost."
+msgstr "عند التفعيل يمكن الوصول إليه من الجهاز المحلي فقط."
+
+msgid "Firewall Allow"
+msgstr "السماح في الجدار الناري"
+
+msgid "Source zone"
+msgstr "منطقة المصدر"
+
+msgid "Accept LAN Access"
+msgstr "قبول الوصول من الشبكة المحلية"
+
+msgid "When selected, it can accessed lan , this will not be safe!"
+msgstr "عند التفعيل يمكن الوصول إليه من الشبكة المحلية، وهذا غير آمن!"
+
+msgid "Enable Remote"
+msgstr "تفعيل التوجيه البعيد"
+
+msgid "You can forward to Nginx/Caddy/V2ray/Xray WebSocket and more."
+msgstr "يمكنك التوجيه إلى Nginx/Caddy/V2ray/Xray WebSocket وغيرها."
+
+msgid "Remote Address"
+msgstr "العنوان البعيد"
+
+msgid "Remote Port"
+msgstr "المنفذ البعيد"
+
+msgid "as:"
+msgstr "مثل:"
+
+msgid "Path to the certificate file"
+msgstr "مسار ملف الشهادة"
+
+msgid "Path to the private key file"
+msgstr "مسار ملف المفتاح الخاص"
+
+msgid "Can't find this file!"
+msgstr "لا يمكن العثور على هذا الملف!"
+
+msgid "Certificate and Private key path can not be empty!"
+msgstr "لا يمكن أن يكون مسار الشهادة والمفتاح الخاص فارغاً!"
+
+msgid "Certificate and Private key PEM can not be empty!"
+msgstr "لا يمكن أن يكون محتوى PEM للشهادة والمفتاح الخاص فارغاً!"
+
+msgid "Use PEM"
+msgstr "استخدام PEM"
+
+msgid "Use certificate and private key PEM content."
+msgstr "استخدام محتوى PEM للشهادة والمفتاح الخاص."
+
+msgid "Server-Side"
+msgstr "جهة الخادم"
+
+msgid "Server Config"
+msgstr "إعدادات الخادم"
+
+msgid "Servers Manager"
+msgstr "إدارة الخوادم"
+
+msgid "Users Manager"
+msgstr "إدارة المستخدمين"
+
+msgid "User Config"
+msgstr "إعدادات المستخدم"
+
+msgid "Logs"
+msgstr "السجلات"
+
+msgid "Log"
+msgstr "السجل"
+
+msgid "Enable Node Log"
+msgstr "تفعيل سجل العقدة"
+
+msgid "Log Level"
+msgstr "مستوى السجل"
+
+msgid "Log File"
+msgstr "ملف السجل"
+
+msgid "View Log"
+msgstr "عرض السجل"
+
+msgid "Not enabled log"
+msgstr "السجل غير مفعّل"
+
+msgid "UDP Forward"
+msgstr "توجيه UDP"
+
+msgid "DNS Settings"
+msgstr "إعدادات DNS"
+
+msgid "Null"
+msgstr "فارغ"
+
+msgid "You did not fill in the %s path. Please save and apply then update manually."
+msgstr "لم تُدخل مسار %s. يرجى الحفظ والتطبيق ثم التحديث يدوياً."
+
+msgid "Not installed %s, Can't unzip!"
+msgstr "%s غير مثبت، لا يمكن فك الضغط!"
+
+msgid "Can't determine ARCH, or ARCH not supported."
+msgstr "تعذر تحديد المعمارية، أو المعمارية غير مدعومة."
+
+msgid "Get remote version info failed."
+msgstr "فشل الحصول على معلومات الإصدار البعيد."
+
+msgid "New version found, but failed to get new version download url."
+msgstr "تم العثور على إصدار جديد، لكن فشل الحصول على رابط تنزيله."
+
+msgid "Download url is required."
+msgstr "رابط التنزيل مطلوب."
+
+msgid "File download failed or timed out: %s"
+msgstr "فشل تنزيل الملف أو انتهت المهلة: %s"
+
+msgid "File verification failed."
+msgstr "فشل التحقق من الملف."
+
+msgid "File path required."
+msgstr "مسار الملف مطلوب."
+
+msgid "%s not enough space."
+msgstr "مساحة %s غير كافية."
+
+msgid "Can't find client in file: %s"
+msgstr "لا يمكن العثور على العميل في الملف: %s"
+
+msgid "Client file is required."
+msgstr "ملف العميل مطلوب."
+
+msgid "The client file is not suitable for current device."
+msgstr "ملف العميل غير مناسب لهذا الجهاز."
+
+msgid "Can't move new file to path: %s"
+msgstr "لا يمكن نقل الملف الجديد إلى المسار: %s"
+
+msgid "An XHttpObject in JSON format, used for sharing."
+msgstr "كائن XHttpObject بصيغة JSON، يُستخدم للمشاركة."
+
+msgid "Enable Mux.Cool"
+msgstr "تفعيل Mux.Cool"
+
+msgid "Mux concurrency"
+msgstr "تزامن Mux"
+
+msgid "XUDP Mux concurrency"
+msgstr "تزامن XUDP Mux"
+
+msgid "Padding"
+msgstr "الحشو"
+
+msgid "Early data header name"
+msgstr "اسم ترويسة البيانات المبكرة"
+
+msgid "Recommended value: Sec-WebSocket-Protocol"
+msgstr "القيمة الموصى بها: Sec-WebSocket-Protocol"
+
+msgid "Health check"
+msgstr "فحص السلامة"
+
+msgid "Health check timeout"
+msgstr "مهلة فحص السلامة"
+
+msgid "Permit without stream"
+msgstr "السماح بدون تدفق"
+
+msgid "Initial Windows Size"
+msgstr "حجم النافذة الأولي"
+
+msgid "Excluded Domains"
+msgstr "النطاقات المستثناة"
+
+msgid "If the traffic sniffing result is in this list, the destination address will not be overridden."
+msgstr "إذا كانت نتيجة التقاط الحركة في هذه القائمة فلن يتم تجاوز عنوان الوجهة."
+
+msgid "Buffer Size"
+msgstr "حجم المخزن المؤقت"
+
+msgid "Buffer size for every connection (kB)"
+msgstr "حجم المخزن المؤقت لكل اتصال (kB)"
+
+msgid "Idle Timeout"
+msgstr "مهلة الخمول"
+
+msgid "Hop Interval(second)"
+msgstr "فترة القفز (ثانية)"
+
+msgid "Supports a fixed value or a random range (e.g., 30, 5-30), minimum 5."
+msgstr "يدعم قيمة ثابتة أو نطاقاً عشوائياً (مثل 30، 5-30)، الحد الأدنى 5."
+
+msgid "HeartbeatPeriod(second)"
+msgstr "فترة النبضة (ثانية)"
+
+msgid "Override the connection destination address"
+msgstr "تجاوز عنوان وجهة الاتصال"
+
+msgid "Override the connection destination address with the sniffed domain.<br />Otherwise use sniffed domain for routing only.<br />If using shunt nodes, configure the domain shunt rules correctly."
+msgstr "تجاوز عنوان وجهة الاتصال بالنطاق الملتقط.<br />وإلا يُستخدم النطاق الملتقط للتوجيه فقط.<br />عند استخدام عُقد التوجيه، اضبط قواعد توجيه النطاقات بشكل صحيح."
+
+msgid "Handshake Server"
+msgstr "خادم المصافحة"
+
+msgid "Handshake Server Port"
+msgstr "منفذ خادم المصافحة"
+
+msgid "Protocol parameter. Will waste traffic randomly if enabled."
+msgstr "معامل البروتوكول. يستهلك حركة بيانات عشوائياً عند التفعيل."
+
+msgid "Protocol parameter. Enable length block encryption."
+msgstr "معامل البروتوكول. تفعيل تشفير كتل الطول."
+
+msgid "TLS Chain Fingerprint (SHA256)"
+msgstr "بصمة سلسلة TLS (SHA256)"
+
+msgid "Once set, connects only when the server’s chain fingerprint matches."
+msgstr "عند تعيينها، يتم الاتصال فقط إذا طابقت بصمة سلسلة الخادم."
+
+msgid "TLS Certificate Name (CertName)"
+msgstr "اسم شهادة TLS (CertName)"
+
+msgid "TLS is used to verify the leaf certificate name."
+msgstr "يُستخدم TLS للتحقق من اسم الشهادة النهائية."
+
+msgid "TLS Certificate (PEM)"
+msgstr "شهادة TLS (PEM)"
+
+msgid "Full certificate (chain), PEM format."
+msgstr "الشهادة الكاملة (السلسلة) بصيغة PEM."
+
+msgid "TLS Private Key (PEM)"
+msgstr "المفتاح الخاص لـ TLS (PEM)"
+
+msgid "Private key in PEM format."
+msgstr "المفتاح الخاص بصيغة PEM."
+
+msgid "Fetch Manually"
+msgstr "جلب يدوي"
+
+msgid "Fetch Failed"
+msgstr "فشل الجلب"
+
+msgid "ECH Config"
+msgstr "إعداد ECH"
+
+msgid "ECH Key"
+msgstr "مفتاح ECH"
+
+msgid "ECH Query Domain"
+msgstr "نطاق استعلام ECH"
+
+msgid "Overrides the domain name used for ECH HTTPS record queries."
+msgstr "يتجاوز اسم النطاق المستخدم لاستعلامات سجل HTTPS الخاص بـ ECH."
+
+msgid "Enable Multipath TCP, need to be enabled in both server and client configuration."
+msgstr "تفعيل Multipath TCP، يجب تفعيله في إعدادات الخادم والعميل معاً."
+
+msgid "An FinalMaskObject in JSON format, used for sharing."
+msgstr "كائن FinalMaskObject بصيغة JSON، يُستخدم للمشاركة."
+
+msgid "Custom finalmask overrides mkcp, hysteria2, fragment, noise, and related settings."
+msgstr "إعداد finalmask المخصص يتجاوز إعدادات mkcp و hysteria2 والتجزئة والضجيج وما يتعلق بها."
+
+msgid "Fragment"
+msgstr "التجزئة"
+
+msgid "TCP fragments, which can deceive the censorship system in some cases, such as bypassing SNI blacklists."
+msgstr "تجزئة TCP، يمكنها خداع نظام الرقابة في بعض الحالات، مثل تجاوز القوائم السوداء لـ SNI."
+
+msgid "Fragment Packets"
+msgstr "حزم التجزئة"
+
+msgid " \"1-3\" is for segmentation at TCP layer, applying to the beginning 1 to 3 data writes by the client. \"tlshello\" is for TLS client hello packet fragmentation."
+msgstr " \"1-3\" للتجزئة في طبقة TCP، وتطبَّق على أول 1 إلى 3 عمليات كتابة بيانات من العميل. \"tlshello\" لتجزئة حزمة TLS client hello."
+
+msgid "Fragment Length"
+msgstr "طول التجزئة"
+
+msgid "Fragmented packet length (byte)"
+msgstr "طول الحزمة المجزأة (بايت)"
+
+msgid "Fragment Delay"
+msgstr "تأخير التجزئة"
+
+msgid "Fragmentation interval (ms)"
+msgstr "فترة التجزئة (ms)"
+
+msgid "Max Split"
+msgstr "أقصى تقسيم"
+
+msgid "Limit the maximum number of splits."
+msgstr "تحديد الحد الأقصى لعدد التقسيمات."
+
+msgid "Split handshake data into multiple TLS records for better censorship evasion. Low overhead. Recommended to enable first."
+msgstr "تقسيم بيانات المصافحة إلى عدة سجلات TLS لتجاوز الرقابة بشكل أفضل. استهلاك منخفض. يُنصح بتفعيله أولاً."
+
+msgid "Split handshake into multiple TCP segments. Enhances obfuscation. May increase delay. Use only if needed."
+msgstr "تقسيم المصافحة إلى عدة مقاطع TCP. يعزز التمويه. قد يزيد التأخير. استخدمه عند الحاجة فقط."
+
+msgid "Noise"
+msgstr "الضجيج"
+
+msgid "UDP noise, Under some circumstances it can bypass some UDP based protocol restrictions."
+msgstr "ضجيج UDP، في بعض الحالات يمكنه تجاوز قيود بعض البروتوكولات المعتمدة على UDP."
+
+msgid "To send noise packets, select \"Noise\" in Xray Settings."
+msgstr "لإرسال حزم الضجيج، اختر \"Noise\" في إعدادات Xray."
+
+msgid "Xray Noise Packets"
+msgstr "حزم ضجيج Xray"
+
+msgid "Packet | Rand Length"
+msgstr "حزمة | طول عشوائي"
+
+msgid "Delay (ms)"
+msgstr "التأخير (ms)"
+
+msgid "If is domain name, The requested domain name will be resolved to IP before connect."
+msgstr "إذا كان اسم نطاق، فسيُحلَّل إلى IP قبل الاتصال."
+
+msgid "Domain DNS Resolve"
+msgstr "تحليل DNS للنطاق"
+
+msgid "If the node address is a domain name, this DNS will be used for resolution."
+msgstr "إذا كان عنوان العقدة اسم نطاق، سيُستخدم هذا الـ DNS لتحليله."
+
+msgid "Enable Happy Eyeballs"
+msgstr "تفعيل Happy Eyeballs"
+
+msgid "Attempts IPv4 and IPv6 simultaneously; automatically uses the faster connection."
+msgstr "يحاول IPv4 و IPv6 في نفس الوقت؛ ويستخدم الاتصال الأسرع تلقائياً."
+
+msgid "Supports only Xray or Sing-box node types."
+msgstr "يدعم فقط عُقد Xray أو Sing-box."
+
+msgid "Chain Proxy"
+msgstr "الوكيل المتسلسل"
+
+msgid "Outbound Interface"
+msgstr "واجهة الخروج"
+
+msgid "Landing Node"
+msgstr "عقدة الهبوط"
+
+msgid "Only support a layer of proxy."
+msgstr "يدعم طبقة وكيل واحدة فقط."
+
+msgid "Send HWID"
+msgstr "إرسال HWID"
+
+msgid "Some subscription providers may require a hardware identifier (HWID) for authentication."
+msgstr "قد يتطلب بعض مزودي الاشتراكات معرّف العتاد (HWID) للمصادقة."
+
+msgid "Enabling this option will send a hashed HWID when updating subscriptions."
+msgstr "تفعيل هذا الخيار يرسل HWID مُجزّأً (hash) عند تحديث الاشتراكات."
+
+msgid "This may reveal limited hardware information. Enable only if you trust your provider."
+msgstr "قد يكشف هذا معلومات محدودة عن العتاد. فعّله فقط إذا كنت تثق بمزودك."
+
+msgid "Chained proxy works only with Xray or Sing-box nodes.<br>You can only use manual or imported nodes as chained nodes."
+msgstr "الوكيل المتسلسل يعمل فقط مع عُقد Xray أو Sing-box.<br>يمكنك استخدام العُقد اليدوية أو المستوردة فقط كعُقد متسلسلة."
+
+msgid "Prefer IPv4"
+msgstr "تفضيل IPv4"
+
+msgid "Prefer IPv6"
+msgstr "تفضيل IPv6"
+
+msgid "IPv4 Only"
+msgstr "IPv4 فقط"
+
+msgid "IPv6 Only"
+msgstr "IPv6 فقط"
+
+msgid "Maintain"
+msgstr "الصيانة"
+
+msgid "Backup and Restore"
+msgstr "النسخ الاحتياطي والاستعادة"
+
+msgid "Backup or Restore Client and Server Configurations."
+msgstr "نسخ احتياطي أو استعادة إعدادات العميل والخادم."
+
+msgid "Note: Restoring configurations across different versions may cause compatibility issues."
+msgstr "ملاحظة: استعادة الإعدادات بين إصدارات مختلفة قد تسبب مشاكل توافق."
+
+msgid "Create Backup File"
+msgstr "إنشاء ملف نسخة احتياطية"
+
+msgid "Restore Backup File"
+msgstr "استعادة ملف نسخة احتياطية"
+
+msgid "DL Backup"
+msgstr "تنزيل النسخة"
+
+msgid "RST Backup"
+msgstr "استعادة النسخة"
+
+msgid "Backup failed!"
+msgstr "فشل النسخ الاحتياطي!"
+
+msgid "UL Restore"
+msgstr "رفع واستعادة"
+
+msgid "CLOSE WIN"
+msgstr "إغلاق النافذة"
+
+msgid "Restore to default configuration"
+msgstr "الاستعادة إلى الإعدادات الافتراضية"
+
+msgid "Do Reset"
+msgstr "إعادة الضبط"
+
+msgid "Please select a file first."
+msgstr "يرجى اختيار ملف أولاً."
+
+msgid "Invalid file type. Please upload a .tar.gz file."
+msgstr "نوع ملف غير صالح. يرجى رفع ملف .tar.gz."
+
+msgid "File size exceeds 10MB limit."
+msgstr "حجم الملف يتجاوز حد 10MB."
+
+msgid "Do you want to restore the client to default settings?"
+msgstr "هل تريد استعادة العميل إلى الإعدادات الافتراضية؟"
+
+msgid "Are you sure you want to restore the client to default settings?"
+msgstr "هل أنت متأكد من استعادة العميل إلى الإعدادات الافتراضية؟"
+
+msgid "Configuration file uploaded successfully…"
+msgstr "تم رفع ملف الإعدادات بنجاح…"
+
+msgid "Configuration restored successfully…"
+msgstr "تمت استعادة الإعدادات بنجاح…"
+
+msgid "Service restarting…"
+msgstr "جارٍ إعادة تشغيل الخدمة…"
+
+msgid "Configuration file decompression failed, please try again!"
+msgstr "فشل فك ضغط ملف الإعدادات، يرجى المحاولة مرة أخرى!"
+
+msgid "_urltest"
+msgstr "_urltest"
+
+msgid "URLTest node list"
+msgstr "قائمة عُقد URLTest"
+
+msgid "List of nodes to test, <a target='_blank' href='https://sing-box.sagernet.org/configuration/outbound/urltest'>document</a>"
+msgstr "قائمة العُقد المراد اختبارها، <a target='_blank' href='https://sing-box.sagernet.org/configuration/outbound/urltest'>التوثيق</a>"
+
+msgid "Test interval"
+msgstr "فترة الاختبار"
+
+msgid "Test interval must be less or equal than idle timeout."
+msgstr "يجب أن تكون فترة الاختبار أقل من أو تساوي مهلة الخمول."
+
+msgid "Test tolerance"
+msgstr "تسامح الاختبار"
+
+msgid "The test tolerance in milliseconds."
+msgstr "تسامح الاختبار بالميلي ثانية."
+
+msgid "Idle timeout"
+msgstr "مهلة الخمول"
+
+msgid "The idle timeout."
+msgstr "مهلة الخمول."
+
+msgid "Interrupt existing connections"
+msgstr "قطع الاتصالات الحالية"
+
+msgid "Interrupt existing connections when the selected outbound has changed."
+msgstr "قطع الاتصالات الحالية عند تغيّر المخرج المحدد."
+
+msgid "Port hopping range"
+msgstr "نطاق قفز المنافذ"
+
+msgid "Format as 1000:2000 or 1000-2000 Multiple groups are separated by commas (,)."
+msgstr "الصيغة 1000:2000 أو 1000-2000، ويُفصل بين المجموعات بفاصلة (,)."
+
+msgid "Use Custom Config"
+msgstr "استخدام إعداد مخصص"
+
+msgid "Custom Config"
+msgstr "إعداد مخصص"
+
+msgid "Must be Base64 text!"
+msgstr "يجب أن يكون نص Base64!"
+
+msgid "Must be JSON text!"
+msgstr "يجب أن يكون نص JSON!"
+
+msgid "Must be UUID format!"
+msgstr "يجب أن يكون بصيغة UUID!"
+
+msgid "Geo View"
+msgstr "عارض Geo"
+
+msgid "Query"
+msgstr "استعلام"
+
+msgid "Querying"
+msgstr "جارٍ الاستعلام"
+
+msgid "Please enter query content!"
+msgstr "يرجى إدخال محتوى الاستعلام!"
+
+msgid "No results were found!"
+msgstr "لم يتم العثور على نتائج!"
+
+msgid "Rules containing this value:"
+msgstr "القواعد التي تحتوي هذه القيمة:"
+
+msgid "Domain/IP Query"
+msgstr "استعلام نطاق/IP"
+
+msgid "GeoIP/Geosite Query"
+msgstr "استعلام GeoIP/Geosite"
+
+msgid "Enter a domain or IP to query the Geo rule list they belong to."
+msgstr "أدخل نطاقاً أو IP للاستعلام عن قوائم قواعد Geo التي ينتمي إليها."
+
+msgid "Enter a GeoIP or Geosite to extract the domains/IPs they contain. Format: geoip:cn or geosite:gfw"
+msgstr "أدخل GeoIP أو Geosite لاستخراج النطاقات/عناوين IP التي يحتويها. الصيغة: geoip:cn أو geosite:gfw"
+
+msgid "Tips:"
+msgstr "نصائح:"
+
+msgid "By entering a domain or IP, you can query the Geo rule list they belong to."
+msgstr "بإدخال نطاق أو IP يمكنك الاستعلام عن قوائم قواعد Geo التي ينتمي إليها."
+
+msgid "By entering a GeoIP or Geosite, you can extract the domains/IPs they contain."
+msgstr "بإدخال GeoIP أو Geosite يمكنك استخراج النطاقات/عناوين IP التي يحتويها."
+
+msgid "Use the GeoIP/Geosite query function to verify if the entered Geo rules are correct."
+msgstr "استخدم ميزة استعلام GeoIP/Geosite للتحقق من صحة قواعد Geo المدخلة."
+
+msgid "Private Key Passphrase"
+msgstr "عبارة مرور المفتاح الخاص"
+
+msgid "Host Key"
+msgstr "مفتاح المضيف"
+
+msgid "Accept any if empty."
+msgstr "قبول أي مفتاح إذا كان فارغاً."
+
+msgid "Host Key Algorithms"
+msgstr "خوارزميات مفتاح المضيف"
+
+msgid "Client Version"
+msgstr "إصدار العميل"
+
+msgid "Random version will be used if empty."
+msgstr "سيُستخدم إصدار عشوائي إذا كان فارغاً."
+
+msgid "The configured type also applies to the core specified when manually importing nodes."
+msgstr "ينطبق النوع المحدد أيضاً على النواة المحددة عند استيراد العُقد يدوياً."
+
+msgid "Group Name"
+msgstr "اسم المجموعة"
+
+msgid "Reassign Group"
+msgstr "إعادة تعيين المجموعة"
+
+msgid "Reassign Node Group"
+msgstr "إعادة تعيين مجموعة العقدة"
+
+msgid "Search nodes..."
+msgstr "بحث في العُقد..."
+
+msgid "Using..."
+msgstr "قيد الاستخدام..."
+
+msgid "Generate configuration file and run"
+msgstr "إنشاء ملف الإعداد والتشغيل"
+
+msgid "Start after a delay of %s seconds!"
+msgstr "البدء بعد تأخير %s ثانية!"
+
+msgid "The script is already running, do not run it again. Exit."
+msgstr "السكربت يعمل بالفعل، لا تشغّله مرة أخرى. خروج."
+
+msgid "Stop the script and wait for a timeout, then exit without repeating the process."
+msgstr "إيقاف السكربت وانتظار المهلة، ثم الخروج دون تكرار العملية."
+
+msgid "Warning: The %s application environment is incomplete. Switch to %s. (%s)"
+msgstr "تحذير: بيئة تطبيق %s غير مكتملة. التبديل إلى %s. (%s)"
+
+msgid "Note: Dnsmasq (%s) is below 2.90. Upgrading is recommended to improve stability."
+msgstr "ملاحظة: إصدار Dnsmasq (%s) أقل من 2.90. يُنصح بالترقية لتحسين الاستقرار."
+
+msgid "Warning: %s transparent proxy is missing basic dependency %s!"
+msgstr "تحذير: الوكيل الشفاف %s ينقصه الاعتماد الأساسي %s!"
+
+msgid "Warning: Not compatible with any transparent proxy system environment."
+msgstr "تحذير: غير متوافق مع أي بيئة نظام للوكيل الشفاف."
+
+msgid "%s does not have execute permissions and cannot be started: %s %s"
+msgstr "%s لا يملك صلاحية التنفيذ ولا يمكن تشغيله: %s %s"
+
+msgid "%s not found, unable to start..."
+msgstr "%s غير موجود، تعذر التشغيل..."
+
+msgid "Socks node: [%s]%s is an invalid server address and cannot be started!"
+msgstr "عقدة Socks: [%s]%s عنوان خادم غير صالح ولا يمكن تشغيلها!"
+
+msgid "For some reason, the configuration for this Socks service has been lost, and its startup has been aborted!"
+msgstr "لسبب ما فُقد إعداد خدمة Socks هذه، وتم إلغاء تشغيلها!"
+
+msgid "Socks node: [%s]%s, start failed %s:%s %s"
+msgstr "عقدة Socks: [%s]%s، فشل التشغيل %s:%s %s"
+
+msgid "Socks node: [%s]%s, starting %s:%s"
+msgstr "عقدة Socks: [%s]%s، جارٍ التشغيل %s:%s"
+
+msgid "To enable experimental IPv6 transparent proxy (TProxy), please ensure your node and type support IPv6!"
+msgstr "لتفعيل الوكيل الشفاف التجريبي لـ IPv6 (TProxy)، تأكد أن عقدتك ونوعها يدعمان IPv6!"
+
+msgid "[%s] process %s error, skip this transparent proxy!"
+msgstr "[%s] خطأ في العملية %s، تخطي هذا الوكيل الشفاف!"
+
+msgid "Analyzing the node configuration of the Socks service..."
+msgstr "جارٍ تحليل إعداد عقدة خدمة Socks..."
+
+msgid "Log file is too long, clear it!"
+msgstr "ملف السجل طويل جداً، تم مسحه!"
+
+msgid "The task is currently running automatically as a scheduled task; no reconfiguration of the scheduled task is required."
+msgstr "المهمة تعمل حالياً تلقائياً كمهمة مجدولة؛ لا حاجة لإعادة إعداد المهمة المجدولة."
+
+msgid "Scheduled tasks: Auto stop service."
+msgstr "المهام المجدولة: إيقاف الخدمة تلقائياً."
+
+msgid "Scheduled tasks: Auto start service."
+msgstr "المهام المجدولة: تشغيل الخدمة تلقائياً."
+
+msgid "Scheduled tasks: Auto restart service."
+msgstr "المهام المجدولة: إعادة تشغيل الخدمة تلقائياً."
+
+msgid "Scheduled tasks: Auto update rules."
+msgstr "المهام المجدولة: تحديث القواعد تلقائياً."
+
+msgid "Scheduled tasks: Auto update [%s] subscription."
+msgstr "المهام المجدولة: تحديث اشتراك [%s] تلقائياً."
+
+msgid "Auto updates: Starts a cyclical update process."
+msgstr "التحديث التلقائي: بدء عملية تحديث دورية."
+
+msgid "Running in no proxy mode, it only allows scheduled tasks for starting and stopping services."
+msgstr "يعمل في وضع بدون وكيل، ويسمح فقط بالمهام المجدولة لتشغيل وإيقاف الخدمات."
+
+msgid "Clear scheduled commands."
+msgstr "مسح الأوامر المجدولة."
+
+msgid "Unable to resolve [%s], route table addition failed!"
+msgstr "تعذر تحليل [%s]، فشلت إضافة جدول التوجيه!"
+
+msgid "[%s] was successfully added to the routing table of interface [%s]!"
+msgstr "تمت إضافة [%s] بنجاح إلى جدول توجيه الواجهة [%s]!"
+
+msgid "Adding [%s] to the [%s] routing table failed! The reason is that the [%s] gateway cannot be found."
+msgstr "فشلت إضافة [%s] إلى جدول التوجيه [%s]! السبب: تعذر العثور على بوابة [%s]."
+
+msgid "Global nodes are not enabled, skip [%s]."
+msgstr "العُقد العامة غير مفعّلة، تخطي [%s]."
+
+msgid "Direct DNS: %s"
+msgstr "DNS المباشر: %s"
+
+msgid "Remote DNS: %s"
+msgstr "DNS البعيد: %s"
+
+msgid "The program has started. Please stop it and then restart it!"
+msgstr "البرنامج يعمل بالفعل. يرجى إيقافه ثم إعادة تشغيله!"
+
+msgid "Running complete!"
+msgstr "اكتمل التشغيل!"
+
+msgid "Clearing and closing related programs and cache complete."
+msgstr "اكتمل مسح وإغلاق البرامج المرتبطة والذاكرة المؤقتة."
+
+msgid "Incorrect index listing method (%s), execution terminated!"
+msgstr "طريقة سرد فهرس غير صحيحة (%s)، تم إيقاف التنفيذ!"
+
+msgid "parse the traffic splitting rules[%s]-[geoip:%s] add to %s to complete."
+msgstr "تحليل قواعد تقسيم الحركة [%s]-[geoip:%s] وإضافتها إلى %s اكتمل."
+
+msgid "Access Control:"
+msgstr "التحكم بالوصول:"
+
+msgid "Add node to the load balancer is directly connected to %s[%s]."
+msgstr "إضافة عقدة موازن الحمل كاتصال مباشر إلى %s[%s]."
+
+msgid "Add all %s nodes to %s[%s] direct connection complete."
+msgstr "اكتملت إضافة كل عُقد %s كاتصال مباشر إلى %s[%s]."
+
+msgid "Starting to load %s firewall rules..."
+msgstr "بدء تحميل قواعد الجدار الناري %s..."
+
+msgid "local network segments (%s) direct connection: %s"
+msgstr "اتصال مباشر لمقاطع الشبكة المحلية (%s): %s"
+
+msgid "Add ISP %s DNS to the whitelist: %s"
+msgstr "إضافة DNS المزود %s إلى القائمة البيضاء: %s"
+
+msgid "[%s]"
+msgstr "[%s]"
+
+msgid "[%s],"
+msgstr "[%s]،"
+
+msgid "Source iface [%s],"
+msgstr "واجهة المصدر [%s]،"
+
+msgid "IP range [%s],"
+msgstr "نطاق IP [%s]،"
+
+msgid "All device,"
+msgstr "كل الأجهزة،"
+
+msgid "Does not exist, ignore."
+msgstr "غير موجود، تجاهل."
+
+msgid "not proxy %s port [%s]"
+msgstr "عدم تمرير %s المنفذ [%s] عبر الوكيل"
+
+msgid "not proxy all %s"
+msgstr "عدم تمرير كل %s عبر الوكيل"
+
+msgid "Use the %s node [%s]"
+msgstr "استخدام عقدة %s [%s]"
+
+msgid "DNS will redirected to the dedicated DNS server [%s]."
+msgstr "سيتم إعادة توجيه DNS إلى خادم DNS المخصص [%s]."
+
+msgid "Add direct DNS to %s: %s"
+msgstr "إضافة DNS المباشر إلى %s: %s"
+
+msgid "Local"
+msgstr "محلي"
+
+msgid "[Local],"
+msgstr "[محلي]،"
+
+msgid "Clear %s."
+msgstr "مسح %s."
+
+msgid "Delete %s rules is complete."
+msgstr "اكتمل حذف قواعد %s."
+
+msgid "%s firewall rules load complete!"
+msgstr "اكتمل تحميل قواعد الجدار الناري %s!"
+
+msgid "main node"
+msgstr "العقدة الرئيسية"
+
+msgid "backup node"
+msgstr "العقدة الاحتياطية"
+
+msgid "next backup node"
+msgstr "العقدة الاحتياطية التالية"
+
+msgid "Socks switch detection: Port [%s] try %s [%s:%s]."
+msgstr "اكتشاف تبديل Socks: المنفذ [%s] محاولة %s [%s:%s]."
+
+msgid "Socks switch detection: Port [%s] [%s:[%s]] normal, switch to this node!"
+msgstr "اكتشاف تبديل Socks: المنفذ [%s] [%s:[%s]] سليم، التبديل إلى هذه العقدة!"
+
+msgid "Socks switch detection: Port [%s] node switch complete!"
+msgstr "اكتشاف تبديل Socks: المنفذ [%s] اكتمل تبديل العقدة!"
+
+msgid "Socks switch detection: Port [%s] [%s:[%s]] abnormal."
+msgstr "اكتشاف تبديل Socks: المنفذ [%s] [%s:[%s]] غير سليم."
+
+msgid "Socks switch detection: Port [%s] all nodes are unavailable or switching failed!"
+msgstr "اكتشاف تبديل Socks: المنفذ [%s] جميع العُقد غير متاحة أو فشل التبديل!"
+
+msgid "Socks switch detection: Port [%s] node switch failed, continue trying other nodes!"
+msgstr "اكتشاف تبديل Socks: المنفذ [%s] فشل تبديل العقدة، متابعة تجربة عُقد أخرى!"
+
+msgid "Socks switch detection: Port [%s] failed to restore the primary node!"
+msgstr "اكتشاف تبديل Socks: المنفذ [%s] فشلت استعادة العقدة الأساسية!"
+
+msgid "Socks switch detection: Port [%s] Unknown error."
+msgstr "اكتشاف تبديل Socks: المنفذ [%s] خطأ غير معروف."
+
+msgid "Socks switch detection: Port [%s] Unable to connect to the network. Please check if the network is working properly!"
+msgstr "اكتشاف تبديل Socks: المنفذ [%s] تعذر الاتصال بالشبكة. يرجى التحقق من عمل الشبكة!"
+
+msgid "Socks switch detection: Port [%s] Primary node [%s: [%s]] is normal. Switch to the primary node!"
+msgstr "اكتشاف تبديل Socks: المنفذ [%s] العقدة الأساسية [%s: [%s]] سليمة. التبديل إلى العقدة الأساسية!"
+
+msgid "Socks switch detection: Port [%s] [%s:[%s]] normal."
+msgstr "اكتشاف تبديل Socks: المنفذ [%s] [%s:[%s]] سليم."
+
+msgid "Socks switch detection: Port [%s] Number of backup nodes: %s"
+msgstr "اكتشاف تبديل Socks: المنفذ [%s] عدد العُقد الاحتياطية: %s"
+
+msgid "Restart dnsmasq service."
+msgstr "إعادة تشغيل خدمة dnsmasq."
+
+msgid "Console Port: %s"
+msgstr "منفذ لوحة التحكم: %s"
+
+msgid "Discard one obviously invalid node."
+msgstr "استبعاد عقدة غير صالحة بشكل واضح."
+
+msgid "Entrance %s:%s"
+msgstr "المدخل %s:%s"
+
+msgid "Node: %s:%s, Weight: %s"
+msgstr "العقدة: %s:%s، الوزن: %s"
+
+msgid "Unable to open the subscription/rule update lock. Exiting."
+msgstr "تعذر فتح قفل تحديث الاشتراك/القواعد. خروج."
+
+msgid "A subscription or rule update is already running. Skipping this request."
+msgstr "تحديث اشتراك أو قواعد يعمل بالفعل. تخطي هذا الطلب."
+
+msgid "Unable to acquire the update lock. Scheduled task failed."
+msgstr "تعذر الحصول على قفل التحديث. فشلت المهمة المجدولة."
+
+msgid "Subscription"
+msgstr "الاشتراك"
+
+msgid "Rule Update"
+msgstr "تحديث القواعد"
+
+msgid "Subscription/Rule Update"
+msgstr "تحديث الاشتراك/القواعد"
+
+msgid "[%s] is running; [%s] is queued and waiting..."
+msgstr "[%s] قيد التشغيل؛ [%s] في الانتظار..."
+
+msgid "Start updating the rules..."
+msgstr "بدء تحديث القواعد..."
+
+msgid "Download file size verification error. Original file size: %sB. Downloaded file size: %sB."
+msgstr "خطأ في التحقق من حجم الملف المنزَّل. الحجم الأصلي: %sB. الحجم المنزَّل: %sB."
+
+msgid "%s SHA256 verification information is invalid. Update failed."
+msgstr "معلومات التحقق SHA256 لـ %s غير صالحة. فشل التحديث."
+
+msgid "%s file format verification failed. Update failed."
+msgstr "فشل التحقق من صيغة ملف %s. فشل التحديث."
+
+msgid "Downloaded file is empty or an error occurred while reading it."
+msgstr "الملف المنزَّل فارغ أو حدث خطأ أثناء قراءته."
+
+msgid "%s Start updating..."
+msgstr "%s بدء التحديث..."
+
+msgid "%s version is the same and does not need to be updated."
+msgstr "إصدار %s هو نفسه ولا يحتاج إلى تحديث."
+
+msgid "%s an error occurred during the file download process. Please try downloading again."
+msgstr "%s حدث خطأ أثناء تنزيل الملف. يرجى إعادة المحاولة."
+
+msgid "%s an error occurred while downloading the file. Please check your network or the download link and try again!"
+msgstr "%s حدث خطأ أثناء تنزيل الملف. يرجى التحقق من الشبكة أو رابط التنزيل والمحاولة مرة أخرى!"
+
+msgid "%s update success."
+msgstr "%s تم التحديث بنجاح."
+
+msgid "%s update failed, please try again later or change URL."
+msgstr "%s فشل التحديث، يرجى المحاولة لاحقاً أو تغيير الرابط."
+
+msgid "%s update error!"
+msgstr "%s خطأ في التحديث!"
+
+msgid "Restart the service and apply the new rules."
+msgstr "إعادة تشغيل الخدمة وتطبيق القواعد الجديدة."
+
+msgid "The rules have been updated..."
+msgstr "تم تحديث القواعد..."
+
+msgid "Socks node list [%s]"
+msgstr "قائمة عُقد Socks [%s]"
+
+msgid "Backup node list"
+msgstr "قائمة العُقد الاحتياطية"
+
+msgid "HAProxy node list [%s]"
+msgstr "قائمة عُقد HAProxy [%s]"
+
+msgid "ACL list [%s]"
+msgstr "قائمة ACL [%s]"
+
+msgid "Shunt [%s] node"
+msgstr "عقدة التوجيه [%s]"
+
+msgid "Xray Load Balancing node [%s] list"
+msgstr "قائمة عُقد موازنة حمل Xray [%s]"
+
+msgid "Xray Load Balancing node [%s] backup node"
+msgstr "العقدة الاحتياطية لموازنة حمل Xray [%s]"
+
+msgid "Sing-Box URLTest node [%s] list"
+msgstr "قائمة عُقد Sing-Box URLTest [%s]"
+
+msgid "Node [%s] preproxy node"
+msgstr "عقدة الوكيل المسبق للعقدة [%s]"
+
+msgid "Node [%s] landing node"
+msgstr "عقدة الهبوط للعقدة [%s]"
+
+msgid "Skipping the %s node is due to incompatibility with the %s core program or incorrect node usage type settings."
+msgstr "تخطي العقدة %s لعدم توافقها مع برنامج النواة %s أو لخطأ في إعداد نوع استخدام العقدة."
+
+msgid "Skip node: %s. Because Sing-Box does not support the %s protocol's %s transmission method, Xray needs to be used instead."
+msgstr "تخطي العقدة: %s. لأن Sing-Box لا يدعم طريقة نقل بروتوكول %s من نوع %s، يجب استخدام Xray بدلاً منه."
+
+msgid "%s unsupport SS %s plugin."
+msgstr "%s لا يدعم إضافة SS %s."
+
+msgid "Plugin options Incomplete."
+msgstr "خيارات الإضافة غير مكتملة."
+
+msgid "Please replace %s to support %s transmission method."
+msgstr "يرجى استبدال %s لدعم طريقة النقل %s."
+
+msgid "Please replace Xray or Sing-Box to support more transmission methods in Shadowsocks."
+msgstr "يرجى استبدال Xray أو Sing-Box لدعم المزيد من طرق النقل في Shadowsocks."
+
+msgid "unsupport %s plugin."
+msgstr "الإضافة %s غير مدعومة."
+
+msgid "Skip the %s node because the %s core program is not installed."
+msgstr "تخطي العقدة %s لأن برنامج النواة %s غير مثبت."
+
+msgid "Skip the %s node, as %s type nodes require Sing-Box version 1.12 or higher."
+msgstr "تخطي العقدة %s، لأن عُقد النوع %s تتطلب Sing-Box إصدار 1.12 أو أحدث."
+
+msgid "%s type node subscriptions are not currently supported, skip this node."
+msgstr "اشتراكات عُقد النوع %s غير مدعومة حالياً، تخطي هذه العقدة."
+
+msgid "Skipping %s node. This node URI format cannot be parsed."
+msgstr "تخطي العقدة %s. لا يمكن تحليل صيغة URI لهذه العقدة."
+
+msgid "Update [%s]"
+msgstr "تحديث [%s]"
+
+msgid "Matching node:"
+msgstr "العقدة المطابقة:"
+
+msgid "First Matching node:"
+msgstr "العقدة المطابقة الأولى:"
+
+msgid "Second Matching node:"
+msgstr "العقدة المطابقة الثانية:"
+
+msgid "Third Matching node:"
+msgstr "العقدة المطابقة الثالثة:"
+
+msgid "Fourth Matching node:"
+msgstr "العقدة المطابقة الرابعة:"
+
+msgid "Fifth Matching node:"
+msgstr "العقدة المطابقة الخامسة:"
+
+msgid "Unable to find the best matching node, now replaced with:"
+msgstr "تعذر العثور على أفضل عقدة مطابقة، تم الاستبدال بـ:"
+
+msgid "Unable to find a new node. Please confirm and process manually."
+msgstr "تعذر العثور على عقدة جديدة. يرجى التأكد والمعالجة يدوياً."
+
+msgid "No node information updates are available."
+msgstr "لا توجد تحديثات لمعلومات العُقد."
+
+msgid "Skip unknown types:"
+msgstr "تخطي الأنواع غير المعروفة:"
+
+msgid "Discard node: %s, Reason:"
+msgstr "استبعاد العقدة: %s، السبب:"
+
+msgid "No usable binary was found."
+msgstr "لم يتم العثور على ملف تنفيذي صالح."
+
+msgid "Discard filter nodes: %s type node %s"
+msgstr "استبعاد عُقد التصفية: عقدة من النوع %s %s"
+
+msgid "Parsing error, skip this node."
+msgstr "خطأ في التحليل، تخطي هذه العقدة."
+
+msgid "Successfully resolved the [%s] node, number: %s"
+msgstr "تم تحليل عُقد [%s] بنجاح، العدد: %s"
+
+msgid "Get subscription content for [%s] is empty. This may be due to an invalid subscription address or a network problem. Please diagnose the issue!"
+msgstr "محتوى اشتراك [%s] فارغ. قد يكون السبب عنوان اشتراك غير صالح أو مشكلة في الشبكة. يرجى تشخيص المشكلة!"
+
+msgid "No Proxy"
+msgstr "بدون وكيل"
+
+msgid "Proxy"
+msgstr "وكيل"
+
+msgid "Unable to acquire the stop lock. Exiting."
+msgstr "تعذر الحصول على قفل الإيقاف. خروج."
+
+msgid "Failed or timed out waiting for subscription/rule updates. Restart cancelled."
+msgstr "فشل انتظار تحديث الاشتراك/القواعد أو انتهت المهلة. تم إلغاء إعادة التشغيل."
+
+msgid "Start subscribing..."
+msgstr "بدء الاشتراك..."
+
+msgid "Start subscribing: %s"
+msgstr "بدء الاشتراك: %s"
+
+msgid "Subscription: [%s] No changes, no update required."
+msgstr "الاشتراك: [%s] لا تغييرات، لا حاجة للتحديث."
+
+msgid "Refresh subscription [%s] account usage and expiration information."
+msgstr "تحديث معلومات استهلاك وانتهاء حساب الاشتراك [%s]."
+
+msgid "[%s] Subscription failed. This could be due to an invalid subscription address or a network issue. Please diagnose the problem! [%s]"
+msgstr "فشل اشتراك [%s]. قد يكون السبب عنوان اشتراك غير صالح أو مشكلة في الشبكة. يرجى تشخيص المشكلة! [%s]"
+
+msgid "An error occurred during subscription."
+msgstr "حدث خطأ أثناء الاشتراك."
+
+msgid "Subscription complete..."
+msgstr "اكتمل الاشتراك..."
+
+msgid "Processing, please wait…"
+msgstr "جارٍ المعالجة، يرجى الانتظار…"
+
+msgid "Invalid Realm URL."
+msgstr "رابط Realm غير صالح."
+
+msgid "Gecko Packet Size (min)"
+msgstr "حجم حزمة Gecko (الأدنى)"
+
+msgid "Gecko Packet Size (max)"
+msgstr "حجم حزمة Gecko (الأقصى)"
+
+msgid "Enable UPnP/NAT-PMP port mapping on your gateway to improve hole punching success."
+msgstr "فعّل تعيين المنافذ UPnP/NAT-PMP في بوابتك لتحسين نجاح اختراق NAT."
+
+msgid "valid time (hh:mm)"
+msgstr "وقت الصلاحية (hh:mm)"
+
+msgid "Disable TLS Reuse"
+msgstr "تعطيل إعادة استخدام TLS"
+
+msgid "Not Set"
+msgstr "غير معيّن"
+
+msgid "Cipher Suites"
+msgstr "مجموعات التشفير"
+
+msgid "Configures the list of supported cipher suites."
+msgstr "إعداد قائمة مجموعات التشفير المدعومة."
+
+msgid "This username already exists."
+msgstr "اسم المستخدم هذا موجود مسبقاً."
+
+msgid "Update Options"
+msgstr "خيارات التحديث"
+
+msgid "MASQUE Path"
+msgstr "مسار MASQUE"
+
+msgid "MASQUE XMUX connections"
+msgstr "اتصالات MASQUE XMUX"
+
+msgid "Custom HTTP Headers"
+msgstr "ترويسات HTTP مخصصة"
+
+msgid "MASQUE Address"
+msgstr "عنوان MASQUE"
+
+msgid "WARP Device Private Key"
+msgstr "المفتاح الخاص لجهاز WARP"
+
+msgid "WARP Endpoint Public Key"
+msgstr "المفتاح العام لنقطة WARP"
+
+msgid "Installing..."
+msgstr "جارٍ التثبيت..."
+
+msgid "Do not refresh or switch pages during installation."
+msgstr "لا تحدّث الصفحة أو تنتقل منها أثناء التثبيت."
+
+msgid "Update failed"
+msgstr "فشل التحديث"
+
+msgid "Unknown error"
+msgstr "خطأ غير معروف"
+
+msgid "Click to sort; click again to reverse. Press Save & Apply to keep the order."
+msgstr "اضغط للترتيب؛ اضغط مرة أخرى للعكس. اضغط حفظ وتطبيق للاحتفاظ بالترتيب."
+
+msgid "Sort by type or protocol, then by name"
+msgstr "الترتيب حسب النوع أو البروتوكول، ثم الاسم"
+
+msgid "Sort by server address and port"
+msgstr "الترتيب حسب عنوان الخادم والمنفذ"
+
+msgid "Restore the saved order"
+msgstr "استعادة الترتيب المحفوظ"
+
+msgid "The order changed on this page only. Press Save & Apply to store it on the router."
+msgstr "تغيّر الترتيب في هذه الصفحة فقط. اضغط حفظ وتطبيق لحفظه في الراوتر."
+
+msgid "Saved order restored."
+msgstr "تمت استعادة الترتيب المحفوظ."
+
+msgid "Automatic ping is still running (%d left). Sorting will run when it finishes."
+msgstr "الفحص التلقائي (ping) ما زال يعمل (متبقٍ %d). سيتم الترتيب عند انتهائه."
+
+msgid "Automatic ping did not finish within 2 minutes. Sorting was cancelled. Reload the page and try again."
+msgstr "لم ينتهِ الفحص التلقائي (ping) خلال دقيقتين. تم إلغاء الترتيب. أعد تحميل الصفحة وحاول مجدداً."
+
+msgid "Filter:"
+msgstr "تصفية:"
+
+msgid "(empty)"
+msgstr "(فارغ)"
+
+msgid "Word in remarks"
+msgstr "كلمة في الملاحظات"
+
+msgid "search..."
+msgstr "بحث..."
+
+msgid "Show only rows that contain this text"
+msgstr "إظهار الصفوف التي تحتوي هذا النص فقط"
+
+msgid "Shown %s of %t"
+msgstr "معروض %s من %t"
+
+msgid "Reset"
+msgstr "إعادة ضبط"
+
+msgid "Show all rows"
+msgstr "إظهار كل الصفوف"
+
+msgid "The filter only hides rows on this page and changes nothing on the router. Select all skips hidden rows."
+msgstr "التصفية تخفي الصفوف في هذه الصفحة فقط ولا تغيّر شيئاً في الراوتر. «تحديد الكل» يتخطى الصفوف المخفية."
+
+msgid "Subscription conversion: discard SS node %s, unsupported cipher: %s"
+msgstr "تحويل الاشتراك: استبعاد عقدة SS %s، تشفير غير مدعوم: %s"
+
+msgid "Subscription conversion: discard SS node %s, unsupported plugin: %s"
+msgstr "تحويل الاشتراك: استبعاد عقدة SS %s، إضافة غير مدعومة: %s"
+
+msgid "Subscription conversion: discard Hysteria node %s, unsupported transport: %s"
+msgstr "تحويل الاشتراك: استبعاد عقدة Hysteria %s، نقل غير مدعوم: %s"
+
+msgid "Subscription conversion: discard TUIC node %s, TUIC v4 is not supported."
+msgstr "تحويل الاشتراك: استبعاد عقدة TUIC %s، الإصدار TUIC v4 غير مدعوم."
+
+msgid "Subscription conversion: discard TUIC node %s, authentication information is incomplete."
+msgstr "تحويل الاشتراك: استبعاد عقدة TUIC %s، معلومات المصادقة غير مكتملة."
+
+msgid "Subscription conversion: discard AnyTLS node %s, Sing-Box does not support AnyTLS + %s"
+msgstr "تحويل الاشتراك: استبعاد عقدة AnyTLS %s، Sing-Box لا يدعم AnyTLS + %s"
+
+msgid "Subscription conversion: discard Snell node %s, Sing-Box does not support Snell + %s"
+msgstr "تحويل الاشتراك: استبعاد عقدة Snell %s، Sing-Box لا يدعم Snell + %s"
+
+msgid "Subscription conversion: discard Snell node %s, Sing-Box does not support Snell versions below 4."
+msgstr "تحويل الاشتراك: استبعاد عقدة Snell %s، Sing-Box لا يدعم إصدارات Snell أقل من 4."
+
+msgid "Subscription conversion: discard WireGuard node %s, the current core does not support AmneziaWG."
+msgstr "تحويل الاشتراك: استبعاد عقدة WireGuard %s، النواة الحالية لا تدعم AmneziaWG."
+
+msgid "Subscription conversion: discard MASQUE node %s, the current core does not support h3-l4proxy transport."
+msgstr "تحويل الاشتراك: استبعاد عقدة MASQUE %s، النواة الحالية لا تدعم نقل h3-l4proxy."
+
+msgid "Subscription conversion: skip a malformed node."
+msgstr "تحويل الاشتراك: تخطي عقدة بصيغة غير سليمة."
+
+msgid "Subscription conversion: discard node %s, node information is incomplete."
+msgstr "تحويل الاشتراك: استبعاد العقدة %s، معلومات العقدة غير مكتملة."
+
+msgid "Subscription conversion: discard node %s, invalid bandwidth format."
+msgstr "تحويل الاشتراك: استبعاد العقدة %s، صيغة عرض النطاق غير صالحة."
+
+msgid "Subscription conversion: discard unsupported node %s, node type: %s"
+msgstr "تحويل الاشتراك: استبعاد العقدة غير المدعومة %s، نوع العقدة: %s"
+
+msgid "Subscription conversion: extracted node domain DNS: %s"
+msgstr "تحويل الاشتراك: تم استخراج DNS نطاق العقدة: %s"
+
+msgid "Subscription conversion: YAML parsing failed: %s"
+msgstr "تحويل الاشتراك: فشل تحليل YAML: %s"
+
+msgid "Subscription conversion: Clash subscription detected, converting..."
+msgstr "تحويل الاشتراك: تم اكتشاف اشتراك Clash، جارٍ التحويل..."
+
+msgid "Subscription conversion: discard node %s, conversion failed."
+msgstr "تحويل الاشتراك: استبعاد العقدة %s، فشل التحويل."
+
+msgid "Note: Auto tries to extract node DNS from Clash subscriptions. Disable skips extraction."
+msgstr "ملاحظة: الوضع التلقائي يحاول استخراج DNS العقدة من اشتراكات Clash. التعطيل يتخطى الاستخراج."
+
+msgid "Never expires"
+msgstr "لا ينتهي أبداً"

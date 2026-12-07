@@ -17,14 +17,14 @@ const FONTS = {
 };
 
 const PRESETS = [
-	{ name: 'ليلة بنفسجية', a: '#7c3aed', b: '#06b6d4' },
-	{ name: 'المحيط',       a: '#2563eb', b: '#22d3ee' },
-	{ name: 'زمرد',         a: '#059669', b: '#84cc16' },
-	{ name: 'غروب',         a: '#f97316', b: '#e11d48' },
-	{ name: 'وردي',         a: '#db2777', b: '#a855f7' },
-	{ name: 'ذهبي',         a: '#ca8a04', b: '#f97316' },
-	{ name: 'أحمر ناري',    a: '#dc2626', b: '#f59e0b' },
-	{ name: 'رمادي أنيق',   a: '#475569', b: '#94a3b8' }
+	{ name: _('Violet Night'), a: '#7c3aed', b: '#06b6d4' },
+	{ name: _('Ocean'),       a: '#2563eb', b: '#22d3ee' },
+	{ name: _('Emerald'),         a: '#059669', b: '#84cc16' },
+	{ name: _('Sunset'),         a: '#f97316', b: '#e11d48' },
+	{ name: _('Rose'),         a: '#db2777', b: '#a855f7' },
+	{ name: _('Gold'),         a: '#ca8a04', b: '#f97316' },
+	{ name: _('Fire Red'),    a: '#dc2626', b: '#f59e0b' },
+	{ name: _('Slate'),   a: '#475569', b: '#94a3b8' }
 ];
 
 const DEFAULTS = {
@@ -38,7 +38,7 @@ const DEFAULTS = {
 const ColorValue = form.Value.extend({
 	datatype: 'string',
 	validate(sid, v) {
-		return /^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$/.test(v || '') ? true : 'لون غير صالح، مثال: #7c3aed';
+		return /^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$/.test(v || '') ? true : _('Invalid colour, example: #7c3aed');
 	},
 	renderWidget(sid, idx, cfg) {
 		const node = form.Value.prototype.renderWidget.apply(this, arguments);
@@ -119,25 +119,25 @@ return view.extend({
 		this.opts = {};
 		const add = (s, tab, cls, name, title, descr) => (this.opts[name] = s.taboption(tab, cls, name, title, descr));
 
-		const m = new form.Map('ahmedtheme', 'استوديو الثيم',
-			'صمّم واجهتك كما تريد: الألوان، الوضع الليلي، الزجاج، الخلفية، الخطوط، مكان القائمة، الاسم والشعار وكود CSS خاص. كل تعديل يظهر مباشرةً قبل الحفظ.');
+		const m = new form.Map('ahmedtheme', _('Theme Studio'),
+			_('Design your interface: colours, dark mode, glass, background, fonts, menu position, brand name and custom CSS. Every change is previewed instantly before saving.'));
 
 		const s = m.section(form.NamedSection, 'main', 'theme');
-		s.tab('colors', 'الألوان والوضع');
-		s.tab('surface', 'الخلفية والزجاج');
-		s.tab('layout', 'الشكل والتخطيط');
-		s.tab('brand', 'الاسم والشعار');
-		s.tab('advanced', 'متقدم');
+		s.tab('colors', _('Colours & mode'));
+		s.tab('surface', _('Background & glass'));
+		s.tab('layout', _('Shape & layout'));
+		s.tab('brand', _('Name & brand'));
+		s.tab('advanced', _('Advanced'));
 
 		/* colours */
-		let o = add(s, 'colors', form.ListValue, 'mode', 'وضع العرض');
-		o.value('auto', 'تلقائي (حسب الجهاز)');
-		o.value('dark', 'داكن');
-		o.value('light', 'فاتح');
+		let o = add(s, 'colors', form.ListValue, 'mode', _('Display mode'));
+		o.value('auto', _('Automatic (follow device)'));
+		o.value('dark', _('Dark'));
+		o.value('light', _('Light'));
 
-		o = s.taboption('colors', form.DummyValue, '_presets', 'ألوان جاهزة');
+		o = s.taboption('colors', form.DummyValue, '_presets', _('Colour presets'));
 		o.render = () => E('div', { 'class': 'cbi-value' }, [
-			E('label', { 'class': 'cbi-value-title' }, 'ألوان جاهزة'),
+			E('label', { 'class': 'cbi-value-title' }, _('Colour presets')),
 			E('div', { 'class': 'cbi-value-field ah-presets' }, PRESETS.map(p => E('button', {
 				'type': 'button', 'class': 'ah-preset', 'title': p.name,
 				'style': 'background:linear-gradient(135deg,' + p.a + ',' + p.b + ')',
@@ -145,68 +145,68 @@ return view.extend({
 			}, E('span', {}, p.name))))
 		]);
 
-		o = add(s, 'colors', ColorValue, 'accent', 'اللون الأساسي');
+		o = add(s, 'colors', ColorValue, 'accent', _('Primary colour'));
 		o.default = DEFAULTS.accent;
-		o = add(s, 'colors', ColorValue, 'accent2', 'اللون الثانوي (التدرج)');
+		o = add(s, 'colors', ColorValue, 'accent2', _('Secondary colour (gradient)'));
 		o.default = DEFAULTS.accent2;
 
 		/* surface */
-		o = add(s, 'surface', form.ListValue, 'background', 'نمط الخلفية');
-		o.value('aurora', 'شفق متحرك');
-		o.value('mesh', 'شبكة نقاط');
-		o.value('gradient', 'تدرج هادئ');
-		o.value('solid', 'لون ثابت');
-		o.value('image', 'صورة');
-		o = add(s, 'surface', form.Value, 'bg_image', 'رابط صورة الخلفية', 'مثال: /luci-static/ahmed/bg.jpg أو رابط https');
+		o = add(s, 'surface', form.ListValue, 'background', _('Background style'));
+		o.value('aurora', _('Animated aurora'));
+		o.value('mesh', _('Dot grid'));
+		o.value('gradient', _('Soft gradient'));
+		o.value('solid', _('Solid colour'));
+		o.value('image', _('Image'));
+		o = add(s, 'surface', form.Value, 'bg_image', _('Background image URL'), _('Example: /luci-static/ahmed/bg.jpg or an https link'));
 		o.depends('background', 'image');
-		o = add(s, 'surface', form.Flag, 'glass', 'تأثير الزجاج (Glass)');
+		o = add(s, 'surface', form.Flag, 'glass', _('Glass effect'));
 		o.default = '1'; o.rmempty = false;
-		o = add(s, 'surface', form.ListValue, 'blur', 'قوة التمويه');
+		o = add(s, 'surface', form.ListValue, 'blur', _('Blur strength'));
 		[0, 4, 8, 12, 16, 20, 24, 32, 40].forEach(n => o.value(String(n), n + 'px'));
 		o.depends('glass', '1');
-		o = add(s, 'surface', form.Flag, 'animations', 'الحركات والتأثيرات', 'أطفئها لأقصى سرعة على الأجهزة الضعيفة.');
+		o = add(s, 'surface', form.Flag, 'animations', _('Animations & effects'), _('Turn off for maximum speed on slow devices.'));
 		o.default = '1'; o.rmempty = false;
 
 		/* layout */
-		o = add(s, 'layout', form.ListValue, 'radius', 'استدارة الزوايا');
+		o = add(s, 'layout', form.ListValue, 'radius', _('Corner radius'));
 		[0, 4, 8, 12, 16, 20, 24, 32].forEach(n => o.value(String(n), n + 'px'));
-		o = add(s, 'layout', form.ListValue, 'font_size', 'حجم الخط');
+		o = add(s, 'layout', form.ListValue, 'font_size', _('Font size'));
 		[12, 13, 14, 15, 16, 17, 18].forEach(n => o.value(String(n), n + 'px'));
-		o = add(s, 'layout', form.ListValue, 'font', 'نوع الخط');
-		o.value('system', 'النظام (افتراضي)');
-		o.value('rounded', 'دائري');
-		o.value('serif', 'كلاسيكي (نسخ)');
-		o.value('mono', 'برمجي');
-		o = add(s, 'layout', form.ListValue, 'density', 'كثافة العرض');
-		o.value('comfortable', 'مريح');
-		o.value('compact', 'مضغوط');
-		o = add(s, 'layout', form.ListValue, 'sidebar', 'مكان القائمة');
-		o.value('left', 'يسار');
-		o.value('right', 'يمين');
-		o = add(s, 'layout', form.ListValue, 'sidebar_width', 'عرض القائمة');
+		o = add(s, 'layout', form.ListValue, 'font', _('Font family'));
+		o.value('system', _('System (default)'));
+		o.value('rounded', _('Rounded'));
+		o.value('serif', _('Classic (serif)'));
+		o.value('mono', _('Monospace'));
+		o = add(s, 'layout', form.ListValue, 'density', _('Density'));
+		o.value('comfortable', _('Comfortable'));
+		o.value('compact', _('Compact'));
+		o = add(s, 'layout', form.ListValue, 'sidebar', _('Menu position'));
+		o.value('left', _('Left'));
+		o.value('right', _('Right'));
+		o = add(s, 'layout', form.ListValue, 'sidebar_width', _('Menu width'));
 		[200, 230, 260, 290, 320, 360].forEach(n => o.value(String(n), n + 'px'));
-		o = add(s, 'layout', form.ListValue, 'direction', 'اتجاه الصفحة');
-		o.value('auto', 'تلقائي حسب اللغة');
-		o.value('rtl', 'من اليمين لليسار (عربي)');
-		o.value('ltr', 'من اليسار لليمين');
+		o = add(s, 'layout', form.ListValue, 'direction', _('Page direction'));
+		o.value('auto', _('Automatic (by language)'));
+		o.value('rtl', _('Right to left (Arabic)'));
+		o.value('ltr', _('Left to right'));
 
 		/* brand */
-		o = add(s, 'brand', form.Value, 'brand', 'اسم العلامة');
+		o = add(s, 'brand', form.Value, 'brand', _('Brand name'));
 		o.default = DEFAULTS.brand;
-		o = add(s, 'brand', form.Value, 'subtitle', 'العنوان الفرعي');
+		o = add(s, 'brand', form.Value, 'subtitle', _('Subtitle'));
 		o.default = DEFAULTS.subtitle;
-		o = add(s, 'brand', form.Flag, 'show_stats', 'إحصائيات حيّة في الشريط العلوي', 'المعالج، الذاكرة، مدة التشغيل، وإشارة 5G.');
+		o = add(s, 'brand', form.Flag, 'show_stats', _('Live stats in the top bar'), _('CPU, memory, uptime and 5G signal.'));
 		o.default = '1'; o.rmempty = false;
-		o = add(s, 'brand', form.ListValue, 'stats_interval', 'تحديث الإحصائيات كل');
-		[2, 3, 5, 10, 30, 60].forEach(n => o.value(String(n), n + ' ثانية'));
+		o = add(s, 'brand', form.ListValue, 'stats_interval', _('Refresh stats every'));
+		[2, 3, 5, 10, 30, 60].forEach(n => o.value(String(n), _('%d seconds').format(n)));
 		o.depends('show_stats', '1');
 
 		/* advanced */
-		o = add(s, 'advanced', form.TextValue, 'custom_css', 'CSS مخصص', 'يُضاف في نهاية الثيم. مثال: .ah-sidebar { border-width: 2px }');
+		o = add(s, 'advanced', form.TextValue, 'custom_css', _('Custom CSS'), _('Appended at the end of the theme. Example: .ah-sidebar { border-width: 2px }'));
 		o.rows = 10;
 		o.monospace = true;
-		o = s.taboption('advanced', form.Button, '_reset', 'استعادة الافتراضي');
-		o.inputtitle = 'إعادة ضبط الثيم';
+		o = s.taboption('advanced', form.Button, '_reset', _('Restore defaults'));
+		o.inputtitle = _('Reset theme');
 		o.inputstyle = 'reset';
 		o.onclick = ui.createHandlerFn(this, () => {
 			Object.keys(DEFAULTS).forEach(k => uci.set('ahmedtheme', 'main', k, DEFAULTS[k]));
@@ -237,8 +237,8 @@ return view.extend({
 				`),
 				E('div', { 'class': 'ah-studio-hero', 'id': 'ah-pv' }, [
 					E('div', {}, [
-						E('b', {}, '🎨 معاينة حيّة'),
-						E('p', {}, [ 'غيّر أي إعداد وشاهد النتيجة فوراً. اضغط ', E('kbd', {}, 'Ctrl K'), ' في أي صفحة للبحث السريع.' ])
+						E('b', {}, _('🎨 Live preview')),
+						E('p', {}, [ _('Change any setting and see the result instantly. Press'), ' ', E('kbd', {}, 'Ctrl K'), ' ', _('on any page for quick search.') ])
 					])
 				]),
 				node

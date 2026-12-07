@@ -1,14 +1,18 @@
 {
 	"admin/system/aw1000-led": {
-		"title": "أضواء AW1000",
+		"title": "AW1000 LEDs",
 		"order": 45,
 		"action": {
 			"type": "view",
 			"path": "aw1000/leds"
 		},
 		"depends": {
-			"acl": [ "luci-app-aw1000-led" ],
-			"uci": { "aw1000led": true }
+			"acl": [
+				"luci-app-aw1000-led"
+			],
+			"uci": {
+				"aw1000led": true
+			}
 		}
 	}
 }

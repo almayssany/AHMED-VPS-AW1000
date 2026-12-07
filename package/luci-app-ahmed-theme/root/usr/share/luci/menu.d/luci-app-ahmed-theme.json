@@ -1,14 +1,18 @@
 {
 	"admin/system/ahmed-theme": {
-		"title": "استوديو الثيم",
+		"title": "Theme Studio",
 		"order": 3,
 		"action": {
 			"type": "view",
 			"path": "ahmed/theme"
 		},
 		"depends": {
-			"acl": [ "luci-app-ahmed-theme" ],
-			"uci": { "ahmedtheme": true }
+			"acl": [
+				"luci-app-ahmed-theme"
+			],
+			"uci": {
+				"ahmedtheme": true
+			}
 		}
 	}
 }

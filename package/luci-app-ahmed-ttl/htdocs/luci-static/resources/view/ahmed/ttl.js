@@ -10,12 +10,12 @@
 /* AHMED-VPS — TTL / Hop-Limit لكل واجهة شبكة على حدة */
 
 const PRESETS = [
-	['64',  '64 — أندرويد / آيفون / لينكس'],
-	['65',  '65 — إخفاء مشاركة الإنترنت (هاتف 64 + 1)'],
+	['64',  _('64 — Android / iPhone / Linux')],
+	['65',  _('65 — hide tethering (phone 64 + 1)')],
 	['117', '117'],
-	['128', '128 — ويندوز'],
+	['128', _('128 — Windows')],
 	['129', '129'],
-	['255', '255 — الحد الأقصى']
+	['255', _('255 — maximum')]
 ];
 
 function getStatus() {
@@ -29,7 +29,7 @@ function renderStatus(data) {
 	return E('div', { 'class': 'ahmed-ttl-status' }, [
 		E('div', { 'class': 'ahmed-ttl-badge ' + (active ? 'on' : 'off') }, [
 			E('span', { 'class': 'dot' }),
-			active ? 'محرك TTL يعمل' : 'محرك TTL متوقف'
+			active ? _('TTL engine running') : _('TTL engine stopped')
 		]),
 		rules.length
 			? E('div', { 'class': 'ahmed-ttl-chips' }, rules.map(r => {
@@ -40,7 +40,7 @@ function renderStatus(data) {
 					E('span', {}, (m[1] == 'o' ? '⬆ ' : '⬇ ') + (m[3] == 'ip6' ? 'HL ' : 'TTL ') + m[4])
 				]);
 			}))
-			: E('em', {}, 'لا توجد قواعد فعّالة حالياً')
+			: E('em', {}, _('No active rules'))
 	]);
 }
 
@@ -50,42 +50,42 @@ return view.extend({
 	},
 
 	render([, status]) {
-		const m = new form.Map('ahmed_ttl', 'تعديل TTL لكل واجهة',
-			'حدّد قيمة TTL لـ IPv4 و Hop-Limit لـ IPv6 لكل واجهة شبكة بشكل مستقل. الاستخدام الشائع: TTL = 65 على مودم 5G أو على الهاتف حتى لا يكشف المشغّل مشاركة الإنترنت.');
+		const m = new form.Map('ahmed_ttl', _('TTL per interface'),
+			_('Set the IPv4 TTL and IPv6 Hop-Limit separately for every network interface. Typical use: TTL = 65 on the 5G modem or phone link so the operator cannot detect tethering.'));
 
 		let s = m.section(form.NamedSection, 'global', 'global');
-		let o = s.option(form.Flag, 'enabled', 'تفعيل محرك TTL');
+		let o = s.option(form.Flag, 'enabled', _('Enable TTL engine'));
 		o.rmempty = false;
 
-		s = m.section(form.GridSection, 'rule', 'القواعد');
+		s = m.section(form.GridSection, 'rule', _('Rules'));
 		s.anonymous = true;
 		s.addremove = true;
 		s.sortable = true;
 		s.nodescriptions = true;
-		s.addbtntitle = 'إضافة قاعدة';
+		s.addbtntitle = _('Add rule');
 
-		o = s.option(form.Flag, 'enabled', 'تشغيل');
+		o = s.option(form.Flag, 'enabled', _('On'));
 		o.default = '1';
 		o.editable = true;
 		o.rmempty = false;
 
-		o = s.option(form.Value, 'name', 'الاسم');
-		o.placeholder = 'مثال: مودم 5G';
+		o = s.option(form.Value, 'name', _('Name'));
+		o.placeholder = _('Example: 5G modem');
 
-		o = s.option(widgets.NetworkSelect, 'interface', 'الواجهة',
-			'واجهة منطقية (wan, tether, modem…) — يتم اكتشاف الجهاز الفعلي تلقائياً كل مرة تتصل فيها.');
+		o = s.option(widgets.NetworkSelect, 'interface', _('Interface'),
+			_('Logical interface (wan, tether, modem…) — its real device is detected automatically every time it connects.'));
 		o.nocreate = true;
 		o.optional = true;
 
-		o = s.option(widgets.DeviceSelect, 'device', 'الجهاز',
-			'أو اختر جهاز شبكة مباشرة (wwan0, usb0, eth1 …).');
+		o = s.option(widgets.DeviceSelect, 'device', _('Device'),
+			_('Or pick a network device directly (wwan0, usb0, eth1 …).'));
 		o.noaliases = true;
 		o.optional = true;
 
-		o = s.option(form.ListValue, 'direction', 'الاتجاه');
-		o.value('out', '⬆ الصادر');
-		o.value('in', '⬇ الوارد');
-		o.value('both', '⬍ الاثنين');
+		o = s.option(form.ListValue, 'direction', _('Direction'));
+		o.value('out', _('⬆ Outgoing'));
+		o.value('in', _('⬇ Incoming'));
+		o.value('both', _('⬍ Both'));
 		o.default = 'out';
 
 		o = s.option(form.Value, 'ttl', 'TTL');
@@ -94,7 +94,7 @@ return view.extend({
 		o.default = '65';
 		o.rmempty = false;
 
-		o = s.option(form.Flag, 'hoplimit', 'IPv6 Hop-Limit', 'تطبيق نفس القيمة على IPv6');
+		o = s.option(form.Flag, 'hoplimit', 'IPv6 Hop-Limit', _('Apply the same value to IPv6'));
 		o.default = '1';
 		o.rmempty = false;
 

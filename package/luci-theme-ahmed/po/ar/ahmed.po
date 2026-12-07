@@ -1,0 +1,41 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+msgid "Dark / Light"
+msgstr "داكن / فاتح"
+
+msgid "Dismiss"
+msgstr "إخفاء"
+
+msgid "Invalid username and/or password! Please try again."
+msgstr "اسم المستخدم أو كلمة المرور غير صحيحة! حاول مرة أخرى."
+
+msgid "Log in"
+msgstr "تسجيل الدخول"
+
+msgid "Log out"
+msgstr "تسجيل الخروج"
+
+msgid "Menu"
+msgstr "القائمة"
+
+msgid "Password"
+msgstr "كلمة المرور"
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "Username"
+msgstr "اسم المستخدم"
+
+msgid "%dd"
+msgstr "%dي"
+
+msgid "%dh"
+msgstr "%dس"
+
+msgid "%dm"
+msgstr "%dد"

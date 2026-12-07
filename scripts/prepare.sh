@@ -42,6 +42,20 @@ for p in xray-core v2ray-geodata sing-box chinadns-ng dns2socks hysteria ipt2soc
          shadow-tls; do
 	rm -rf "feeds/packages/net/$p"
 done
+# ---------- 3b. Arabic translations for the external LuCI apps ----------
+# (must be in place before the feed index is rebuilt so that luci.mk
+#  generates the luci-i18n-*-ar packages, selected by LUCI_LANG_ar)
+add_po() {	# <po file> <package dir>
+	[ -d "$2" ] || { log "  !!  $2 not found, skipping Arabic for it"; return 0; }
+	mkdir -p "$2/po/ar" && cp "$ROOT/i18n/ar/$1" "$2/po/ar/"
+	touch "$2/Makefile"	# force a metadata rescan
+	log "  ar  $1 -> $2"
+}
+log "adding Arabic translations"
+add_po passwall2.po   feeds/passwall2/luci-app-passwall2
+QM=$(find feeds/qmodem -maxdepth 3 -type d -name luci-app-qmodem-next | head -n1)
+add_po qmodem-next.po "${QM:-feeds/qmodem/luci/luci-app-qmodem-next}"
+
 # re-index feeds without fetching so removed packages vanish from the index
 ./scripts/feeds update -i
 
@@ -55,6 +69,9 @@ cp -r /tmp/ahmed-3ginfo/luci-app-3ginfo-lite   package/modem-extra/
 cp -r /tmp/ahmed-mband/luci-app-modemband      package/modem-extra/
 cp -r /tmp/ahmed-mband-be/modemband            package/modem-extra/
 rm -rf /tmp/ahmed-3ginfo /tmp/ahmed-mband /tmp/ahmed-mband-be
+
+add_po 3ginfo-lite.po package/modem-extra/luci-app-3ginfo-lite
+add_po modemband.po   package/modem-extra/luci-app-modemband
 
 # luci.mk path fix for packages living outside feeds/luci
 for mk in package/modem-extra/luci-app-*/Makefile; do
@@ -86,7 +103,11 @@ for sym in TARGET_qualcommax_ipq807x_DEVICE_arcadyan_aw1000 PACKAGE_opkg \
            PACKAGE_luci-app-passwall2 PACKAGE_luci-app-v2raya PACKAGE_luci-app-qmodem-next \
            PACKAGE_luci-app-3ginfo-lite PACKAGE_luci-app-modemband PACKAGE_luci-theme-ahmed \
            PACKAGE_luci-app-aw1000-led PACKAGE_luci-app-ahmed-ttl PACKAGE_ahmed-tether \
-           PACKAGE_kmod-usb-net-ipheth PACKAGE_kmod-usb-net-rndis; do
+           PACKAGE_kmod-usb-net-ipheth PACKAGE_kmod-usb-net-rndis \
+           PACKAGE_luci-i18n-passwall2-ar PACKAGE_luci-i18n-qmodem-next-ar \
+           PACKAGE_luci-i18n-3ginfo-lite-ar PACKAGE_luci-i18n-modemband-ar \
+           PACKAGE_luci-i18n-ahmed-theme-ar PACKAGE_luci-i18n-aw1000-led-ar \
+           PACKAGE_luci-i18n-ahmed-ttl-ar; do
 	if grep -q "^CONFIG_${sym}=y" .config; then
 		log "  ok  $sym"
 	else

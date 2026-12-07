@@ -1,0 +1,77 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+msgid "128 — Windows"
+msgstr "128 — ويندوز"
+
+msgid "255 — maximum"
+msgstr "255 — الحد الأقصى"
+
+msgid "64 — Android / iPhone / Linux"
+msgstr "64 — أندرويد / آيفون / لينكس"
+
+msgid "65 — hide tethering (phone 64 + 1)"
+msgstr "65 — إخفاء مشاركة الإنترنت (هاتف 64 + 1)"
+
+msgid "Add rule"
+msgstr "إضافة قاعدة"
+
+msgid "Apply the same value to IPv6"
+msgstr "تطبيق نفس القيمة على IPv6"
+
+msgid "Device"
+msgstr "الجهاز"
+
+msgid "Direction"
+msgstr "الاتجاه"
+
+msgid "Enable TTL engine"
+msgstr "تفعيل محرك TTL"
+
+msgid "Example: 5G modem"
+msgstr "مثال: مودم 5G"
+
+msgid "Interface"
+msgstr "الواجهة"
+
+msgid "Logical interface (wan, tether, modem…) — its real device is detected automatically every time it connects."
+msgstr "واجهة منطقية (wan, tether, modem…) — يتم اكتشاف الجهاز الفعلي تلقائياً كل مرة تتصل فيها."
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "No active rules"
+msgstr "لا توجد قواعد فعّالة حالياً"
+
+msgid "On"
+msgstr "تشغيل"
+
+msgid "Or pick a network device directly (wwan0, usb0, eth1 …)."
+msgstr "أو اختر جهاز شبكة مباشرة (wwan0, usb0, eth1 …)."
+
+msgid "Rules"
+msgstr "القواعد"
+
+msgid "Set the IPv4 TTL and IPv6 Hop-Limit separately for every network interface. Typical use: TTL = 65 on the 5G modem or phone link so the operator cannot detect tethering."
+msgstr "حدّد قيمة TTL لـ IPv4 و Hop-Limit لـ IPv6 لكل واجهة شبكة بشكل مستقل. الاستخدام الشائع: TTL = 65 على مودم 5G أو على الهاتف حتى لا يكشف المشغّل مشاركة الإنترنت."
+
+msgid "TTL engine running"
+msgstr "محرك TTL يعمل"
+
+msgid "TTL engine stopped"
+msgstr "محرك TTL متوقف"
+
+msgid "TTL per interface"
+msgstr "TTL لكل واجهة"
+
+msgid "⬆ Outgoing"
+msgstr "⬆ الصادر"
+
+msgid "⬇ Incoming"
+msgstr "⬇ الوارد"
+
+msgid "⬍ Both"
+msgstr "⬍ الاثنين"
