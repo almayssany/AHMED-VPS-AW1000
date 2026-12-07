@@ -17,6 +17,14 @@
 			"uci": [ "wireless" ]
 		},
 		"write": {
+			"ubus": {
+				"file": [ "write", "remove" ]
+			},
+			"file": {
+				"/www/luci-static/ahmedpro/hero-custom.jpg": [ "write" ],
+				"/www/luci-static/ahmedpro/hero.json": [ "write" ]
+			},
+			"cgi-io": [ "upload" ],
 			"uci": [ "wireless" ]
 		}
 	}

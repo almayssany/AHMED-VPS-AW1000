@@ -23,10 +23,16 @@ const STEP = 2;            /* seconds between samples */
 const KEEP = 15 * 60;      /* seconds of history kept in the browser */
 const HKEY = 'ap-traffic';
 
+/* changeable banner picture: uploaded next to the theme media, settings in hero.json */
+const HERO_DIR  = '/www' + L.env.media;
+const HERO_IMG  = HERO_DIR + '/hero-custom.jpg';
+const HERO_CONF = HERO_DIR + '/hero.json';
+
 const S = (body, cls) =>
 	'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"' + (cls ? ' class="' + cls + '"' : '') + '>' + body + '</svg>';
 
 const IC = {
+	image:  '<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="9.5" r="1.8"/><path d="m21 16-5-5-9 9"/>',
 	users:  '<circle cx="9" cy="7.5" r="3.6" fill="currentColor" stroke="none"/><path fill="currentColor" stroke="none" d="M2 19.5c0-3.6 3.1-6 7-6s7 2.4 7 6v.5H2z"/><circle cx="17.2" cy="8.4" r="2.8" fill="currentColor" stroke="none" opacity=".75"/><path fill="currentColor" stroke="none" opacity=".75" d="M17.3 13.2c2.9.1 4.7 2.2 4.7 5V20h-4.4v-.5c0-2.5-1-4.6-2.7-5.9.7-.3 1.5-.4 2.4-.4z"/>',
 	down:   '<path d="M12 3v15M5.5 11.5 12 18l6.5-6.5" stroke-width="2.8"/><path d="M5 21h14" stroke-width="2.8"/>',
 	up:     '<path d="M12 21V6M5.5 12.5 12 6l6.5 6.5" stroke-width="2.8"/>',
@@ -173,9 +179,11 @@ return view.extend({
 		]);
 
 		const node = E('div', { 'class': 'ap-dash' }, [
-			E('div', { 'class': 'ap-hero', 'style': '--ap-hero:url(' + L.env.media + '/hero.webp)' }, [
+			E('div', { 'class': 'ap-hero', 'id': 'ap-hero', 'style': '--ap-hero:url(' + L.env.media + '/hero.webp)' }, [
 				html('div', { 'style': 'display:contents' }, MTN),
 				E('div', { 'class': 'ap-hero-art' }),
+				html('button', { 'type': 'button', 'class': 'ap-hero-edit', 'title': _('Change banner image'), 'aria-label': _('Change banner image'),
+					'click': ui.createHandlerFn(this, 'editHero') }, S(IC.image)),
 				E('div', { 'class': 'ap-hero-text' }, [
 					E('h1', {}, _('Welcome to OpenWrt')),
 					E('p', {}, _('Smarter control .. stronger network'))
@@ -269,6 +277,7 @@ return view.extend({
 		const redraw = () => this.drawChart();
 		window.addEventListener('resize', redraw);
 
+		this.loadHero();
 		return node;
 	},
 
@@ -465,6 +474,77 @@ return view.extend({
 	},
 
 	/* ------------------------------------------------ wireless radios */
+	loadHero() {
+		return fetch(L.env.media + '/hero.json?t=' + Date.now(), { cache: 'no-store', credentials: 'same-origin' })
+			.then(r => r.ok ? r.json() : null).catch(() => null)
+			.then(cfg => { this.hero = cfg && cfg.v ? cfg : null; this.applyHero(); });
+	},
+
+	applyHero() {
+		const el = document.getElementById('ap-hero');
+		if (!el) return;
+		const c = this.hero;
+		el.style.setProperty('--ap-hero', 'url(' + (c ? L.env.media + '/hero-custom.jpg?v=' + c.v : L.env.media + '/hero.webp') + ')');
+		el.classList.toggle('ap-hero-custom', !!c);
+		el.classList.toggle('ap-hero-full', !!(c && c.full));
+	},
+
+	saveHero(cfg) {
+		return fs.write(HERO_CONF, JSON.stringify(cfg) + '\n').then(() => { this.hero = cfg; this.applyHero(); });
+	},
+
+	uploadHero(full) {
+		let uploaded = false;
+		return ui.uploadFile(HERO_IMG).then(res => new Promise((ok, fail) => {
+			uploaded = true;
+			/* make sure the browser can actually show it before keeping it */
+			const img = new Image();
+			img.onload = () => ok(res);
+			img.onerror = () => fail(new Error(_('The selected file is not a supported image (JPG, PNG, WebP, GIF).')));
+			img.src = L.env.media + '/hero-custom.jpg?probe=' + Date.now();
+		})).then(() => this.saveHero({ v: Date.now(), full: !!full }))
+		.catch(err => {
+			if (uploaded) {
+				/* a file that is not an image: drop it so the banner keeps working */
+				L.resolveDefault(fs.remove(HERO_IMG)).then(() => L.resolveDefault(fs.remove(HERO_CONF)));
+				this.hero = null;
+				ui.addNotification(null, E('p', err.message), 'error');
+			}
+			this.applyHero();
+		});
+	},
+
+	resetHero() {
+		return Promise.all([ L.resolveDefault(fs.remove(HERO_IMG)), L.resolveDefault(fs.remove(HERO_CONF)) ])
+			.then(() => { this.hero = null; this.applyHero(); ui.hideModal(); });
+	},
+
+	editHero() {
+		const c = this.hero;
+		const prev = E('div', { 'class': 'ap-hero-prev', 'style': 'background-image:url(' +
+			(c ? L.env.media + '/hero-custom.jpg?v=' + c.v : L.env.media + '/hero.webp') + ')' });
+		const layout = E('select', { 'class': 'cbi-input-select' }, [
+			E('option', { 'value': '0' }, _('Side picture (fades into the banner)')),
+			E('option', { 'value': '1' }, _('Fill the whole banner'))
+		]);
+		layout.value = c && c.full ? '1' : '0';
+		layout.addEventListener('change', () => { if (this.hero) this.saveHero({ v: this.hero.v, full: layout.value == '1' }); });
+
+		ui.showModal(_('Banner image'), [
+			prev,
+			E('p', {}, _('Upload any picture (JPG, PNG, WebP). It is stored on the router and replaces the default banner picture.')),
+			E('div', { 'class': 'cbi-value' }, [
+				E('label', { 'class': 'cbi-value-title' }, _('Layout')),
+				E('div', { 'class': 'cbi-value-field' }, layout)
+			]),
+			E('div', { 'class': 'right' }, [
+				E('button', { 'class': 'btn', 'click': ui.hideModal }, _('Dismiss', 'ahmedpro')), ' ',
+				c ? E('button', { 'class': 'btn cbi-button-reset', 'click': ui.createHandlerFn(this, 'resetHero') }, _('Restore default')) : '', ' ',
+				E('button', { 'class': 'btn cbi-button-action important', 'click': ui.createHandlerFn(this, () => this.uploadHero(layout.value == '1')) }, _('Upload image'))
+			])
+		]);
+	},
+
 	renderWifi(reload) {
 		const box = this.$('ap-wifi');
 		const load = reload ? L.resolveDefault(uci.load('wireless'), null) : Promise.resolve();

@@ -217,3 +217,31 @@ msgstr "جهاز غير معروف"
 
 msgid "No connected clients"
 msgstr "لا يوجد عملاء متصلون"
+
+#. changeable banner image
+msgid "Change banner image"
+msgstr "تغيير صورة البانر"
+
+msgid "Banner image"
+msgstr "صورة البانر"
+
+msgid "Upload any picture (JPG, PNG, WebP). It is stored on the router and replaces the default banner picture."
+msgstr "ارفع أي صورة (JPG أو PNG أو WebP). تُحفظ على الراوتر وتحل محل صورة البانر الافتراضية."
+
+msgid "Layout"
+msgstr "طريقة العرض"
+
+msgid "Side picture (fades into the banner)"
+msgstr "صورة جانبية (تندمج مع البانر)"
+
+msgid "Fill the whole banner"
+msgstr "تملأ البانر بالكامل"
+
+msgid "Restore default"
+msgstr "استعادة الافتراضية"
+
+msgid "Upload image"
+msgstr "رفع صورة"
+
+msgid "The selected file is not a supported image (JPG, PNG, WebP, GIF)."
+msgstr "الملف المختار ليس صورة مدعومة (JPG أو PNG أو WebP أو GIF)."
