@@ -32,7 +32,8 @@ EOF
 # ---------- 2. newer Go toolchain (xray / sing-box / v2rayA need it) ----------
 log "replacing golang with a newer toolchain"
 rm -rf feeds/packages/lang/golang
-git clone --depth 1 -b 26.x https://github.com/sbwml/packages_lang_golang feeds/packages/lang/golang
+# Go 1.27 (Xray-core 26.11+ requires it)
+git clone --depth 1 -b 27.x https://github.com/sbwml/packages_lang_golang feeds/packages/lang/golang
 
 # ---------- 3. drop official copies that PassWall ships newer ----------
 log "removing duplicated proxy packages from the official feed"
@@ -42,6 +43,16 @@ for p in xray-core v2ray-geodata sing-box chinadns-ng dns2socks hysteria ipt2soc
          shadow-tls; do
 	rm -rf "feeds/packages/net/$p"
 done
+# ---------- 3a. local patches for feed packages ----------
+# xray-core: allow VLESS / Trojan without TLS to public servers
+for d in "$ROOT"/patches/*/; do
+	pkg=$(basename "$d")
+	dst=$(find feeds -mindepth 2 -maxdepth 3 -type d -name "$pkg" ! -path '*/.git/*' | head -n1)
+	[ -n "$dst" ] || { log "  !!  no package '$pkg' for patches"; exit 1; }
+	mkdir -p "$dst/patches" && cp "$d"/*.patch "$dst/patches/"
+	log "  patch  $pkg -> $dst"
+done
+
 # ---------- 3b. Arabic translations for the external LuCI apps ----------
 # (must be in place before the feed index is rebuilt so that luci.mk
 #  generates the luci-i18n-*-ar packages, selected by LUCI_LANG_ar)

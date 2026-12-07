@@ -21,6 +21,7 @@
 | قفل ترددات LTE / 5G | `luci-app-modemband` + `modemband` | المودم ← Modem band |
 | PassWall 2 (Xray + sing-box) | `luci-app-passwall2` | الخدمات ← PassWall 2 |
 | v2rayA | `luci-app-v2raya` | الخدمات ← v2rayA |
+| **Xray-core معدّل: VLESS / Trojan بدون TLS** | `xray-core` + `patches/xray-core` | يستخدمه PassWall2 و v2rayA |
 | **استوديو أضواء AW1000** *(تصميم خاص)* | `luci-app-aw1000-led` | النظام ← أضواء AW1000 |
 | **تعديل TTL لكل واجهة** *(تصميم خاص)* | `luci-app-ahmed-ttl` | الشبكة ← TTL لكل واجهة |
 | **إنترنت من الهاتف عبر USB** (أندرويد + آيفون) | `ahmed-tether` | تلقائي — الواجهة `tether` |
@@ -49,6 +50,14 @@
 | PassWall2 (876 نص)، QModem (668)، 3ginfo-lite (74)، modemband (75) | ترجمة خاصة بهذا الفيرموير — `i18n/ar/*.po`، تُضاف تلقائياً وقت البناء |
 
 > إذا أضاف مطوّرو PassWall2 أو QModem نصوصاً جديدة لاحقاً فستظهر بالإنجليزية إلى أن تُضاف ترجمتها إلى ملف `i18n/ar/` المناسب.
+
+## Xray-core: تشغيل VLESS بدون تشفير
+إصدارات Xray الحديثة (منذ 26.x) **ترفض تشغيل** أي عقدة VLESS أو Trojan بدون TLS إذا كان عنوان الخادم عاماً، وتظهر الرسالة:
+`vless without TLS or other encryption is prohibited unless the server address is a private IP or domain`.
+
+هذا الفيرموير يحتوي على Xray **26.11.9** مع تعديل (`patches/xray-core/900-allow-vless-without-tls.patch`) يلغي هذا المنع، فتعمل عقد **VLESS بدون تشفير** (`encryption: none` و `security: none`) عبر TCP و WebSocket و XHTTP، وكذلك Trojan بدون TLS — في PassWall2 و v2rayA. باقي مزايا Xray (REALITY، Vision، XHTTP…) كما هي.
+
+> بدون TLS تنتقل البيانات مكشوفة بين الراوتر والخادم — مناسب لحالات مثل الـ bug-host/البايلود، وليس لحماية الخصوصية.
 
 ## 1) استوديو أضواء AW1000
 لوحة أمامية حيّة تعرض حالة كل ضوء بلونه الحقيقي (تتحدّث كل ثانيتين) + تحكم كامل:
@@ -135,7 +144,8 @@
 ```
 .github/workflows/build.yml   بناء تلقائي على GitHub Actions
 build.sh                       بناء محلي
-scripts/prepare.sh             تجهيز الشجرة: الـ feeds، Go 1.26، الحزم، الإعدادات
+scripts/prepare.sh             تجهيز الشجرة: الـ feeds، Go 1.27، الحزم، الإعدادات
+patches/xray-core/             تعديل Xray للسماح بـ VLESS / Trojan بدون TLS
 config/aw1000.config           إعدادات البناء (الجهاز، الحزم، تحسينات السرعة)
 files/                         إعدادات أول تشغيل (الاسم، الواي فاي، sysctl…)
 i18n/ar/                       الترجمة العربية لـ PassWall2 و QModem و 3ginfo-lite و modemband
