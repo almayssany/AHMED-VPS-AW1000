@@ -1,0 +1,98 @@
+#!/bin/sh
+# AHMED-VPS per-interface TTL engine (nftables table: inet ahmed_ttl)
+#   ahmed-ttl apply | flush | status | json
+. /lib/functions.sh
+. /usr/share/libubox/jshn.sh
+
+TABLE="inet ahmed_ttl"
+RULES=/var/run/ahmed_ttl.nft
+
+resolve_devs() {	# <logical-interface>  -> l3 + l2 device names
+	local st l3 dev
+	st=$(ubus -S call "network.interface.$1" status 2>/dev/null) || return
+	l3=$(echo "$st" | jsonfilter -e '@.l3_device' 2>/dev/null)
+	[ -n "$l3" ] || l3=$(echo "$st" | jsonfilter -e '@.device' 2>/dev/null)
+	echo "$l3"
+}
+
+emit_rule() {
+	local s="$1" enabled iface device dir ttl hop name devs d
+	config_get_bool enabled "$s" enabled 1
+	[ "$enabled" = 1 ] || return 0
+	config_get name "$s" name "$s"
+	config_get iface "$s" interface
+	config_get device "$s" device
+	config_get dir "$s" direction out
+	config_get ttl "$s" ttl 64
+	config_get_bool hop "$s" hoplimit 1
+	case "$ttl" in ''|*[!0-9]*) return 0 ;; esac
+	[ "$ttl" -ge 1 ] && [ "$ttl" -le 255 ] || return 0
+
+	devs="$device"
+	[ -n "$iface" ] && devs="$devs $(resolve_devs "$iface")"
+	for d in $(echo $devs | tr ' ' '\n' | sort -u); do
+		[ -n "$d" ] || continue
+		echo "		# $name"
+		if [ "$dir" = out ] || [ "$dir" = both ]; then
+			echo "		oifname \"$d\" ip ttl set $ttl" >> "$RULES.post"
+			[ "$hop" = 1 ] && echo "		oifname \"$d\" ip6 hoplimit set $ttl" >> "$RULES.post"
+		fi
+		if [ "$dir" = in ] || [ "$dir" = both ]; then
+			echo "		iifname \"$d\" ip ttl set $ttl" >> "$RULES.pre"
+			[ "$hop" = 1 ] && echo "		iifname \"$d\" ip6 hoplimit set $ttl" >> "$RULES.pre"
+		fi
+	done
+}
+
+do_flush() { nft delete table $TABLE 2>/dev/null; return 0; }
+
+do_apply() {
+	local enabled
+	config_load ahmed_ttl
+	config_get_bool enabled global enabled 1
+	do_flush
+	[ "$enabled" = 1 ] || { logger -t ahmed-ttl "disabled"; return 0; }
+	: > "$RULES.post"; : > "$RULES.pre"
+	config_foreach emit_rule rule >/dev/null
+	{
+		echo "table $TABLE {"
+		echo "	chain post {"
+		echo "		type filter hook postrouting priority mangle + 5; policy accept;"
+		cat "$RULES.post"
+		echo "	}"
+		echo "	chain pre {"
+		echo "		type filter hook prerouting priority mangle - 5; policy accept;"
+		cat "$RULES.pre"
+		echo "	}"
+		echo "}"
+	} > "$RULES"
+	rm -f "$RULES.post" "$RULES.pre"
+	if nft -f "$RULES"; then
+		logger -t ahmed-ttl "applied $(grep -c 'set' "$RULES") rule(s)"
+	else
+		logger -t ahmed-ttl "failed to load $RULES"; return 1
+	fi
+}
+
+do_json() {
+	local lines line
+	lines=$(nft list table $TABLE 2>/dev/null | sed -n 's/^[[:space:]]*\([io]ifname "[^"]*" ip6\{0,1\} [a-z]* set [0-9]*\).*/\1/p')
+	json_init
+	json_add_boolean active "$(nft list table $TABLE >/dev/null 2>&1 && echo 1 || echo 0)"
+	json_add_array rules
+	while read -r line; do
+		[ -n "$line" ] && json_add_string "" "$line"
+	done <<EOF_RULES
+$lines
+EOF_RULES
+	json_close_array
+	json_dump
+}
+
+case "$1" in
+	apply)  do_apply ;;
+	flush)  do_flush ;;
+	status) nft list table $TABLE 2>/dev/null || echo "(no active TTL rules)" ;;
+	json)   do_json ;;
+	*) echo "usage: $0 apply|flush|status|json"; exit 1 ;;
+esac

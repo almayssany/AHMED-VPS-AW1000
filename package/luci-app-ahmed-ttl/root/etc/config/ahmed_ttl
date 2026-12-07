@@ -1,0 +1,18 @@
+config global 'global'
+	option enabled '1'
+
+config rule
+	option name 'Modem 5G'
+	option enabled '0'
+	option device 'wwan0'
+	option direction 'out'
+	option ttl '65'
+	option hoplimit '1'
+
+config rule
+	option name 'Phone tethering'
+	option enabled '0'
+	option interface 'tether'
+	option direction 'out'
+	option ttl '65'
+	option hoplimit '1'

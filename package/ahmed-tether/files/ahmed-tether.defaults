@@ -1,0 +1,25 @@
+#!/bin/sh
+# create the "tether" WAN interfaces once
+uci -q get network.tether >/dev/null || {
+	uci set network.tether=interface
+	uci set network.tether.proto='dhcp'
+	uci set network.tether.device='usb0'
+	uci set network.tether.metric="$(uci -q get ahmed_tether.main.metric || echo 10)"
+	uci set network.tether.peerdns='1'
+	uci set network.tether6=interface
+	uci set network.tether6.proto='dhcpv6'
+	uci set network.tether6.device='@tether'
+	uci set network.tether6.reqaddress='try'
+	uci set network.tether6.reqprefix='auto'
+	uci commit network
+}
+
+# put both into the WAN firewall zone
+zone=$(uci show firewall | sed -n "s/^firewall\.\(@zone\[[0-9]*\]\)\.name='wan'$/\1/p" | head -1)
+if [ -n "$zone" ]; then
+	nets=" $(uci -q get firewall.$zone.network) "
+	case "$nets" in *" tether "*) ;; *) uci add_list firewall.$zone.network='tether' ;; esac
+	case "$nets" in *" tether6 "*) ;; *) uci add_list firewall.$zone.network='tether6' ;; esac
+	uci commit firewall
+fi
+exit 0

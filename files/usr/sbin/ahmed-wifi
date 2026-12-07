@@ -1,0 +1,42 @@
+#!/bin/sh
+# AHMED-VPS: configure every radio with SSID "AHMED-VPS", open network, enabled.
+# Exit 0 when done, 1 when no radio exists yet.
+NAME="AHMED-VPS"
+
+[ -s /etc/config/wireless ] || wifi config >/dev/null 2>&1
+uci -q get wireless.@wifi-device[0] >/dev/null || exit 1
+
+i=0
+for dev in $(uci show wireless | sed -n "s/^wireless\.\([^.=]*\)=wifi-device$/\1/p"); do
+	band=$(uci -q get "wireless.$dev.band")
+	uci set "wireless.$dev.disabled=0"
+	uci set "wireless.$dev.country=US"
+	case "$band" in
+		2g) uci set "wireless.$dev.htmode=HE20" ;;
+		5g) uci set "wireless.$dev.htmode=HE80" ;;
+	esac
+
+	# find the interface bound to this radio, or create one
+	iface=""
+	for s in $(uci show wireless | sed -n "s/^wireless\.\([^.=]*\)=wifi-iface$/\1/p"); do
+		[ "$(uci -q get "wireless.$s.device")" = "$dev" ] && { iface="$s"; break; }
+	done
+	if [ -z "$iface" ]; then
+		iface="default_$dev"
+		uci set "wireless.$iface=wifi-iface"
+		uci set "wireless.$iface.device=$dev"
+		uci set "wireless.$iface.network=lan"
+		uci set "wireless.$iface.mode=ap"
+	fi
+	uci set "wireless.$iface.ssid=$NAME"
+	uci set "wireless.$iface.encryption=none"
+	uci -q delete "wireless.$iface.key"
+	uci set "wireless.$iface.disabled=0"
+	i=$((i + 1))
+done
+
+uci commit wireless
+rm -f /etc/ahmed-wifi.pending
+wifi reload >/dev/null 2>&1 &
+logger -t ahmed-vps "Wi-Fi configured: SSID $NAME (open) on $i radio(s)"
+exit 0

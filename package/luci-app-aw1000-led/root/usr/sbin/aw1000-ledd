@@ -1,0 +1,333 @@
+#!/bin/sh
+# ------------------------------------------------------------------
+#  AHMED-VPS — Arcadyan AW1000 LED engine
+#    aw1000-ledd run      main loop (started by procd)
+#    aw1000-ledd status   JSON snapshot for LuCI
+#    aw1000-ledd test <led-sysfs-name>   blink one LED 3 times
+# ------------------------------------------------------------------
+. /lib/functions.sh
+. /usr/share/libubox/jshn.sh
+
+SYS=${AW1000_LED_SYSFS:-/sys/class/leds}
+RUN=${AW1000_LED_RUN:-/var/run/aw1000led}
+mkdir -p "$RUN"
+
+# ---------- low level ----------
+key_of() { echo "$1" | tr -c 'a-zA-Z0-9\n' '_'; }
+
+# led_apply <sysfs> <state>
+#   state: on | off | blink:<on>:<off> | heartbeat | activity | netdev:<dev>:<modes> | default
+led_apply() {
+	local n="$1" st="$2" k cur p="$SYS/$1"
+	[ -d "$p" ] || return 0
+	k=$(key_of "$n")
+	eval "cur=\${LAST_$k}"
+	[ "$cur" = "$st" ] && return 0
+	eval "LAST_$k=\"\$st\""
+	case "$st" in
+		on)  echo none > "$p/trigger"; cat "$p/max_brightness" > "$p/brightness" ;;
+		off) echo none > "$p/trigger"; echo 0 > "$p/brightness" ;;
+		blink:*)
+			echo timer > "$p/trigger"
+			echo "$(echo "$st" | cut -d: -f2)" > "$p/delay_on"
+			echo "$(echo "$st" | cut -d: -f3)" > "$p/delay_off" ;;
+		heartbeat) echo heartbeat > "$p/trigger" ;;
+		activity)  echo activity > "$p/trigger" 2>/dev/null || echo heartbeat > "$p/trigger" ;;
+		netdev:*)
+			local dev modes m
+			dev=$(echo "$st" | cut -d: -f2); modes=$(echo "$st" | cut -d: -f3)
+			echo netdev > "$p/trigger"
+			echo "$dev" > "$p/device_name"
+			for m in link tx rx; do
+				[ -f "$p/$m" ] || continue
+				case ",$modes," in *",$m,"*) echo 1 > "$p/$m" ;; *) echo 0 > "$p/$m" ;; esac
+			done ;;
+		default) RESTORE_SYSTEM=1 ;;
+	esac
+}
+
+# rgb_apply <prefix> <color> [blink-on blink-off]
+rgb_apply() {
+	local pre="$1" col="$2" on="$3" off="$4" r=0 g=0 b=0 c
+	case "$col" in
+		red) r=1 ;; green) g=1 ;; blue) b=1 ;;
+		yellow) r=1; g=1 ;; cyan) g=1; b=1 ;; magenta|purple) r=1; b=1 ;;
+		white) r=1; g=1; b=1 ;;
+	esac
+	for c in red green blue; do
+		eval "v=\$$(echo $c | cut -c1)"
+		if [ "$v" = 1 ]; then
+			if [ -n "$on" ]; then led_apply "$c:$pre" "blink:$on:$off"; else led_apply "$c:$pre" on; fi
+		else
+			led_apply "$c:$pre" off
+		fi
+	done
+}
+
+all_off() {
+	local l
+	for l in "$SYS"/*; do
+		[ -n "$KEEP_POWER" ] && [ "${l##*/}" = "green:power" ] && { led_apply green:power on; continue; }
+		led_apply "${l##*/}" off
+	done
+}
+
+# ---------- modem ----------
+detect_port() {
+	local p
+	p=$(uci -q get aw1000led.global.at_port)
+	[ -n "$p" ] && [ "$p" != auto ] && { echo "$p"; return; }
+	if ubus list at-daemon >/dev/null 2>&1; then
+		p=$(ubus -t 3 call at-daemon list 2>/dev/null | jsonfilter -e '@.ports[0].port' 2>/dev/null | head -1)
+		[ -n "$p" ] && { echo "$p"; return; }
+	fi
+	for p in /dev/ttyUSB2 /dev/ttyUSB3 /dev/ttyUSB1; do [ -c "$p" ] && { echo "$p"; return; }; done
+}
+
+at() {	# at <command>
+	local port="$AT_PORT" res
+	[ -n "$port" ] || return 1
+	if ubus list at-daemon >/dev/null 2>&1; then
+		json_init; json_add_string at_port "$port"; json_add_string at_cmd "$1"
+		res=$(ubus -t 6 call at-daemon sendat "$(json_dump)" 2>/dev/null | jsonfilter -e '@.response' 2>/dev/null)
+		[ -n "$res" ] && { echo "$res"; return 0; }
+	fi
+	command -v sms-tool >/dev/null && timeout 6 sms-tool -d "$port" at "$1" 2>/dev/null
+}
+
+poll_modem() {
+	local eng csq act rsrp
+	AT_PORT=$(detect_port)
+	RAT=none; CSQ=99; RSRP=""; SIG=0
+	[ -n "$AT_PORT" ] || { save_modem; return; }
+
+	csq=$(at 'AT+CSQ' | sed -n 's/.*+CSQ: *\([0-9]*\).*/\1/p' | head -1)
+	[ -n "$csq" ] && CSQ=$csq
+
+	eng=$(at 'AT+QENG="servingcell"')
+	case "$eng" in
+		*NR5G-SA*|*NR5G-NSA*) RAT=5g ;;
+		*'"LTE"'*|*CAT-M*)     RAT=4g ;;
+		*WCDMA*|*HSPA*|*TDSCDMA*) RAT=3g ;;
+		*GSM*)                 RAT=2g ;;
+		*)
+			act=$(at 'AT+COPS?' | sed -n 's/.*+COPS: *[0-9]*,[0-9]*,"[^"]*",\([0-9]*\).*/\1/p' | head -1)
+			case "$act" in
+				11|12|13) RAT=5g ;; 7|9|10) RAT=4g ;; 2|4|5|6) RAT=3g ;; 0|1|3) RAT=2g ;;
+			esac ;;
+	esac
+
+	# RSRP (dBm) from the Quectel serving-cell report: SA / LTE / NSA layouts
+	rsrp=$(echo "$eng" | tr -d '\r' | awk -F, '
+		/servingcell/ && /NR5G-SA/ { r=$13 }
+		/servingcell/ && /"LTE"/   { r=$14 }
+		/^\+QENG: "LTE"/          { if (r == "") r=$12 }
+		/^\+QENG: "NR5G-NSA"/     { r=$5 }
+		END { gsub(/[^0-9-]/, "", r); print r }')
+	case "$rsrp" in -[0-9]*) [ "$rsrp" -ge -156 ] && [ "$rsrp" -le -31 ] && RSRP=$rsrp ;; esac
+
+	# signal quality 0..100 %: RSRP -140 dBm = 0 %, -80 dBm = 100 %; else from CSQ
+	if [ -n "$RSRP" ]; then
+		SIG=$(( (RSRP + 140) * 100 / 60 ))
+	elif [ "$CSQ" != 99 ]; then
+		SIG=$(( CSQ * 100 / 31 ))
+	fi
+	[ "$SIG" -lt 0 ] && SIG=0; [ "$SIG" -gt 100 ] && SIG=100
+	save_modem
+}
+
+save_modem() {
+	printf '{"port":"%s","rat":"%s","csq":%s,"rsrp":"%s","signal":%s}\n' \
+		"$AT_PORT" "$RAT" "${CSQ:-99}" "$RSRP" "${SIG:-0}" > "$RUN/modem.json"
+}
+
+poll_internet() {
+	local h1 h2
+	if ! ip route show default 2>/dev/null | grep -q . && ! ip -6 route show default 2>/dev/null | grep -q .; then
+		NET=none
+	else
+		h1=$(uci -q get aw1000led.global.ping_host || echo 1.1.1.1)
+		h2=$(uci -q get aw1000led.global.ping_host2 || echo 8.8.8.8)
+		if ping -c1 -W2 "$h1" >/dev/null 2>&1 || ping -c1 -W2 "$h2" >/dev/null 2>&1; then NET=ok; else NET=fail; fi
+	fi
+	echo "$NET" > "$RUN/internet"
+}
+
+is_up() { ubus call "network.interface.$1" status 2>/dev/null | grep -q '"up": true'; }
+
+ap_iface() {
+	local i
+	for i in /sys/class/net/phy*-ap* /sys/class/net/wlan*; do
+		[ -e "$i" ] && { echo "${i##*/}"; return; }
+	done
+}
+
+cpu_color() {
+	local l n
+	l=$(cut -d' ' -f1 /proc/loadavg | awk '{printf "%d", $1*100}')
+	n=$(grep -c ^processor /proc/cpuinfo); [ "$n" -gt 0 ] || n=1
+	l=$((l / n))
+	if [ "$l" -lt 30 ]; then echo green; elif [ "$l" -lt 70 ]; then echo yellow; else echo red; fi
+}
+
+RAINBOW="red yellow green cyan blue magenta"
+rainbow_color() {
+	local i=$(( TICK % 6 + 1 ))
+	echo "$RAINBOW" | cut -d' ' -f$i
+}
+
+# ---------- per-LED handlers ----------
+handle_led() {
+	local s="$1" sysfs mode on off dev modes ap
+	config_get sysfs "$s" sysfs
+	config_get mode "$s" mode default
+	config_get on "$s" delay_on 500
+	config_get off "$s" delay_off 500
+	[ -d "$SYS/$sysfs" ] || return 0
+	case "$mode" in
+		off|on|heartbeat|activity|default) led_apply "$sysfs" "$mode" ;;
+		timer)     led_apply "$sysfs" "blink:$on:$off" ;;
+		netdev)
+			config_get dev "$s" netdev_dev wan
+			config_get modes "$s" netdev_mode "link,tx,rx"
+			led_apply "$sysfs" "netdev:$dev:$(echo $modes | tr ' ' ',')" ;;
+		internet)
+			case "$NET" in ok) led_apply "$sysfs" on ;; fail) led_apply "$sysfs" blink:250:750 ;; *) led_apply "$sysfs" off ;; esac ;;
+		wifi)
+			ap=$(ap_iface)
+			if [ -n "$ap" ]; then led_apply "$sysfs" "netdev:$ap:link,tx,rx"; else led_apply "$sysfs" off; fi ;;
+		tether)
+			if is_up tether; then led_apply "$sysfs" on
+			elif [ -f /var/run/ahmed-tether.kind ]; then led_apply "$sysfs" blink:200:200
+			else led_apply "$sysfs" off; fi ;;
+		modem)
+			case "$RAT" in none) [ -n "$AT_PORT" ] && led_apply "$sysfs" blink:500:500 || led_apply "$sysfs" off ;; *) led_apply "$sysfs" on ;; esac ;;
+	esac
+}
+
+handle_rgb() {
+	local s="$1" pre mode col on off good fair c
+	config_get pre "$s" prefix
+	config_get mode "$s" mode off
+	config_get col "$s" color green
+	config_get on "$s" delay_on 500
+	config_get off "$s" delay_off 500
+	case "$mode" in
+		off)    rgb_apply "$pre" off ;;
+		static) rgb_apply "$pre" "$col" ;;
+		blink)  rgb_apply "$pre" "$col" "$on" "$off" ;;
+		signal)
+			config_get good "$s" sig_good 60
+			config_get fair "$s" sig_fair 35
+			if [ "$RAT" = none ] || [ "${SIG:-0}" -le 0 ]; then
+				config_get c "$s" color_none red; rgb_apply "$pre" "$c" 400 600
+			elif [ "$SIG" -ge "$good" ]; then config_get c "$s" color_good green; rgb_apply "$pre" "$c"
+			elif [ "$SIG" -ge "$fair" ]; then config_get c "$s" color_fair yellow; rgb_apply "$pre" "$c"
+			else config_get c "$s" color_poor red; rgb_apply "$pre" "$c"; fi ;;
+		network)
+			case "$RAT" in
+				5g) config_get c "$s" color_5g blue;   rgb_apply "$pre" "$c" ;;
+				4g) config_get c "$s" color_4g green;  rgb_apply "$pre" "$c" ;;
+				3g|2g) config_get c "$s" color_3g yellow; rgb_apply "$pre" "$c" ;;
+				*)  config_get c "$s" color_none red;  rgb_apply "$pre" "$c" 400 600 ;;
+			esac ;;
+		internet)
+			case "$NET" in ok) rgb_apply "$pre" green ;; fail) rgb_apply "$pre" red 250 750 ;; *) rgb_apply "$pre" red ;; esac ;;
+		cpu)     rgb_apply "$pre" "$(cpu_color)" ;;
+		rainbow) rgb_apply "$pre" "$(rainbow_color)" ;;
+	esac
+}
+
+# which smart sources are needed?
+scan_modes() {
+	NEED_MODEM=0; NEED_NET=0; FAST=0
+	_m() { local m; config_get m "$1" mode
+		case "$m" in signal|network|modem) NEED_MODEM=1 ;; internet) NEED_NET=1 ;; rainbow) FAST=1 ;; esac; }
+	config_foreach _m led
+	config_foreach _m rgb
+}
+
+night_active() {
+	local en s e h
+	config_get_bool en global night 0
+	[ "$en" = 1 ] || return 1
+	config_get s global night_start 23; config_get e global night_end 7
+	h=$(date +%H); h=${h#0}; h=${h:-0}
+	if [ "$s" -le "$e" ]; then [ "$h" -ge "$s" ] && [ "$h" -lt "$e" ]
+	else [ "$h" -ge "$s" ] || [ "$h" -lt "$e" ]; fi
+}
+
+# ---------- main loop ----------
+run() {
+	local enabled stealth interval keep tick_s
+	TICK=0; NET=none; RAT=none; CSQ=99; SIG=0
+	local next_modem=0 next_net=0 next_flush=120
+	config_load aw1000led
+	config_get_bool enabled global enabled 1
+	[ "$enabled" = 1 ] || { /etc/init.d/led restart >/dev/null 2>&1; exit 0; }
+	config_get interval global interval 10
+	scan_modes
+	RESTORE_SYSTEM=0
+
+	while :; do
+		config_get_bool stealth global stealth 0
+		if [ "$stealth" = 1 ] || night_active; then
+			KEEP_POWER=""
+			config_get_bool keep global night_keep_power 1
+			[ "$stealth" = 0 ] && [ "$keep" = 1 ] && KEEP_POWER=1
+			all_off
+			echo 1 > "$RUN/dark"
+		else
+			rm -f "$RUN/dark"
+			[ "$NEED_MODEM" = 1 ] && [ "$TICK" -ge "$next_modem" ] && { poll_modem; next_modem=$((TICK + interval)); }
+			[ "$NEED_NET" = 1 ] && [ "$TICK" -ge "$next_net" ] && { poll_internet; next_net=$((TICK + 30)); }
+			config_foreach handle_led led
+			config_foreach handle_rgb rgb
+			if [ "$RESTORE_SYSTEM" = 1 ]; then RESTORE_SYSTEM=2; /etc/init.d/led start >/dev/null 2>&1; fi
+		fi
+		# forget cached state now and then so external changes get corrected
+		if [ "$TICK" -ge "$next_flush" ]; then
+			for v in $(set | sed -n 's/^\(LAST_[A-Za-z0-9_]*\)=.*/\1/p'); do unset "$v"; done
+			RESTORE_SYSTEM=0; next_flush=$((TICK + 120))
+		fi
+		if [ "$FAST" = 1 ]; then tick_s=1; else tick_s=2; fi
+		sleep $tick_s
+		TICK=$((TICK + tick_s))
+	done
+}
+
+# ---------- JSON status for LuCI ----------
+status() {
+	local l n tr br max first=1
+	printf '{"leds":['
+	for l in "$SYS"/*; do
+		n=${l##*/}
+		tr=$(sed -n 's/.*\[\([^]]*\)\].*/\1/p' "$l/trigger" 2>/dev/null)
+		br=$(cat "$l/brightness" 2>/dev/null); max=$(cat "$l/max_brightness" 2>/dev/null)
+		[ "$first" = 1 ] || printf ','; first=0
+		printf '{"name":"%s","trigger":"%s","brightness":%s,"max":%s}' "$n" "$tr" "${br:-0}" "${max:-1}"
+	done
+	printf '],"modem":%s,"internet":"%s","dark":%s,"running":%s}\n' \
+		"$(cat "$RUN/modem.json" 2>/dev/null || echo '{"port":"","rat":"none","csq":99,"rsrp":"","signal":0}')" \
+		"$(cat "$RUN/internet" 2>/dev/null || echo unknown)" \
+		"$([ -f "$RUN/dark" ] && echo true || echo false)" \
+		"$(pgrep -f 'aw1000-ledd run' >/dev/null && echo true || echo false)"
+}
+
+test_led() {
+	local p="$SYS/$1" i
+	[ -d "$p" ] || { echo "no such LED"; exit 1; }
+	for i in 1 2 3; do
+		echo none > "$p/trigger"; cat "$p/max_brightness" > "$p/brightness"; sleep 1
+		echo 0 > "$p/brightness"; sleep 1
+	done
+	# the daemon re-applies the configured state within 2 minutes; force it now
+	pgrep -f 'aw1000-ledd run' >/dev/null && /etc/init.d/aw1000led restart
+}
+
+case "$1" in
+	run)    run ;;
+	status) status ;;
+	test)   test_led "$2" ;;
+	*) echo "usage: $0 run|status|test <led>"; exit 1 ;;
+esac

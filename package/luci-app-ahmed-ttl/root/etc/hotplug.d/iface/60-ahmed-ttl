@@ -1,0 +1,5 @@
+# re-resolve devices of logical interfaces whenever one comes up
+[ "$ACTION" = ifup ] || exit 0
+[ -x /usr/sbin/ahmed-ttl ] || exit 0
+uci -q show ahmed_ttl | grep -q "\.interface='$INTERFACE'" || exit 0
+/usr/sbin/ahmed-ttl apply

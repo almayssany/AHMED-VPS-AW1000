@@ -1,0 +1,9 @@
+#!/bin/sh /etc/rc.common
+# AHMED-VPS per-interface TTL
+START=99
+USE_PROCD=1
+
+start_service()  { /usr/sbin/ahmed-ttl apply; }
+stop_service()   { /usr/sbin/ahmed-ttl flush; }
+reload_service() { /usr/sbin/ahmed-ttl apply; }
+service_triggers() { procd_add_reload_trigger "ahmed_ttl"; }

@@ -1,0 +1,9 @@
+{
+	"luci-theme-ahmed": {
+		"description": "AHMED-VPS theme header widgets (system stats, modem signal)",
+		"read": {
+			"file": { "/var/run/aw1000led/modem.json": [ "read" ] },
+			"ubus": { "system": [ "info", "board" ] }
+		}
+	}
+}

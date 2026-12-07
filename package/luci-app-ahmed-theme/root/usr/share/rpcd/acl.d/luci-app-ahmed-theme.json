@@ -1,0 +1,7 @@
+{
+	"luci-app-ahmed-theme": {
+		"description": "Grant access to AHMED-VPS Theme Studio",
+		"read":  { "uci": [ "ahmedtheme", "luci" ] },
+		"write": { "uci": [ "ahmedtheme", "luci" ] }
+	}
+}

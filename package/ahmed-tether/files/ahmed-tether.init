@@ -1,0 +1,17 @@
+#!/bin/sh /etc/rc.common
+# keep iPhone "Trust this computer" pairing across reboots (usbmuxd = START 94)
+START=93
+
+boot() {
+	mkdir -p /etc/lockdown /var/lib
+	[ -L /var/lib/lockdown ] || { rm -rf /var/lib/lockdown; ln -s /etc/lockdown /var/lib/lockdown; }
+	start
+}
+
+start() {
+	# phones already plugged in at boot
+	for n in /sys/class/net/*; do
+		[ -e "$n/device" ] && ACTION=add INTERFACE="${n##*/}" /usr/sbin/ahmed-tether hotplug
+	done
+	return 0
+}

@@ -1,0 +1,18 @@
+{
+	"luci-app-aw1000-led": {
+		"description": "Grant access to the AW1000 LED controller",
+		"read": {
+			"file": {
+				"/usr/sbin/aw1000-ledd status": [ "exec" ]
+			},
+			"ubus": { "file": [ "exec" ], "luci-rpc": [ "getNetworkDevices" ] },
+			"uci": [ "aw1000led" ]
+		},
+		"write": {
+			"file": {
+				"/usr/sbin/aw1000-ledd test *": [ "exec" ]
+			},
+			"uci": [ "aw1000led" ]
+		}
+	}
+}

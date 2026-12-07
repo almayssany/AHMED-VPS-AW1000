@@ -1,0 +1,64 @@
+config global 'global'
+	option enabled '1'
+	# turn every LED off (stealth)
+	option stealth '0'
+	# night mode: all LEDs off between start and end hour
+	option night '0'
+	option night_start '23'
+	option night_end '7'
+	# keep the power LED on during night mode
+	option night_keep_power '1'
+	# modem AT port ("auto" = ask QModem at-daemon, else /dev/ttyUSB2)
+	option at_port 'auto'
+	# seconds between modem polls
+	option interval '10'
+	# hosts used by the "internet" mode
+	option ping_host '1.1.1.1'
+	option ping_host2 '8.8.8.8'
+
+config led 'power'
+	option sysfs 'green:power'
+	option label 'Power'
+	option mode 'on'
+
+config rgb 'g5'
+	option prefix '5g'
+	option label '5G'
+	option mode 'network'
+	option color '5g'
+	option color_5g 'blue'
+	option color_4g 'green'
+	option color_3g 'yellow'
+	option color_none 'red'
+
+config rgb 'signal'
+	option prefix 'signal'
+	option label 'Signal'
+	option mode 'signal'
+	option color 'green'
+	option sig_good '60'
+	option sig_fair '35'
+	option color_good 'green'
+	option color_fair 'yellow'
+	option color_poor 'red'
+	option color_none 'red'
+
+config led 'internet'
+	option sysfs 'green:internet'
+	option label 'Internet'
+	option mode 'internet'
+
+config led 'wifi'
+	option sysfs 'green:wifi'
+	option label 'Wi-Fi'
+	option mode 'wifi'
+
+config led 'phone'
+	option sysfs 'green:phone'
+	option label 'Phone'
+	option mode 'tether'
+
+config led 'wanport'
+	option sysfs '90000.mdio-1:1c:green:wan'
+	option label 'WAN port'
+	option mode 'default'

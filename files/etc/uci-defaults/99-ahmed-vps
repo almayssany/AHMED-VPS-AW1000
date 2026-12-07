@@ -1,0 +1,40 @@
+#!/bin/sh
+# ------------------------------------------------------------------
+#  AHMED-VPS first-boot defaults for Arcadyan AW1000
+# ------------------------------------------------------------------
+NAME="AHMED-VPS"
+
+# ---------- system ----------
+uci set system.@system[0].hostname="$NAME"
+uci set system.@system[0].zonename='UTC'
+uci set system.@system[0].timezone='UTC'
+uci set system.@system[0].cronloglevel='9'
+uci set system.@system[0].log_size='64'
+uci commit system
+echo "$NAME" > /proc/sys/kernel/hostname
+
+# ---------- LuCI: language follows the browser, AHMED theme ----------
+uci set luci.main.lang='auto'
+uci set luci.main.mediaurlbase='/luci-static/ahmed'
+uci commit luci
+
+# ---------- network performance ----------
+uci set network.globals.packet_steering='1'
+uci commit network
+
+# spread IRQs over the 4 Cortex-A53 cores
+uci -q get irqbalance.irqbalance >/dev/null && {
+	uci set irqbalance.irqbalance.enabled='1'
+	uci commit irqbalance
+}
+
+# ---------- dnsmasq: bigger cache (PassWall2 needs dnsmasq-full) ----------
+uci set dhcp.@dnsmasq[0].cachesize='2000'
+uci commit dhcp
+
+# ---------- Wi-Fi: SSID AHMED-VPS, open (no password) ----------
+# the wireless config may not exist yet while ath11k firmware is loading,
+# so the work is done by /usr/sbin/ahmed-wifi (also run from rc.local).
+/usr/sbin/ahmed-wifi || touch /etc/ahmed-wifi.pending
+
+exit 0

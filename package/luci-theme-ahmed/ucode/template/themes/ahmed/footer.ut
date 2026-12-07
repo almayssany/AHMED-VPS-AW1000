@@ -1,0 +1,26 @@
+{#
+ AHMED-VPS theme for LuCI — footer
+ Licensed under the Apache License 2.0.
+-#}
+{% if (!blank_page): %}
+		</div>
+		<footer class="ah-footer">
+			<span>
+				<b>AHMED-VPS</b> ·
+				<a href="https://github.com/openwrt/luci" target="_blank" rel="noreferrer">{{ version.luciname }} ({{ version.luciversion }})</a> ·
+				{{ version.distname }} {{ version.distversion }} ({{ version.distrevision }})
+				{% if (lua_active): %} · {{ _('Lua compatibility mode active') }}{% endif %}
+			</span>
+		</footer>
+	</div>
+	<div id="ah-palette" class="ah-palette" hidden>
+		<div class="ah-palette-box" role="dialog" aria-modal="true">
+			<input id="ah-palette-input" type="search" autocomplete="off" spellcheck="false" placeholder="{{ _('Search') }}…">
+			<ul id="ah-palette-list"></ul>
+			<div class="ah-palette-hint"><kbd>↑</kbd><kbd>↓</kbd> · <kbd>Enter</kbd> · <kbd>Esc</kbd></div>
+		</div>
+	</div>
+	<script>L.require('menu-ahmed')</script>
+{% endif %}
+</body>
+</html>

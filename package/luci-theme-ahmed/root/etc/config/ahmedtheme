@@ -1,0 +1,26 @@
+config theme 'main'
+	# appearance
+	option mode 'auto'
+	option accent '#7c3aed'
+	option accent2 '#06b6d4'
+	option background 'aurora'
+	option bg_image ''
+	option glass '1'
+	option blur '16'
+	option radius '16'
+	option font_size '14'
+	option font 'system'
+	option density 'comfortable'
+	# layout
+	option sidebar 'left'
+	option sidebar_width '260'
+	option direction 'auto'
+	option animations '1'
+	# branding
+	option brand 'AHMED-VPS'
+	option subtitle 'AW1000 · 5G Router'
+	# header widgets
+	option show_stats '1'
+	option stats_interval '5'
+	# extra CSS appended last
+	option custom_css ''

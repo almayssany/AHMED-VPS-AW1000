@@ -1,0 +1,5 @@
+#!/bin/sh
+uci set luci.themes.AHMED=/luci-static/ahmed
+[ "$PKG_UPGRADE" = 1 ] || uci set luci.main.mediaurlbase=/luci-static/ahmed
+uci commit luci
+exit 0

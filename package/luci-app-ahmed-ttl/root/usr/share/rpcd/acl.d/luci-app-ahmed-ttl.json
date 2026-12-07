@@ -1,0 +1,17 @@
+{
+	"luci-app-ahmed-ttl": {
+		"description": "Grant access to AHMED-VPS TTL settings",
+		"read": {
+			"file": {
+				"/usr/sbin/ahmed-ttl json": [ "exec" ],
+				"/usr/sbin/ahmed-ttl status": [ "exec" ]
+			},
+			"ubus": { "file": [ "exec" ], "luci-rpc": [ "getNetworkDevices" ] },
+			"uci": [ "ahmed_ttl", "network" ]
+		},
+		"write": {
+			"file": { "/usr/sbin/ahmed-ttl apply": [ "exec" ] },
+			"uci": [ "ahmed_ttl" ]
+		}
+	}
+}

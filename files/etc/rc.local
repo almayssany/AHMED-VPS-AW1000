@@ -1,0 +1,9 @@
+# Put your custom commands here that should be executed once
+# the system init finished. By default this file does nothing.
+
+# AHMED-VPS: finish Wi-Fi setup if radios were not ready at first boot
+if [ -f /etc/ahmed-wifi.pending ]; then
+	( for n in $(seq 1 30); do /usr/sbin/ahmed-wifi && break; sleep 3; done ) &
+fi
+
+exit 0

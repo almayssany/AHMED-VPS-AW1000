@@ -1,0 +1,2 @@
+[ "$ACTION" = "add" ] || [ "$ACTION" = "remove" ] || exit 0
+/usr/sbin/ahmed-tether hotplug &
