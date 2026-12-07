@@ -13,9 +13,9 @@ uci set system.@system[0].log_size='64'
 uci commit system
 echo "$NAME" > /proc/sys/kernel/hostname
 
-# ---------- LuCI: language follows the browser, AHMED theme ----------
+# ---------- LuCI: language follows the browser, AHMED Pro theme (default) ----------
 uci set luci.main.lang='auto'
-uci set luci.main.mediaurlbase='/luci-static/ahmed'
+uci set luci.main.mediaurlbase='/luci-static/ahmedpro'
 uci commit luci
 
 # ---------- network performance ----------

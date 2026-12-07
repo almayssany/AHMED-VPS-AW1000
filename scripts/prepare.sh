@@ -131,7 +131,7 @@ for sym in TARGET_qualcommax_ipq807x_DEVICE_arcadyan_aw1000 PACKAGE_opkg \
            PACKAGE_luci-i18n-passwall2-ar PACKAGE_luci-i18n-qmodem-next-ar \
            PACKAGE_luci-i18n-3ginfo-lite-ar PACKAGE_luci-i18n-modemband-ar \
            PACKAGE_luci-i18n-ahmed-theme-ar PACKAGE_luci-i18n-aw1000-led-ar \
-           PACKAGE_luci-i18n-ahmed-ttl-ar; do
+           PACKAGE_luci-i18n-ahmed-ttl-ar PACKAGE_luci-theme-ahmedpro PACKAGE_luci-i18n-ahmedpro-ar; do
 	if grep -q "^CONFIG_${sym}=y" .config; then
 		log "  ok  $sym"
 	else

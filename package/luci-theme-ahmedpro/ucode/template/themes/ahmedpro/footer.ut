@@ -1,0 +1,16 @@
+{#
+ AHMED Pro theme for LuCI — footer
+ Licensed under the Apache License 2.0.
+-#}
+{% if (!blank_page): %}
+			<footer class="ap-footer">
+				<a href="https://github.com/openwrt/luci" target="_blank" rel="noreferrer">{{ version.luciname }} ({{ version.luciversion }})</a> ·
+				{{ version.distname }} {{ version.distversion }} ({{ version.distrevision }})
+				{% if (lua_active): %} · {{ _('Lua compatibility mode active') }}{% endif %}
+			</footer>
+		</main>
+	</div>
+	<script>L.require('menu-ahmedpro')</script>
+{% endif %}
+</body>
+</html>

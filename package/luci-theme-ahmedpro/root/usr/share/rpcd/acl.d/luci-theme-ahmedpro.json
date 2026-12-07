@@ -1,0 +1,23 @@
+{
+	"luci-theme-ahmedpro": {
+		"description": "Grant access to the AHMED Pro home dashboard and connected clients page",
+		"read": {
+			"ubus": {
+				"system": [ "board", "info" ],
+				"network.interface": [ "dump" ],
+				"luci-rpc": [ "getNetworkDevices", "getDHCPLeases", "getHostHints", "getWirelessDevices" ],
+				"iwinfo": [ "assoclist" ],
+				"file": [ "read", "exec" ]
+			},
+			"file": {
+				"/proc/stat": [ "read" ],
+				"/proc/net/arp": [ "read" ],
+				"/bin/ping": [ "exec" ]
+			},
+			"uci": [ "wireless" ]
+		},
+		"write": {
+			"uci": [ "wireless" ]
+		}
+	}
+}

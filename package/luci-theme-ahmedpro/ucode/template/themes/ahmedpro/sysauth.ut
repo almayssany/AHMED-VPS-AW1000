@@ -1,0 +1,59 @@
+{#
+ AHMED Pro theme for LuCI — login screen
+ Licensed under the Apache License 2.0.
+-#}
+{%
+	const boardinfo = ubus.call('system', 'board');
+	const hostname = striptags(boardinfo?.hostname ?? '?');
+	const rtl = (index([ 'ar', 'fa', 'he', 'ur' ], dispatcher.lang) >= 0);
+
+	http.prepare_content('text/html; charset=UTF-8');
+-%}
+<!DOCTYPE html>
+<html lang="{{ dispatcher.lang }}" dir="{{ rtl ? 'rtl' : 'ltr' }}" data-darkmode="true">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="theme-color" content="#050b1f">
+	<title>OpenWrt · {{ hostname }}</title>
+	<script>
+	(function () {
+		var m = null; try { m = localStorage.getItem('ap-mode'); } catch (e) {}
+		document.documentElement.setAttribute('data-darkmode', m == 'light' ? 'false' : 'true');
+	})();
+	</script>
+	<link rel="stylesheet" href="{{ media }}/cascade.css">
+	<link rel="stylesheet" href="{{ media }}/pro.css">
+	<link rel="icon" href="{{ media }}/logo.svg" sizes="any">
+</head>
+<body class="ap ap-login-page">
+	<div class="ap-backdrop" aria-hidden="true"><i class="ap-glow g1"></i><i class="ap-glow g2"></i></div>
+
+	<form method="post" class="ap-login" autocomplete="on">
+		<div class="ap-login-hero" style="background-image:url('{{ media }}/hero.webp')"></div>
+		<div class="ap-login-body">
+			<div class="ap-brand ap-brand-lg">
+				<img class="ap-logo" src="{{ media }}/logo.svg" alt="">
+				<span class="ap-brand-text"><b>OpenWrt</b><small>{{ _('Freedom to Control') }}</small></span>
+			</div>
+			<p class="ap-login-sub">{{ hostname }}</p>
+
+			{% if (fuser): %}
+			<div class="ap-login-error">{{ _('Invalid username and/or password! Please try again.') }}</div>
+			{% endif %}
+
+			<label class="ap-field">
+				<span>{{ _('Username') }}</span>
+				<input name="luci_username" type="text" autocomplete="username" value="{{ entityencode(duser ?? 'root', true) }}" required>
+			</label>
+			<label class="ap-field">
+				<span>{{ _('Password') }}</span>
+				<input name="luci_password" type="password" autocomplete="current-password" autofocus>
+			</label>
+
+			<button type="submit" class="btn cbi-button-apply ap-login-btn">{{ _('Log in') }}</button>
+			<div class="ap-login-foot">{{ version.distname }} {{ version.distversion }}</div>
+		</div>
+	</form>
+</body>
+</html>

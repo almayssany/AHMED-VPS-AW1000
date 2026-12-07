@@ -1,0 +1,71 @@
+/*
+ * AHMED Pro theme — phones and small tablets (loaded for max-width: 854px,
+ * after luci-theme-bootstrap's mobile.css)
+ */
+html, body { overflow-x: hidden; max-width: 100%; }
+
+:root { --ap-top-h: 64px; }
+
+.ap-top { gap: 10px; padding: 0 12px; background: var(--ap-bg); border-bottom: 1px solid var(--ap-border); }
+.ap-burger { display: inline-flex; flex: none; }
+.ap-logo { width: 38px; height: 38px; }
+.ap-brand { gap: 8px; }
+.ap-brand-text b { font-size: 19px; }
+.ap-brand-text small, .ap-vsep, .ap-version, .ap-date, .ap-clock, .ap-tsep, .ap-net span { display: none; }
+.ap-net { padding: 8px; }
+.ap-switch { width: 46px; height: 26px; }
+.ap-switch i { width: 16px; height: 16px; top: 5px; }
+:root[data-darkmode="false"] .ap-switch i { right: 25px; }
+.ap-logout { width: 36px; height: 36px; }
+.ap-indicators [data-indicator] { font-size: 10.5px; padding: 3px 8px; }
+.ap-wave { display: none; }
+
+.ap-layout { display: block; padding: 10px 10px 16px; }
+.ap-side {
+	position: fixed; top: var(--ap-top-h); bottom: 0; height: auto; inset-inline-start: 0; z-index: 1000;
+	width: min(84vw, 300px); border-radius: 0; transform: translateX(-105%); transition: transform .25s ease;
+	background: var(--ap-bg2);
+}
+[dir="rtl"] .ap-side { transform: translateX(105%); }
+body.ap-open .ap-side { transform: none !important; }
+body.ap-open .ap-scrim { display: block; position: fixed; inset: var(--ap-top-h) 0 0 0; z-index: 990; background: rgba(2, 6, 20, .55); backdrop-filter: blur(2px); }
+.ap-scrim { display: none; }
+
+.cbi-section, .cbi-map > fieldset, .ap-card { padding: 14px; border-radius: 14px; }
+.tabs, .cbi-tabmenu { flex-wrap: nowrap; overflow-x: auto; }
+.tabs > li > a, .cbi-tabmenu > li > a { white-space: nowrap; }
+.cbi-page-actions { justify-content: stretch; }
+.cbi-page-actions > * { flex: 1; }
+.cbi-section-table .td, .table .td { overflow-wrap: anywhere; }
+.cbi-section-actions > div { display: flex; flex-wrap: wrap; gap: .35rem; }
+.cbi-section-actions .btn { flex: 1 1 auto; margin: 0 !important; }
+
+/* dashboard */
+.ap-dash { gap: 12px; }
+.ap-hero { height: 150px; }
+.ap-hero-art { width: 72%; opacity: .75; }
+.ap-hero-text { left: 16px; max-width: 64%; }
+.ap-hero-text h1 { font-size: 21px; margin-bottom: 6px; text-shadow: 0 2px 12px rgba(0, 0, 0, .8); }
+.ap-hero-text p { text-shadow: 0 2px 8px rgba(0, 0, 0, .8); }
+.ap-hero-text p { font-size: 13px; }
+.ap-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ap-stat { flex-direction: column; align-items: flex-start; gap: 10px; min-height: 0; }
+.ap-stat-ico { width: 44px; height: 44px; }
+.ap-stat-ico svg { width: 22px; height: 22px; }
+.ap-stat-val { font-size: 19px; }
+.ap-stat-lbl { font-size: 12.5px; }
+.ap-stat-go { position: absolute; top: 14px; inset-inline-end: 14px; width: 28px; height: 28px; }
+.ap-spark { display: none; }
+.ap-row2, .ap-row3 { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.ap-row3 > :last-child { grid-column: auto; }
+.ap-chart { height: 180px; }
+.ap-net-card { grid-template-columns: 38% minmax(0, 1fr); }
+.ap-sys { grid-template-columns: 84px minmax(0, 1fr); gap: 12px; }
+.ap-chip { width: 84px; height: 84px; }
+.ap-actions { gap: 8px; }
+.ap-act span:first-child { width: 62px; height: 62px; }
+.ap-act svg { width: 28px; height: 28px; }
+.ap-act { font-size: 12px; }
+.ap-net-state { font-size: 15px; }
+.ap-src-top { font-size: 13px; }
+.ap-chart text { font-size: 11px; }
