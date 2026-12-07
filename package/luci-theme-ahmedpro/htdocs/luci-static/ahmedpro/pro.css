@@ -348,6 +348,14 @@ input:focus, select:focus, textarea:focus, .cbi-dropdown:focus { outline: none; 
 .alert-message.warning { background: rgba(234, 179, 8, .14); border-color: rgba(234, 179, 8, .35); }
 .ap .alert-message, .ap .alert-message p, .ap .alert-message h4 { color: var(--ap-text) !important; text-shadow: none; }
 .ap .alert-message.warning h4 { color: #f5c542 !important; }
+/* readable notices whatever the cascade variables say */
+:root, :root[data-darkmode="true"] { --on-warn-color: #f1f5ff; --on-error-color: #fff; }
+:root[data-darkmode="false"] { --on-warn-color: #1f2937; }
+body .alert-message.warning { background: rgba(234, 179, 8, .16) !important; background-image: none !important; border-color: rgba(245, 197, 66, .55) !important; border-inline-start: 4px solid #f5c542 !important; }
+body .alert-message.warning, body .alert-message.warning p, body .alert-message.warning li { color: #f1f5ff !important; opacity: 1 !important; text-shadow: none !important; }
+body .alert-message.warning h4 { color: #ffd24d !important; font-weight: 700; opacity: 1 !important; }
+:root[data-darkmode="false"] body .alert-message.warning, :root[data-darkmode="false"] body .alert-message.warning p, :root[data-darkmode="false"] body .alert-message.warning li { color: #1f2937 !important; }
+:root[data-darkmode="false"] body .alert-message.warning h4 { color: #92400e !important; }
 :root[data-darkmode="false"] .ap .alert-message.warning h4 { color: #a16207 !important; }
 .ap-dismiss-x { float: right; margin-inline-start: 10px; background: none; border: 0; font-size: 22px; line-height: 1; cursor: pointer; color: var(--ap-text) !important; opacity: .7; }
 [dir="rtl"] .ap-dismiss-x { float: left; }

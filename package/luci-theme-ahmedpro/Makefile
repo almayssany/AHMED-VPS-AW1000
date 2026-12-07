@@ -7,7 +7,7 @@ LUCI_DESCRIPTION:=Navy dashboard theme: sidebar, live home page (clients, speeds
 LUCI_DEPENDS:=+luci-base
 LUCI_PKGARCH:=all
 PKG_VERSION:=1.0.0
-PKG_RELEASE:=1
+PKG_RELEASE:=2
 PKG_LICENSE:=Apache-2.0
 
 define Package/luci-theme-ahmedpro/postrm
