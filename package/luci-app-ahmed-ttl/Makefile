@@ -6,7 +6,7 @@ LUCI_DESCRIPTION:=Set a fixed IPv4 TTL and IPv6 Hop-Limit separately for every n
 LUCI_DEPENDS:=+luci-base +nftables +kmod-nft-core
 LUCI_PKGARCH:=all
 PKG_VERSION:=1.0.0
-PKG_RELEASE:=1
+PKG_RELEASE:=2
 PKG_LICENSE:=GPL-3.0-or-later
 PKG_MAINTAINER:=AHMED-VPS
 

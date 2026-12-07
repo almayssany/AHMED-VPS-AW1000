@@ -91,7 +91,7 @@ return view.extend({
 		o = s.option(form.Value, 'ttl', 'TTL');
 		PRESETS.forEach(p => o.value(p[0], p[1]));
 		o.datatype = 'range(1,255)';
-		o.default = '65';
+		o.default = '64';
 		o.rmempty = false;
 
 		o = s.option(form.Flag, 'hoplimit', 'IPv6 Hop-Limit', _('Apply the same value to IPv6'));

@@ -3,10 +3,11 @@ config global 'global'
 
 config rule
 	option name 'Modem 5G'
-	option enabled '0'
+	option enabled '1'
+	option interface 'wwan'
 	option device 'wwan0'
 	option direction 'out'
-	option ttl '65'
+	option ttl '64'
 	option hoplimit '1'
 
 config rule
@@ -14,5 +15,5 @@ config rule
 	option enabled '0'
 	option interface 'tether'
 	option direction 'out'
-	option ttl '65'
+	option ttl '64'
 	option hoplimit '1'

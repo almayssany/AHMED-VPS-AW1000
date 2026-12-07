@@ -1,5 +1,8 @@
 # re-resolve devices of logical interfaces whenever one comes up
+# (also for the virtual children netifd creates, e.g. wwan_4 / wwan_6 of wwan)
 [ "$ACTION" = ifup ] || exit 0
 [ -x /usr/sbin/ahmed-ttl ] || exit 0
-uci -q show ahmed_ttl | grep -q "\.interface='$INTERFACE'" || exit 0
+cfg=$(uci -q show ahmed_ttl)
+echo "$cfg" | grep -q "\.interface='$INTERFACE'" ||
+	echo "$cfg" | grep -q "\.interface='${INTERFACE%_*}'" || exit 0
 /usr/sbin/ahmed-ttl apply

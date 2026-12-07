@@ -7,7 +7,7 @@ LUCI_DESCRIPTION:=Sidebar glass theme with live stats, command palette (Ctrl+K),
 LUCI_DEPENDS:=+luci-base
 LUCI_PKGARCH:=all
 PKG_VERSION:=1.0.0
-PKG_RELEASE:=1
+PKG_RELEASE:=2
 PKG_LICENSE:=Apache-2.0
 
 define Package/luci-theme-ahmed/conffiles

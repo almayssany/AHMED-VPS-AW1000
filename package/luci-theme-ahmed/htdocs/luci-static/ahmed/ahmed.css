@@ -751,6 +751,19 @@ footer.ah-footer b { background: var(--ah-grad); -webkit-background-clip: text; 
 	.tabs > li > a, .cbi-tabmenu > li > a { white-space: nowrap; }
 	.cbi-page-actions { justify-content: stretch; }
 	.cbi-page-actions > * { flex: 1; }
+	/* phones: show only the current page in the top bar */
+	.ah-crumbs > span { display: none; }
+	.ah-crumbs b { overflow: hidden; text-overflow: ellipsis; }
+	.ah-indicators [data-indicator] { font-size: .7em; padding-inline: .5em; }
+}
+
+/* nothing may push the page wider than the screen (iOS zooms out otherwise) */
+@media (max-width: 854px) {
+	html, body { overflow-x: hidden; max-width: 100%; }
+	.ah-shell, .ah-main, .cbi-map, .cbi-section { min-width: 0; max-width: 100%; }
+	.cbi-section-table .td, .table .td { overflow-wrap: anywhere; }
+	.cbi-section-actions > div { display: flex; flex-wrap: wrap; gap: .35rem; }
+	.cbi-section-actions .btn { flex: 1 1 auto; margin: 0 !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
